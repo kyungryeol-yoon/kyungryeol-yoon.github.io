@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B91C1C"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="330" fill="#FFFFFF"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">집 안에서 도메인으로 접속할 때 — 헤어핀 NAT(전) vs 집 안 DNS(후)</text>
+
+  <!-- Before -->
+  <text x="24" y="70" font-size="13" font-weight="700" fill="#B91C1C">전 · 약 20MB/s</text>
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="24" y="84" width="150" height="60" rx="10" fill="#F8FAFC" stroke="#64748B"/>
+    <text x="99" y="110" font-weight="700" fill="#1E293B">데스크탑</text>
+    <text x="99" y="128" font-size="10" fill="#475569">"drive 어디?"</text>
+    <rect x="234" y="84" width="170" height="60" rx="10" fill="#F8FAFC" stroke="#64748B"/>
+    <text x="319" y="110" font-weight="700" fill="#1E293B">통신사 DNS</text>
+    <text x="319" y="128" font-size="10" fill="#475569">→ 공인 IP</text>
+    <rect x="464" y="84" width="230" height="60" rx="10" fill="#FEF2F2" stroke="#B91C1C"/>
+    <text x="579" y="108" font-weight="700" fill="#7F1D1D">공유기 — 자기 공인 IP로 온 것을</text>
+    <text x="579" y="126" font-size="10" fill="#991B1B">CPU가 집 안으로 되돌림(가속 칩 안 씀)</text>
+    <rect x="754" y="84" width="200" height="60" rx="10" fill="#F5F3FF" stroke="#6D28D9"/>
+    <text x="854" y="110" font-weight="700" fill="#4C1D95">맥 미니 :443</text>
+    <text x="854" y="128" font-size="10" fill="#5B21B6">Caddy</text>
+  </g>
+  <line x1="174" y1="114" x2="232" y2="114" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#r)"/>
+  <line x1="404" y1="114" x2="462" y2="114" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#r)"/>
+  <line x1="694" y1="114" x2="752" y2="114" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#r)"/>
+  <text x="579" y="164" text-anchor="middle" font-size="10" fill="#991B1B">통신사 회선은 안 나가서 데이터 사용량엔 안 잡힘 · 인터넷 요금제를 올려도 그대로</text>
+
+  <!-- After -->
+  <text x="24" y="210" font-size="13" font-weight="700" fill="#15803D">후 · 유선 최대 약 110MB/s (1Gbps)</text>
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="24" y="224" width="150" height="60" rx="10" fill="#F8FAFC" stroke="#64748B"/>
+    <text x="99" y="250" font-weight="700" fill="#1E293B">데스크탑</text>
+    <text x="99" y="268" font-size="10" fill="#475569">"drive 어디?"</text>
+    <rect x="234" y="224" width="170" height="60" rx="10" fill="#F0FDF4" stroke="#15803D"/>
+    <text x="319" y="250" font-weight="700" fill="#14532D">CoreDNS (맥 미니 :53)</text>
+    <text x="319" y="268" font-size="10" fill="#15803D">→ 192.168.0.12</text>
+    <rect x="464" y="224" width="230" height="60" rx="10" fill="#F0FDF4" stroke="#15803D"/>
+    <text x="579" y="250" font-weight="700" fill="#14532D">공유기 — 집 안끼리라 그냥 통과</text>
+    <text x="579" y="268" font-size="10" fill="#15803D">NAT 없음</text>
+    <rect x="754" y="224" width="200" height="60" rx="10" fill="#F5F3FF" stroke="#6D28D9"/>
+    <text x="854" y="250" font-weight="700" fill="#4C1D95">맥 미니 :443</text>
+    <text x="854" y="268" font-size="10" fill="#5B21B6">Caddy</text>
+  </g>
+  <line x1="174" y1="254" x2="232" y2="254" stroke="#15803D" stroke-width="1.6" marker-end="url(#g)"/>
+  <line x1="404" y1="254" x2="462" y2="254" stroke="#15803D" stroke-width="1.6" marker-end="url(#g)"/>
+  <line x1="694" y1="254" x2="752" y2="254" stroke="#15803D" stroke-width="1.6" marker-end="url(#g)"/>
+  <text x="490" y="314" text-anchor="middle" font-size="10.5" fill="#334155">같은 주소·같은 인증서 — 기기 설정 변경 없이 공유기 DHCP의 DNS 한 칸만 바꿈</text>
+</svg>

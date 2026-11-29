@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6D28D9"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0E7490"/></marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="400" fill="#FFFFFF"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">같은 일을 하는 두 구성 — Caddy 하나 vs Gateway API 스택</text>
+
+  <!-- Caddy -->
+  <rect x="24" y="52" width="440" height="300" rx="14" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.8"/>
+  <text x="244" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#4C1D95">Caddy (지금)</text>
+  <rect x="44" y="94" width="400" height="120" rx="10" fill="#FFFFFF" stroke="#6D28D9"/>
+  <text x="244" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4C1D95">Caddy 1개</text>
+  <g font-size="11" fill="#4C1D95" text-anchor="middle">
+    <text x="244" y="142">도메인별 분배 (Caddyfile 블록)</text>
+    <text x="244" y="162">Let's Encrypt 발급·갱신 내장</text>
+    <text x="244" y="182">forward_auth → 로그인(Authelia)</text>
+    <text x="244" y="202" fill="#6D28D9">k8s API 권한 없음 · 메모리 수십 MB</text>
+  </g>
+  <rect x="44" y="234" width="120" height="40" rx="8" fill="#FFFFFF" stroke="#A78BFA"/><text x="104" y="259" text-anchor="middle" font-size="11" fill="#4C1D95">Caddyfile</text>
+  <text x="180" y="259" font-size="10.5" fill="#5B21B6">(ConfigMap) — 새 서비스 = 블록 하나</text>
+  <line x1="104" y1="234" x2="104" y2="216" stroke="#6D28D9" stroke-width="1.4" marker-end="url(#p)"/>
+  <text x="244" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4C1D95">혼자·서버 1대·앱 십수 개에 맞음</text>
+
+  <!-- Gateway API -->
+  <rect x="516" y="52" width="440" height="300" rx="14" fill="#ECFEFF" stroke="#0E7490" stroke-width="1.8"/>
+  <text x="736" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#164E63">Gateway API 스택</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="536" y="94" width="190" height="56" rx="9" fill="#FFFFFF" stroke="#0E7490"/><text x="631" y="117" font-weight="700" fill="#164E63">컨트롤러</text><text x="631" y="136" fill="#0E7490">k8s 감시 · Secret 읽기 권한</text>
+    <rect x="746" y="94" width="190" height="56" rx="9" fill="#FFFFFF" stroke="#0E7490"/><text x="841" y="117" font-weight="700" fill="#164E63">프록시 (Envoy 등)</text><text x="841" y="136" fill="#0E7490">실제 트래픽 처리</text>
+    <rect x="536" y="166" width="190" height="56" rx="9" fill="#FFFFFF" stroke="#0E7490"/><text x="631" y="189" font-weight="700" fill="#164E63">cert-manager</text><text x="631" y="208" fill="#0E7490">인증서 발급·갱신 → Secret</text>
+    <rect x="746" y="166" width="190" height="56" rx="9" fill="#FFFFFF" stroke="#0E7490"/><text x="841" y="189" font-weight="700" fill="#164E63">인증 정책</text><text x="841" y="208" fill="#0E7490">SecurityPolicy 등 구현체별</text>
+    <rect x="536" y="238" width="130" height="40" rx="8" fill="#FFFFFF" stroke="#67E8F9"/><text x="601" y="263" fill="#164E63">Gateway</text>
+    <rect x="676" y="238" width="120" height="40" rx="8" fill="#FFFFFF" stroke="#67E8F9"/><text x="736" y="263" fill="#164E63">HTTPRoute</text>
+    <rect x="806" y="238" width="130" height="40" rx="8" fill="#FFFFFF" stroke="#67E8F9"/><text x="871" y="263" fill="#164E63">HTTPRoute …</text>
+  </g>
+  <text x="736" y="300" text-anchor="middle" font-size="10.5" fill="#0E7490">인프라 담당 = Gateway · 앱 담당 = 앱마다 HTTPRoute (권한 분리)</text>
+  <text x="736" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#164E63">여러 팀·큰 클러스터에 맞음 · 메모리 수백 MB</text>
+  <line x1="726" y1="122" x2="744" y2="122" stroke="#0E7490" stroke-width="1.4" marker-end="url(#c)"/>
+  <line x1="631" y1="166" x2="631" y2="152" stroke="#0E7490" stroke-width="1.4" marker-end="url(#c)"/>
+
+  <rect x="24" y="364" width="932" height="28" rx="8" fill="#FFF7ED" stroke="#C2410C"/>
+  <text x="490" y="383" text-anchor="middle" font-size="11" fill="#7C2D12">Gateway API는 "주소를 어디로 보낼지" 적는 규격 — 인증서 발급·갱신은 cert-manager 같은 별도 부품이 맡음</text>
+</svg>
