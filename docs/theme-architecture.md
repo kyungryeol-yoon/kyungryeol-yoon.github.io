@@ -26,7 +26,14 @@ layouts/
     header.html            상단 nav + 다크모드 토글 버튼
     footer.html
     toc.html               우측 고정 목차(모바일 details 접이식)
-    series-nav.html        시리즈 네비(2단계에서 series: 주입 후 활성, 현재 스텁)
+    series-nav.html        시리즈 네비(같은 섹션·같은 series 글, 날짜순)
+    display-title.html     화면용 글 제목 단일 소스 — front matter title 앞 "[…]" 머리말+이모지 제거(md는 그대로).
+                            카드·h1·이전다음·관련 글·시리즈·고정 글·Archives·Categories·<title>/og:title·RSS·OG 이미지 공용
+    cat-badge.html         대분류(1단계 섹션) 색 배지. 글자=_index.md title, 색=main.css [data-cat] hue
+    tag-label.html         태그 표시 이름 — 적은 그대로, data/tag_labels.yaml 표에 있는 것만 바꿈(tls→TLS)
+    crumbs.html            경로 표시(single·list 공용) — 항목 "사이"에만 " · "
+    aside-series.html      오른쪽 칸 「시리즈」(series별 편수, 최근 갱신순, 1편 링크)
+    aside-tags.html        오른쪽 칸 「많이 쓰는 태그」(글 수 상위 10)
     sidebar-nav.html       홈/목록 좌측 사이드바(col-left) — category-tree.html 진입점
     category-tree.html     재귀 카테고리 트리. dict "section"(순회 대상) "current"(렌더링 중인 Home/Section)를
                             받아 is-current/is-active-path 활성 클래스 부여(개수=RegularPagesRecursive)
@@ -38,6 +45,8 @@ layouts/
     adsense.html           AdSense 삽입 지점(params.adsenseEnabled 게이트)
   shortcodes/
     alert.html             {{< alert "info|tip|warning|danger" >}} 4종 박스
+data/
+  tag_labels.yaml          태그 대문자 표시 표(약어·고유명사·k8s 리소스명). 태그 URL엔 영향 없음
 assets/
   css/main.css             디자인 토큰(:root) + 전체 스타일
   css/chroma.css           코드 하이라이팅(라이트=github/다크=github-dark, 테마별 스코프)
@@ -54,7 +63,9 @@ static/                    ads.txt, 파비콘, og-default.png
 | 진행률 바 | `baseof.html`의 progress-bar div + `app.js` 블록[3] 삭제 |
 | TOC | `single.html`의 toc partial 호출 + `toc.html` + `app.js` 블록[2] |
 | 헤딩 앵커 | `render-heading.html`을 기본형으로 + `app.js` 블록[4] |
-| 코드 복사 | `app.js` 블록[5] |
+| 코드 복사·줄바꿈 | `app.js` 블록[5] (줄바꿈 버튼은 가로로 넘치는 블록에만 표시, 블록별 일시 상태) |
+| 카테고리 배지 | `post-card.html`의 cat-badge 호출 한 줄 |
+| 오른쪽 칸 시리즈·태그 | `aside-meta.html`의 aside-series/aside-tags 호출 2줄 (1080px 이하는 CSS로 숨김) |
 | 시리즈 | `single.html`의 series-nav 호출 2줄 + `series-nav.html` |
 | 광고 | `hugo.toml` `adsenseEnabled=false` (이미 OFF) |
 | 다크모드 | `header.html` 토글 버튼 + `head.html` 무깜빡임 스크립트 + `app.js` 블록[1] |
@@ -63,6 +74,8 @@ static/                    ads.txt, 파비콘, og-default.png
 
 - 색/간격/폰트/본문폭/줄간격: `assets/css/main.css` 최상단 `:root`(라이트) / `html[data-theme="dark"]`(다크)만 수정.
 - 포인트색: `--accent` 한 변수.
+- 카테고리 배지 색: `main.css` "카테고리 배지" 블록의 `[data-cat="<폴더명>"] { --h: <hue>; --cm: 1; }`. 밝기·채도는 라이트/다크 공통 OKLCH 공식이라 hue만 바꾸면 두 테마 대비(4.5:1 이상)가 유지된다. 표에 없는 새 대분류는 회색.
+- 광고 여백: `.ad-unit`은 `ins[data-ad-status="filled"]`일 때만 여백, `unfilled`면 숨김, 상태 없음(로딩 전)은 높이·여백 0(폭은 유지해야 AdSense가 요청함).
 - 코드 색: `hugo gen chromastyles --style=<원하는스타일>`로 재생성 후 `scripts`의 스코프 처리(README 참고) 재적용.
 - 활성 상태 표현(TOC·태그 정렬·페이저·카테고리 트리 공통 어휘): `--accent`(텍스트/보더) + `--accent-soft`(배경 채우기). 새 내비게이션에 "지금 여기" 표시가 필요하면 이 두 변수만 재사용해 일관성 유지.
 - 카드형 컴포넌트(`.post-card`/`.cat-card`/`.cat-card-wrap`/`.pin-box`) 모서리 둥글기는 `--radius-card`(작은 UI 요소는 `--radius`) 한 변수로 통일.

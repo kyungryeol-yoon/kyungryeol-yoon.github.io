@@ -1,4 +1,4 @@
-{{- /* 우측 사이드바: 고정 글(featured). 핀 없으면 최근 글 fallback.
+{{- /* 우측 사이드바(홈·목록 공용): 고정 글(featured, 핀 없으면 최근 글) + 시리즈 + 많이 쓰는 태그.
        데스크톱=항상 펼침(제목처럼), 모바일=상단 접이식(has-pin일 때만 상단으로). */ -}}
 {{- $posts := where site.RegularPages "Section" "!=" "" -}}
 {{- $pinned := where $posts "Params.pinned" true -}}
@@ -10,7 +10,7 @@
         {{ range .ByDate.Reverse }}
           <li class="pin-li">
             <svg class="pin-li-ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.41 2.29a1 1 0 0 0-1.42 0l-1.06 1.06a1 1 0 0 0 0 1.42l.18.17-3.86 3.86-2.66-.5a1 1 0 0 0-.89.28l-.7.7a1 1 0 0 0 0 1.41l3.18 3.18-4.6 4.6a1 1 0 1 0 1.42 1.42l4.6-4.6 3.18 3.18a1 1 0 0 0 1.41 0l.7-.7a1 1 0 0 0 .28-.89l-.5-2.66 3.86-3.86.17.18a1 1 0 0 0 1.42 0l1.06-1.06a1 1 0 0 0 0-1.42z"/></svg>
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <a href="{{ .RelPermalink }}">{{ partial "display-title.html" . }}</a>
           </li>
         {{ end }}
       </ul>
@@ -20,9 +20,12 @@
       <summary class="side-title pin-summary">최근 글 {{ partial "icon-chevron.html" (dict "size" 14 "strokeWidth" 2.4 "class" "chev") }}</summary>
       <ul class="recent-list">
         {{ range first 6 $posts.ByDate.Reverse }}
-          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          <li><a href="{{ .RelPermalink }}">{{ partial "display-title.html" . }}</a></li>
         {{ end }}
       </ul>
     </details>
   {{ end }}
+  {{- /* 고정 글 아래: 시리즈 → 많이 쓰는 태그(데스크톱 전용, 1080px 이하는 CSS로 숨김 — 피드를 밀지 않게) */ -}}
+  {{ partial "aside-series.html" . }}
+  {{ partial "aside-tags.html" . }}
 </aside>

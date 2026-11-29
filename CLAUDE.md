@@ -28,13 +28,14 @@
 ## Front Matter 템플릿
 ```yaml
 ---
-title: "[카테고리] 이모지 핵심키워드 포함 제목"
+title: "핵심키워드 포함 제목"
 date: YYYY-MM-DD
 tags: [핵심키워드, 관련키워드, 소문자 5~10개]
 description: "핵심 키워드를 포함한 150자 내외 메타 설명. 검색 스니펫·AI 답변에 노출됩니다."
 ---
 ```
 - **`categories` 키 없음**(폴더가 카테고리).
+- **제목에 `[카테고리]` 머리말·이모지를 붙이지 않음** — 카드·목록에 대분류 색 배지가 자동으로 붙고, `<title>`도 "제목 · 대분류 | 사이트명"으로 자동 생성됩니다(테마 `display-title.html`·`cat-badge.html`). 기존 글의 머리말은 화면에서만 지워 보여 줍니다.
 - 선택 키:
   - `pinned: true` — 우측 사이드바 "고정 글"에 노출.
   - `series: "시리즈명"` — 같은 섹션 내 같은 series 글끼리 시리즈 네비 자동.
@@ -63,7 +64,7 @@ description: "핵심 키워드를 포함한 150자 내외 메타 설명. 검색 
 ## SEO / AEO 최적화
 
 ### SEO
-- **title**: 핵심 키워드를 앞쪽에. ✅ `[Kubernetes] 🛡️ OPA Gatekeeper vs Kyverno: 정책 관리 가이드`
+- **title**: 핵심 키워드를 앞쪽에, 머리말·이모지 없이. ✅ `OPA Gatekeeper vs Kyverno: 쿠버네티스 정책 관리 가이드` (카테고리는 배지·`<title>`이 자동으로 붙이므로, 대분류만으로 부족한 기술명은 제목 본문에 씁니다)
 - **description**: 필수, 150~160자, 핵심 키워드 1~2개 자연스럽게, 글의 가치 한 문장.
 - **tags**: 5~10개, 검색 빈도 높은 키워드 우선, 도구·기술명 명확히(소문자).
 - **slug**: 핵심 키워드 포함 서술형(`kubernetes-opa-gatekeeper-vs-kyverno`).

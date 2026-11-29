@@ -238,8 +238,15 @@
 
   // 현재 카테고리가 사이드바 스크롤 밖에 있으면 보이게 — 매 페이지 이동마다
   // .col-left 내부 스크롤이 0으로 리셋되어 계속 다시 스크롤해야 하는 문제 방지.
+  // scrollIntoView는 페이지(window)까지 같이 스크롤해 목록 화면이 경로 표시가 가려진 채 열리므로,
+  // 사이드바(.col-left) 안에서만 직접 scrollTop을 맞춘다.
   const currentLi = document.querySelector(".col-left .cat-tree li.is-current");
-  if (currentLi) currentLi.scrollIntoView({ block: "center", behavior: "instant" });
+  const sideCol = currentLi && currentLi.closest(".col-left");
+  if (sideCol) {
+    const lr = currentLi.getBoundingClientRect();
+    const cr = sideCol.getBoundingClientRect();
+    sideCol.scrollTop += lr.top - cr.top - (sideCol.clientHeight - lr.height) / 2;
+  }
 })();
 
 // [10] 스크롤 진행률 링 + 맨 위로 (한 화면 스크롤 후 fade-in) ---------------
@@ -363,11 +370,12 @@
   if (location.hash === "#search") open();
 })();
 
-// [5] 코드블록 헤더(신호등 점 + 언어 라벨 + 복사) ---------------------------
+// [5] 코드블록 헤더(신호등 점 + 언어 라벨 + 줄바꿈 전환 + 복사) -------------
 (function codeBlocks() {
   const ICON_CODE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
   const ICON_COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   const ICON_DONE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  const ICON_WRAP = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h15a3 3 0 0 1 0 6h-4"/><polyline points="16 16 14 18 16 20"/><path d="M3 18h7"/></svg>';
   const ICON_FILE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
 
   document.querySelectorAll(".highlight").forEach((block) => {
@@ -415,7 +423,32 @@
       }).catch(() => {});
     });
 
-    header.appendChild(btn);
+    // 줄바꿈 전환: 기본은 지금처럼 가로 스크롤, 누르면 이 블록만 줄바꿈(.is-wrap).
+    // 블록별 일시 상태라 저장하지 않음(새로고침하면 기본으로). 코드가 넘칠 때만 버튼 표시.
+    const wrapBtn = document.createElement("button");
+    wrapBtn.className = "code-wrap";
+    wrapBtn.type = "button";
+    wrapBtn.setAttribute("aria-label", "긴 줄 줄바꿈");
+    wrapBtn.setAttribute("aria-pressed", "false");
+    wrapBtn.title = "줄바꿈";
+    wrapBtn.innerHTML = ICON_WRAP;
+    wrapBtn.addEventListener("click", () => {
+      const on = block.classList.toggle("is-wrap");
+      wrapBtn.setAttribute("aria-pressed", String(on));
+      wrapBtn.title = on ? "줄바꿈 끄기" : "줄바꿈";
+    });
+
+    const tools = document.createElement("span");
+    tools.className = "code-tools";
+    tools.append(wrapBtn, btn);
+    header.appendChild(tools);
     block.insertBefore(header, block.firstChild);
+
+    const pre = block.querySelector("pre");
+    const syncWrapBtn = () => {
+      wrapBtn.hidden = !block.classList.contains("is-wrap") && !(pre && pre.scrollWidth > pre.clientWidth + 1);
+    };
+    syncWrapBtn();
+    if (pre && "ResizeObserver" in window) new ResizeObserver(syncWrapBtn).observe(pre);
   });
 })();

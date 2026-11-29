@@ -4,6 +4,8 @@ title = "KyungRyeol Yoon"
 # 데모: 라이브와 분리. 실제 이주 시 baseURL/title 유지.
 
 enableRobotsTXT = true
+# 태그 등 목록 제목을 자동으로 앞글자 대문자화하지 않음(#Tls → #tls). 약어 표시는 data/tag_labels.yaml
+capitalizeListTitles = false
 enableGitInfo = false
 summaryLength = 30
 

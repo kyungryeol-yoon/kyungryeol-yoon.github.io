@@ -1,0 +1,15 @@
+{{- /* 화면용 글 제목(단일 소스). 인자: Page. 반환: 문자열.
+       front matter title 맨 앞의 "[카테고리]" 머리말과 그 바로 뒤 이모지를 지운다(md 파일은 그대로).
+       카테고리는 cat-badge.html 배지가 자동으로 보여 주므로 제목에 중복으로 둘 필요가 없다.
+       쓰는 곳: 카드·글 h1·이전/다음·관련 글·시리즈 네비·고정/최근 글·Archives·Categories·
+       <title>/og:title·검색 인덱스·RSS·OG 이미지. 제목을 새로 출력할 때도 .Title 대신 이걸 쓸 것. */ -}}
+{{- $t := .Title -}}
+{{- /* 1) 머리말 "[…]" */ -}}
+{{- $t = replaceRE `^\s*\[[^\]]*\]\s*` "" $t -}}
+{{- /* 2) 맨 앞 이모지(변형 선택자·ZWJ 결합·피부색 포함, 연속이면 모두) */ -}}
+{{- $emoji := `[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{2300}-\x{23FF}]` -}}
+{{- $join := `[\x{FE0F}\x{200D}\x{20E3}\x{1F3FB}-\x{1F3FF}]` -}}
+{{- $t = replaceRE (printf `^(?:%s%s*\s*)+` $emoji $join) "" $t -}}
+{{- $t = strings.TrimSpace $t -}}
+{{- /* 지우고 나서 비면 원래 제목 */ -}}
+{{- return (cond (eq $t "") .Title $t) -}}

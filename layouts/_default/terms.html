@@ -5,7 +5,7 @@
 {{ $groups := dict }}
 {{ $letters := slice }}
 {{ range $terms }}
-  {{ $l := upper (substr .Page.Title 0 1) }}
+  {{ $l := upper (substr .Page.LinkTitle 0 1) }}
   {{ if not (in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" $l) }}{{ $l = "#" }}{{ end }}
   {{ if not (isset $groups $l) }}
     {{ $letters = $letters | append $l }}
@@ -55,7 +55,7 @@
         <h2 class="tl-year">{{ $letter }} <span class="tl-count">{{ len (index $groups $letter) }}</span></h2>
         <div class="tag-cloud tag-cloud-page">
           {{ range index $groups $letter }}
-            <a href="{{ .Page.RelPermalink }}" class="tag">{{ .Page.Title }} <span class="tag-c">{{ .Count }}</span></a>
+            <a href="{{ .Page.RelPermalink }}" class="tag">{{ partial "tag-label.html" .Page }} <span class="tag-c">{{ .Count }}</span></a>
           {{ end }}
         </div>
       </section>

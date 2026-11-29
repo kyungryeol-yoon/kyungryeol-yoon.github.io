@@ -1,0 +1,8 @@
+{{- /* 대분류(content 1단계 폴더) 색 배지. 인자: Page.
+       글자 = 그 섹션 _index.md의 title, 색 = main.css의 [data-cat="<폴더명>"] 색상(hue).
+       표에 없는 새 대분류는 회색 기본 배지로 나온다 — 색을 주려면 main.css "카테고리 배지" 블록에 한 줄 추가. */ -}}
+{{- with .FirstSection -}}
+  {{- if not .IsHome -}}
+<a class="cat-badge" data-cat="{{ .Section }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{- end -}}
+{{- end -}}

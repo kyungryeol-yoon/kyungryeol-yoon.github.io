@@ -2,11 +2,9 @@
 <div class="post-shell">
   <article class="post" data-pagefind-body>
     <div class="post-head">
-      <div class="crumbs">
-        {{ range .Ancestors.Reverse }}{{ if not .IsHome }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ end }}{{ end }}
-      </div>
+      {{ partial "crumbs.html" . }}
 
-      <h1 class="post-title" data-pagefind-meta="title" style="view-transition-name: {{ partial "vt-name.html" . }}">{{ .Title }}</h1>
+      <h1 class="post-title" data-pagefind-meta="title" style="view-transition-name: {{ partial "vt-name.html" . }}">{{ partial "display-title.html" . }}</h1>
       <div class="post-meta">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time>
         <button class="share-btn" type="button" aria-label="이 글 공유">
@@ -16,7 +14,7 @@
       </div>
 
       {{ with .Resources.GetMatch (.Params.image | default "cover.*") }}
-        <img class="post-cover" src="{{ .RelPermalink }}" alt="{{ $.Params.imageAlt | default $.Title }}" loading="lazy">
+        <img class="post-cover" src="{{ .RelPermalink }}" alt="{{ $.Params.imageAlt | default (partial "display-title.html" $) }}" loading="lazy">
       {{ end }}
     </div>
 
@@ -43,15 +41,15 @@
           <ul class="post-index">
             {{ range . }}
               {{ $cats := slice }}{{ range .Ancestors.Reverse }}{{ if not .IsHome }}{{ $cats = $cats | append .Title }}{{ end }}{{ end }}
-              <li><span class="t"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span><span class="d">{{ delimit $cats " · " }}</span></li>
+              <li><span class="t"><a href="{{ .RelPermalink }}">{{ partial "display-title.html" . }}</a></span><span class="d">{{ delimit $cats " · " }}</span></li>
             {{ end }}
           </ul>
         </section>
       {{ end }}
 
       <nav class="post-nav">
-        <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</span>
-        <span>{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</span>
+        <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ partial "display-title.html" . }}</a>{{ end }}</span>
+        <span>{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ partial "display-title.html" . }} →</a>{{ end }}</span>
       </nav>
 
       {{ if and (not .Params.noads) site.Params.adsenseSlotMultiplex }}

@@ -36,7 +36,7 @@
             {{ range .Pages.ByDate.Reverse }}
               <li class="tl-item">
                 <time class="tl-date" datetime="{{ .Date.Format "2006-01-02" }}"><b>{{ .Date.Format "02" }}</b> {{ .Date.Format "Jan" }}</time>
-                <a class="tl-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <a class="tl-title" href="{{ .RelPermalink }}">{{ partial "display-title.html" . }}</a>
               </li>
             {{ end }}
           </ul>

@@ -1,6 +1,14 @@
+{{- /* 글: "제목 · 대분류 | 사이트명"(검색 결과에 카테고리가 보이게), og:title은 "제목 · 대분류"
+       (사이트명은 og:site_name이 따로 있음). 제목은 display-title.html로 "[…] 이모지" 머리말 제거.
+       목록·유틸 페이지: "제목 | 사이트명", 홈: 사이트명. */ -}}
 {{- $title := .Title -}}
 {{- $isHome := .IsHome -}}
-{{- $pageTitle := cond $isHome .Site.Title (printf "%s | %s" .Title .Site.Title) -}}
+{{- if .IsPage -}}
+  {{- $title = partial "display-title.html" . -}}
+  {{- with .FirstSection -}}{{- if not .IsHome -}}{{- $title = printf "%s · %s" $title .Title -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- if eq .Kind "term" -}}{{- $title = printf "#%s" (partial "tag-label.html" .) -}}{{- end -}}
+{{- $pageTitle := cond $isHome .Site.Title (printf "%s | %s" $title .Site.Title) -}}
 {{- $desc := cond .IsPage (partial "excerpt.html" .) "" -}}
 {{- $desc = $desc | default .Description | default .Site.Params.description -}}
 <meta charset="utf-8">
@@ -22,7 +30,7 @@
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
-<meta property="og:title" content="{{ .Title }}">
+<meta property="og:title" content="{{ cond $isHome .Site.Title $title }}">
 <meta property="og:description" content="{{ $desc | plainify | truncate 160 }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">

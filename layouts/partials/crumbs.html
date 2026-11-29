@@ -1,0 +1,7 @@
+{{- /* 경로 표시(빵부스러기). 인자: Page. 상위 섹션들을 " · "로 잇되 항목 "사이"에만 넣는다(끝에 · 없음).
+       single.html·list.html 공용. */ -}}
+{{- $items := slice -}}
+{{- range .Ancestors.Reverse -}}
+  {{- if not .IsHome -}}{{- $items = $items | append (printf `<a href="%s">%s</a>` .RelPermalink (.Title | htmlEscape)) -}}{{- end -}}
+{{- end -}}
+<div class="crumbs">{{ delimit $items " · " | safeHTML }}</div>

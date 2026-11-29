@@ -1,0 +1,6 @@
+{{- /* 태그 표시 이름(단일 소스). 인자: 태그 term Page. 반환: 문자열.
+       기본은 front matter에 적은 그대로(hugo.toml capitalizeListTitles=false로 자동 대문자화 끔),
+       data/tag_labels.yaml 표에 있는 태그만 바꿔 보여 준다(예: tls → TLS). URL은 영향 없음. */ -}}
+{{- $t := .LinkTitle -}}
+{{- with index hugo.Data.tag_labels (lower $t) }}{{ $t = . }}{{ end -}}
+{{- return $t -}}

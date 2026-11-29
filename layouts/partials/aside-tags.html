@@ -1,0 +1,11 @@
+{{- /* 오른쪽 칸 「많이 쓰는 태그」 — 글 수 기준 상위 10개(빌드 시 계산). 전체는 /tags/. */ -}}
+{{- with site.Taxonomies.tags }}
+<section class="side-block aside-tags">
+  <div class="side-head"><span class="side-title">많이 쓰는 태그</span><a class="side-more" href="{{ "/tags/" | relURL }}">전체 →</a></div>
+  <div class="tag-cloud">
+    {{ range first 10 .ByCount }}
+      <a class="tag" href="{{ .Page.RelPermalink }}">{{ partial "tag-label.html" .Page }} <span class="tag-c">{{ .Count }}</span></a>
+    {{ end }}
+  </div>
+</section>
+{{- end }}

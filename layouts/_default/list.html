@@ -13,11 +13,9 @@
 
   <div class="col-main">
     <div class="masthead">
-      <div class="crumbs">
-        {{ range .Ancestors.Reverse }}{{ if not .IsHome }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ end }}{{ end }}
-      </div>
+      {{ partial "crumbs.html" . }}
       <div class="masthead-title-row">
-        <h1>{{ .Title }}</h1>
+        <h1>{{ if eq .Kind "term" }}#{{ partial "tag-label.html" . }}{{ else }}{{ .Title }}{{ end }}</h1>
         <span class="masthead-count">{{ len $posts }} posts</span>
       </div>
       {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}

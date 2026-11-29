@@ -5,7 +5,7 @@
 
 {{- /* 제목: 이모지 제거 + 공백 정리 */ -}}
 {{- /* 이모지/기호 제거(화살표 →는 의미 있으니 보존) */ -}}
-{{- $title := .Title | replaceRE `[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{FE0F}]` "" | replaceRE `\s+` " " -}}
+{{- $title := partial "display-title.html" . | replaceRE `[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{FE0F}]` "" | replaceRE `\s+` " " -}}
 {{- $title = trim $title " " -}}
 
 {{- /* 카테고리 경로 */ -}}

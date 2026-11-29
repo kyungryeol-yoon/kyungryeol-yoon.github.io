@@ -19,6 +19,8 @@
           <button class="cat-toggle" type="button" aria-expanded="false" aria-label="{{ .Title }} 하위 카테고리 펼치기/접기">
             {{ partial "icon-chevron.html" (dict "size" 12 "strokeWidth" 2.5) }}
           </button>
+        {{ else }}
+          <span class="cat-toggle-spacer" aria-hidden="true"></span>{{/* › 자리 비워 개수 배지 줄 맞춤 */}}
         {{ end }}
       </div>
       {{ if .Sections }}<div class="children" hidden>{{ partial "category-tree.html" (dict "section" . "current" $current) }}</div>{{ end }}

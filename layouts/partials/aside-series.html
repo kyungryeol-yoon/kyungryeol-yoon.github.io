@@ -1,0 +1,24 @@
+{{- /* 오른쪽 칸 「시리즈」 — front matter series 값으로 묶은 글 목록(빌드 시 계산, 저장 데이터 없음).
+       시리즈마다 대분류 배지 · 이름 · 편수, 누르면 1편으로. 최근에 글이 추가된 시리즈가 위. */ -}}
+{{- $groups := (where site.RegularPages "Params.series" "!=" nil).GroupByParam "series" -}}
+{{- $rows := slice -}}
+{{- range $groups -}}
+  {{- $byDate := .Pages.ByDate -}}
+  {{- $rows = $rows | append (dict "name" .Key "count" (len .Pages) "first" (index $byDate 0) "last" (index $byDate.Reverse 0).Date.Unix) -}}
+{{- end -}}
+{{- with $rows }}
+<section class="side-block aside-series">
+  <div class="side-title">시리즈 <span class="pin-n">{{ len . }}</span></div>
+  <ul class="series-list">
+    {{ range sort . "last" "desc" }}
+      <li>
+        <a href="{{ .first.RelPermalink }}">
+          {{ with .first.FirstSection }}{{ if not .IsHome }}<span class="cat-badge cat-badge--sm" data-cat="{{ .Section }}">{{ .Title }}</span>{{ end }}{{ end }}
+          <span class="series-name">{{ .name }}</span>
+          <span class="series-count">{{ .count }}편</span>
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{- end }}

@@ -8,7 +8,7 @@
   <span class="alert-label">시리즈: {{ $series }}</span>
   <ol>
     {{ range $pages.ByDate }}
-      <li>{{ if eq .Permalink $.Permalink }}<strong>{{ .Title }}</strong>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+      <li>{{ if eq .Permalink $.Permalink }}<strong>{{ partial "display-title.html" . }}</strong>{{ else }}<a href="{{ .RelPermalink }}">{{ partial "display-title.html" . }}</a>{{ end }}</li>
     {{ end }}
   </ol>
 </nav>
