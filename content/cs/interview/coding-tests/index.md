@@ -41,7 +41,7 @@ tags: [cpp, programming, coding-test]
 	}
 
 	void Reverse::ReverseMain() {
-		char str[] = "kr.yoon1101@gamil.com";
+		char str[] = "hello@example.com";
 		int stringSize = sizeof(str);
 		rev(str, stringSize);
 		cout << str << endl;
