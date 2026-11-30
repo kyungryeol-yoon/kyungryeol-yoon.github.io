@@ -147,6 +147,8 @@
         const n = m.get(key); if (n) { n.classList.add("is-active"); n.setAttribute("aria-current", "location"); }
       });
       cur = key;
+      // Archives 오른쪽 월 레일: 지금 연도의 월 목록만 보이게(다른 페이지엔 없음 → no-op)
+      root.querySelectorAll(".arch-month-group").forEach((g) => { g.hidden = g.dataset.year !== key; });
       const chip = chips.get(key);
       if (chip) chip.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
     }
@@ -158,6 +160,24 @@
       setActive(vis[0].target.dataset.key);
     }, { rootMargin: "-80px 0px -60% 0px", threshold: 0 });
     sections.forEach((s) => obs.observe(s));
+
+    // 월 스크롤스파이(Archives): 화면 위쪽을 지나간 마지막 월 제목을 지금 월로 강조
+    const months = [...root.querySelectorAll(".tl-month[id]")];
+    const monthLinks = new Map([...root.querySelectorAll(".arch-month-group a[data-month]")].map((a) => [a.dataset.month, a]));
+    if (months.length && monthLinks.size) {
+      let curM = null, ticking = false;
+      const update = () => {
+        ticking = false;
+        let key = months[0].id.slice(2);
+        for (const h of months) { if (h.getBoundingClientRect().top - 100 <= 0) key = h.id.slice(2); else break; }
+        if (key === curM) return;
+        const p = monthLinks.get(curM); if (p) { p.classList.remove("is-active"); p.removeAttribute("aria-current"); }
+        const n = monthLinks.get(key); if (n) { n.classList.add("is-active"); n.setAttribute("aria-current", "location"); }
+        curM = key;
+      };
+      window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    }
   });
 })();
 

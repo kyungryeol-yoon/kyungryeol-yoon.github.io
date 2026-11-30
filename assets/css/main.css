@@ -334,15 +334,20 @@ html[data-theme="dark"] .cat-badge:hover {
 .archives { max-width: var(--maxw-page); margin-inline: auto; }
 .arch-main { min-width: 0; }
 .arch-masthead { padding-top: var(--space-8); }
+/* Archives·Categories·Tags 공통 틀: 왼쪽 레일을 머리줄 로고 왼쪽 끝에 맞추고 본문은 남는 폭 전체.
+   1081px 이상은 오른쪽 칸(200px) — Archives는 월 레일, 다른 화면은 비어 있어도 같은 정렬 */
 @media (min-width: 900px) {
   .archives {
     display: grid;
-    grid-template-columns: 180px minmax(0, 760px);
+    grid-template-columns: 180px minmax(0, 1fr);
     column-gap: var(--space-12);
-    justify-content: center;
     align-items: start;
   }
 }
+@media (min-width: 1081px) {
+  .archives { grid-template-columns: 180px minmax(0, 1fr) 200px; }
+}
+@media (max-width: 1080px) { .arch-months { display: none; } }
 
 /* 연도 레일 (데스크톱) — TOC와 동일한 sticky top:80px 패턴 */
 .arch-rail {
