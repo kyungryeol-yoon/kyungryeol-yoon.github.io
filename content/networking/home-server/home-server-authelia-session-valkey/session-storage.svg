@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="380" fill="#FFFFFF"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">로그인하면 무엇이 어디에 저장되나</text>
+
+  <g font-size="12">
+    <rect x="24" y="70" width="220" height="150" rx="10" fill="#F8FAFC" stroke="#64748B"/>
+    <text x="134" y="96" text-anchor="middle" font-weight="700" fill="#1E293B">브라우저 (내 기기)</text>
+    <text x="40" y="124" fill="#334155">쿠키 하나</text>
+    <text x="40" y="144" font-size="10.5" fill="#475569">· 세션 번호(무작위 긴 문자열)</text>
+    <text x="40" y="164" font-size="10.5" fill="#475569">· 아이디·비밀번호 없음</text>
+    <text x="40" y="190" font-size="10.5" fill="#475569">「날 기억해」 ✓ → 1년</text>
+    <text x="40" y="207" font-size="10.5" fill="#475569">✗ → 브라우저 닫으면 사라짐</text>
+
+    <rect x="320" y="70" width="300" height="150" rx="10" fill="#FEF2F2" stroke="#B91C1C"/>
+    <text x="470" y="96" text-anchor="middle" font-weight="700" fill="#7F1D1D">Valkey (세션 명단)</text>
+    <text x="336" y="122" font-size="10.5" fill="#7F1D1D">번호 → 사용자 이름·인증 단계</text>
+    <text x="336" y="140" font-size="10.5" fill="#7F1D1D">로그인 시각·마지막 사용 시각·「날 기억해」 여부</text>
+    <rect x="336" y="154" width="130" height="50" rx="8" fill="#FFFFFF" stroke="#B91C1C"/>
+    <text x="401" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7F1D1D">메모리</text>
+    <text x="401" y="192" text-anchor="middle" font-size="10" fill="#991B1B">빠름 · 재시작하면 빔</text>
+    <rect x="476" y="154" width="130" height="50" rx="8" fill="#FFFFFF" stroke="#B91C1C"/>
+    <text x="541" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7F1D1D">AOF 파일(디스크)</text>
+    <text x="541" y="192" text-anchor="middle" font-size="10" fill="#991B1B">1초마다 기록 → 복구용</text>
+
+    <rect x="700" y="70" width="256" height="70" rx="10" fill="#FFFBEB" stroke="#B45309"/>
+    <text x="828" y="96" text-anchor="middle" font-weight="700" fill="#78350F">SQLite (db.sqlite3)</text>
+    <text x="828" y="118" text-anchor="middle" font-size="10.5" fill="#92400E">로그인 시도 기록(시각·성공/실패·IP)</text>
+
+    <rect x="700" y="150" width="256" height="70" rx="10" fill="#F0FDF4" stroke="#15803D"/>
+    <text x="828" y="176" text-anchor="middle" font-weight="700" fill="#14532D">users.yml</text>
+    <text x="828" y="198" text-anchor="middle" font-size="10.5" fill="#166534">계정 · 비밀번호 해시 · 그룹</text>
+  </g>
+  <line x1="244" y1="145" x2="318" y2="145" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="281" y="136" text-anchor="middle" font-size="10" fill="#475569">번호로 찾음</text>
+
+  <g font-size="11.5">
+    <rect x="24" y="250" width="932" height="110" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="44" y="276" font-weight="700" fill="#1E293B">재시작했을 때</text>
+    <text x="44" y="300" fill="#B91C1C">전 (메모리만)  명단이 비어 쿠키 번호를 모름 → 모두 로그인 화면 · 사진 액자는 다음 사진부터 401(물음표)</text>
+    <text x="44" y="324" fill="#15803D">후 (AOF 켬)    다시 뜰 때 AOF 파일을 읽어 명단 복구 → 그대로 로그인 상태</text>
+    <text x="44" y="348" font-size="10.5" fill="#475569">「날 기억해」는 저장 여부가 아니라 유지 기간만 바꿈 — 체크 안 해도 세션은 Valkey에 저장됨</text>
+  </g>
+</svg>
