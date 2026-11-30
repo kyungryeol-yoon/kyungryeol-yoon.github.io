@@ -884,6 +884,9 @@ html[data-theme] .highlight .chroma .line { display: flex; align-items: flex-sta
   scrollbar-width: none;                 /* 스크롤바 폭이 라벨을 밀어 개행시키는 것 방지(스크롤은 유지) */
 }
 .col-left::-webkit-scrollbar, .col-right::-webkit-scrollbar { width: 0; height: 0; }
+/* 오른쪽 칸은 overflow-y:auto라 가로로 넘치는 그림(배지 빛남 box-shadow)이 칸 경계에서 잘림 →
+   좌우 여백을 주고 같은 만큼 음수 margin으로 되돌려, 위치는 그대로·빛이 번질 공간만 확보(데스크톱 sticky일 때만) */
+@media (min-width: 1081px) { .col-right { padding-inline: 16px; margin-inline: -16px; } }
 .col-left .cat-tree { margin: 0; }
 .side-block { margin-bottom: var(--space-8); }
 .side-title { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; color: var(--text-faint); margin-bottom: var(--space-3); }
