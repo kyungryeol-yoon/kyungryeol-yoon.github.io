@@ -40,6 +40,8 @@
   --accent-line: color-mix(in srgb, var(--accent) 45%, var(--border));
   /* 테두리 1px 바깥에 2px 링을 덧대 3px처럼 — 크기는 그대로라 마우스 올려도 글자가 밀리지 않음 */
   --accent-ring: 0 0 0 2px var(--accent-line);
+  /* 태그 칩 바탕: 글자색 7% — 라이트·다크 모두 카드 위에서 은은하게 보임(카테고리 배지와 달리 무채색) */
+  --chip-fill: color-mix(in srgb, var(--text) 7%, transparent);
   --code-bg: #f5f1e8;
 
   /* 알림 박스 색(절제) */
@@ -249,9 +251,12 @@ html[data-theme="dark"] .cat-badge {
 .card-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); color: var(--text-faint); font-size: var(--fs-sm); }
 .card-meta .cm { display: inline-flex; align-items: center; gap: 5px; }
 .card-meta .cm svg { opacity: 0.8; }
-.card-tags { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin-top: var(--space-2); position: relative; z-index: 2; }
-.tag-sm { font-size: 0.8rem; color: var(--text-faint); }
-.tag-sm:hover { color: var(--accent); text-decoration: none; }
+/* 태그 = 무채색 사각 칩(모서리 4px) — 색·알약 모양인 카테고리 배지(.cat-badge)와 역할 구분.
+   카드(.tag-sm)·Tags 화면·오른쪽 칸(.tag)이 같은 모양. hover는 다른 요소와 같은 부드러운 청록 3px 링 */
+.card-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: var(--space-2); position: relative; z-index: 2; }
+.tag-sm { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 4px; background: var(--chip-fill); color: var(--text-soft); font-size: 0.76rem; line-height: 1.6; transition: var(--transition); }
+.tag-sm:hover { color: var(--accent); text-decoration: none; box-shadow: 0 0 0 1px var(--accent-line), var(--accent-ring); }
+.tag-hash { opacity: 0.45; margin-right: 1px; }
 .tag-more { font-size: 0.8rem; color: var(--text-faint); }
 
 /* 광고 — 본문 하단·홈 피드. 미니멀 톤: 박스 없이 가운데 정렬 + 소형 라벨 */
@@ -883,7 +888,7 @@ html[data-theme] .highlight .chroma .line { display: flex; align-items: flex-sta
 .series-count { grid-area: count; color: var(--text-faint); font-size: 0.75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cat-badge--sm { font-size: 0.66rem; padding: 0 6px; }
 .aside-tags .tag-cloud { gap: 6px; }
-.aside-tags .tag { font-size: 0.8rem; padding: 1px 9px; }
+.aside-tags .tag { font-size: 0.76rem; padding: 1px 7px; }
 .side-more { font-size: 0.75rem; color: var(--text-faint); }
 .side-more:hover { color: var(--accent); text-decoration: none; }
 .pin-summary { display: flex; align-items: center; gap: var(--space-2); cursor: pointer; list-style: none; width: 100%; }
@@ -899,8 +904,8 @@ html[data-theme] .highlight .chroma .line { display: flex; align-items: flex-sta
 .nav-backdrop.show { opacity: 1; visibility: visible; pointer-events: auto; }
 @media (min-width: 769px) { .nav-backdrop { display: none; } }   /* 데스크톱은 메뉴가 펼쳐져 있으니 백드롭 불필요 */
 .tag-cloud { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.tag { font-size: var(--fs-sm); color: var(--text-soft); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; }
-.tag:hover { border-color: var(--accent-line); box-shadow: var(--accent-ring); color: var(--accent); text-decoration: none; }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-sm); line-height: 1.6; color: var(--text-soft); background: var(--chip-fill); border-radius: 4px; padding: 2px 9px; transition: var(--transition); }
+.tag:hover { box-shadow: 0 0 0 1px var(--accent-line), var(--accent-ring); color: var(--accent); text-decoration: none; }
 .tag-c { color: var(--text-faint); }
 
 @media (max-width: 1080px) {

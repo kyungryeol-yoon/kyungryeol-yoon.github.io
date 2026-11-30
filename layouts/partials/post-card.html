@@ -19,7 +19,7 @@
   </div>
   {{ with $page.GetTerms "tags" }}
     <div class="card-tags">
-      {{ range first 3 . }}<a class="tag-sm" href="{{ .RelPermalink }}">#{{ partial "tag-label.html" . }}</a>{{ end }}
+      {{ range first 3 . }}<a class="tag-sm" href="{{ .RelPermalink }}"><span class="tag-hash">#</span>{{ partial "tag-label.html" . }}</a>{{ end }}
       {{ if gt (len .) 3 }}<span class="tag-more">+{{ sub (len .) 3 }}</span>{{ end }}
     </div>
   {{ end }}
