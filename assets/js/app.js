@@ -140,6 +140,7 @@
     root.querySelectorAll(".arch-rail-list a[data-key]").forEach((a) => rail.set(a.dataset.key, a));
     root.querySelectorAll(".arch-chips a[data-key]").forEach((a) => chips.set(a.dataset.key, a));
     let cur = null;
+    let updateMonth = null;   // 아래 월 스크롤스파이가 있으면 채워짐 — 연도가 바뀔 때도 월 강조를 다시 계산
     function setActive(key) {
       if (key === cur) return;
       [rail, chips].forEach((m) => {
@@ -149,6 +150,7 @@
       cur = key;
       // Archives 오른쪽 월 레일: 지금 연도의 월 목록만 보이게(다른 페이지엔 없음 → no-op)
       root.querySelectorAll(".arch-month-group").forEach((g) => { g.hidden = g.dataset.year !== key; });
+      if (updateMonth) updateMonth();
       const chip = chips.get(key);
       if (chip) chip.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
     }
@@ -161,21 +163,26 @@
     }, { rootMargin: "-80px 0px -60% 0px", threshold: 0 });
     sections.forEach((s) => obs.observe(s));
 
-    // 월 스크롤스파이(Archives): 화면 위쪽을 지나간 마지막 월 제목을 지금 월로 강조
+    // 월 스크롤스파이(Archives): "지금 연도" 안에서, 화면 위쪽을 지나간 마지막 월 제목을 강조.
+    // 지난 월이 아직 없으면(연도를 눌러 그 연도 제목으로 막 이동한 직후) 그 연도의 첫 월(가장 최근 달).
+    // ※ 연도 구분 없이 고르면 바로 앞 연도의 1월이 잡혀, 숨겨진 목록에만 강조가 붙는 버그가 있었음
     const months = [...root.querySelectorAll(".tl-month[id]")];
     const monthLinks = new Map([...root.querySelectorAll(".arch-month-group a[data-month]")].map((a) => [a.dataset.month, a]));
     if (months.length && monthLinks.size) {
       let curM = null, ticking = false;
       const update = () => {
         ticking = false;
-        let key = months[0].id.slice(2);
-        for (const h of months) { if (h.getBoundingClientRect().top - 100 <= 0) key = h.id.slice(2); else break; }
+        const inYear = cur ? months.filter((h) => h.id.startsWith("y-" + cur + "-")) : months;
+        if (!inYear.length) return;
+        let key = inYear[0].id.slice(2);
+        for (const h of inYear) { if (h.getBoundingClientRect().top - 100 <= 0) key = h.id.slice(2); else break; }
         if (key === curM) return;
         const p = monthLinks.get(curM); if (p) { p.classList.remove("is-active"); p.removeAttribute("aria-current"); }
         const n = monthLinks.get(key); if (n) { n.classList.add("is-active"); n.setAttribute("aria-current", "location"); }
         curM = key;
       };
       window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      updateMonth = update;
       update();
     }
   });
