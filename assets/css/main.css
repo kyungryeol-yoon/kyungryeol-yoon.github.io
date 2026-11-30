@@ -8,7 +8,8 @@
     system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
-  --measure: 70ch;          /* 본문 최대 폭(68~72ch) */
+  --measure: 70ch;          /* 본문 최대 폭(68~72ch) — 글 화면 밖(광고·검색 등)에서 사용 */
+  --measure-text: 780px;    /* 글 화면의 글자 폭(한글 한 줄 약 46자). 코드·표·그림은 칸 전체 폭 */
   --leading: 1.75;          /* 본문 줄간격 */
   --fs-base: 1.0625rem;     /* 17px */
   --fs-sm: 0.875rem;
@@ -225,7 +226,16 @@ html[data-theme="dark"] .cat-badge {
   background: oklch(0.29 calc(0.05 * var(--cm)) var(--h));
   border-color: oklch(0.38 calc(0.07 * var(--cm)) var(--h));
 }
-.cat-badge:hover { text-decoration: none; border-color: currentColor; }
+/* 마우스 올림: 배지 자기 색(hue)으로 은은하게 빛남 — 무채색 태그(청록 링)와 구분. 다크는 더 밝게 */
+.cat-badge { transition: box-shadow 0.2s var(--ease-out-expo), border-color 0.2s var(--ease-out-expo); }
+.cat-badge:hover {
+  text-decoration: none; border-color: currentColor;
+  box-shadow: 0 0 0 2px oklch(0.8 calc(0.1 * var(--cm)) var(--h) / 0.45), 0 0 14px 2px oklch(0.7 calc(0.16 * var(--cm)) var(--h) / 0.4);
+}
+html[data-theme="dark"] .cat-badge:hover {
+  box-shadow: 0 0 0 2px oklch(0.55 calc(0.12 * var(--cm)) var(--h) / 0.55), 0 0 16px 3px oklch(0.75 calc(0.16 * var(--cm)) var(--h) / 0.45);
+}
+@media (prefers-reduced-motion: reduce) { .cat-badge { transition: none; } }
 .cat-badge[data-cat="observability"]  { --h: 10;  --cm: 1; }
 .cat-badge[data-cat="data-streaming"] { --h: 38;  --cm: 1; }
 .cat-badge[data-cat="database"]       { --h: 62;  --cm: 1; }
@@ -555,17 +565,24 @@ html[data-theme="dark"] .cat-badge {
 .post {
   min-width: 0;
   display: grid;
-  /* 본문 칸은 읽기 폭(--measure)까지만, 남는 폭은 양옆으로 나눠 본문+목차 묶음을 가운데로(오른쪽 빈칸 쏠림 방지) */
-  grid-template-columns: minmax(0, var(--measure)) 240px;
+  /* 본문 칸 = 머리줄 로고 왼쪽 끝 ~ 목차 앞(왼쪽 세로선을 로고·경로·제목과 맞춤).
+     칸 안에서 글자 요소만 --measure-text로 제한하고, 코드·표·그림은 칸 전체 폭(아래 "글 화면 폭" 블록).
+     목차 없는 글도 같은 칸 나눔(오른쪽 칸이 빌 뿐) — 왼쪽 정렬이 글마다 달라지지 않게 */
+  grid-template-columns: minmax(0, 1fr) 240px;
   grid-template-areas: "head toc" "body toc";
-  justify-content: center;
   column-gap: var(--space-12);
   align-items: start;
 }
-.post:not(:has(> .toc)) { grid-template-columns: minmax(0, var(--measure)); grid-template-areas: "head" "body"; }   /* 목차 없는 글은 본문만 가운데 */
 .post-head { grid-area: head; }
 .post-body { grid-area: body; }
-.post-head, .post-body { max-width: var(--measure); min-width: 0; }
+.post-head, .post-body { min-width: 0; }
+/* 글 화면 폭: 글자는 읽기 좋은 폭까지만, 넓어서 이득인 것(코드 블록·표·그림·다이어그램)은 칸 전체 */
+.post-head > *,
+.post-body > :not(.content),
+.content > :where(p, ul, ol, dl, blockquote, h2, h3, h4, h5, h6, hr, .alert) { max-width: var(--measure-text); }   /* :where = 우선순위 낮게 → 아래 예외가 이김 */
+.content > p:has(> img) { max-width: none; }          /* 그림만 든 문단은 칸 전체 */
+.content img[src$=".svg"] { width: 100%; }            /* SVG 다이어그램은 칸 폭에 맞춰 확대(선명함 유지). 사진은 원래 크기 이하로만 */
+.post-body .ad-unit { margin-inline: 0 !important; }  /* 광고도 글자 폭 기준 왼쪽 정렬 */
 .post-title { font-size: 2rem; line-height: 1.25; letter-spacing: -0.03em; margin: var(--space-3) 0 var(--space-4); }
 .post-meta { color: var(--text-faint); font-size: var(--fs-sm); display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-8); }
 /* [M6] 공유 버튼 (Web Share API + 클립보드 폴백) */
@@ -933,7 +950,6 @@ html[data-theme] .highlight .chroma .line { display: flex; align-items: flex-sta
 @media (max-width: 768px) {
   /* 모바일: TOC를 제목·메타 바로 아래(본문 위) 일반 흐름으로 — 접이식 */
   .post { display: block; }
-  .post-head, .post-body { margin-inline: auto; }   /* 태블릿: 읽기 폭(70ch)보다 화면이 넓으면 가운데 */
   .toc {
     grid-area: auto; position: static; max-height: none; overflow: visible;
     border: 1px solid var(--border); border-radius: var(--radius); margin: 0 0 var(--space-6);
