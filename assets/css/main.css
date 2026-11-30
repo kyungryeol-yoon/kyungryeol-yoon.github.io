@@ -331,9 +331,9 @@ html[data-theme="dark"] .cat-badge:hover {
 }
 
 /* 아카이브 셸: 데스크톱 = 좌측 sticky 연도 레일 + 본문 2열, 모바일 = 상단 sticky 연도 칩 */
-.archives { max-width: var(--maxw-page); margin-inline: auto; }
+.archives { max-width: var(--maxw-page); margin-inline: auto; padding-top: var(--space-8); }   /* 홈(.layout-grid)과 같은 위 여백 → 양옆 레일 높이가 홈과 같음 */
 .arch-main { min-width: 0; }
-.arch-masthead { padding-top: var(--space-8); }
+.arch-masthead { padding-top: 0; }   /* 위 여백은 .archives가 가짐(제목 위치는 전과 같음) */
 /* Archives·Categories·Tags 공통 틀: 왼쪽 레일을 머리줄 로고 왼쪽 끝에 맞추고 본문은 남는 폭 전체.
    1081px 이상은 오른쪽 칸(200px) — Archives는 월 레일, 다른 화면은 비어 있어도 같은 정렬 */
 @media (min-width: 900px) {
@@ -353,7 +353,7 @@ html[data-theme="dark"] .cat-badge:hover {
 .arch-rail {
   position: sticky; top: 80px; align-self: start;
   max-height: calc(100vh - 100px); overflow-y: auto;
-  padding-top: var(--space-16);
+  padding-top: 0;   /* 위 여백은 .archives(바깥)에 — 안쪽에 두면 sticky(top:80px)가 칸을 끌어내려 홈보다 아래로 처짐 */
   scrollbar-width: none;
 }
 .arch-rail::-webkit-scrollbar { width: 0; height: 0; }
