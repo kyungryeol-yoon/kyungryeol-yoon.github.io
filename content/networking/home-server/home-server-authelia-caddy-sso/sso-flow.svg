@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B91C1C"/></marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="360" fill="#FFFFFF"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">요청 하나가 지나가는 길 — 입구(Caddy)에서 로그인 확인, 앱은 이름표만 받음</text>
+
+  <g font-size="12" text-anchor="middle">
+    <rect x="24" y="120" width="150" height="70" rx="10" fill="#F8FAFC" stroke="#64748B"/>
+    <text x="99" y="150" font-weight="700" fill="#1E293B">브라우저</text>
+    <text x="99" y="170" font-size="10.5" fill="#475569">쿠키 = 세션 번호표</text>
+
+    <rect x="254" y="110" width="210" height="90" rx="10" fill="#EFF6FF" stroke="#1D4ED8"/>
+    <text x="359" y="138" font-weight="700" fill="#1E3A8A">Caddy (입구 :443)</text>
+    <text x="359" y="158" font-size="10.5" fill="#1E40AF">① 손님이 보낸 Remote-* 지움</text>
+    <text x="359" y="176" font-size="10.5" fill="#1E40AF">② forward_auth로 물어봄</text>
+
+    <rect x="290" y="250" width="140" height="70" rx="10" fill="#FFFBEB" stroke="#B45309"/>
+    <text x="360" y="278" font-weight="700" fill="#78350F">Authelia</text>
+    <text x="360" y="298" font-size="10.5" fill="#92400E">"번호표 유효? 그룹 맞나?"</text>
+
+    <rect x="560" y="60" width="190" height="60" rx="10" fill="#FEF2F2" stroke="#B91C1C"/>
+    <text x="655" y="86" font-weight="700" fill="#7F1D1D">로그인 화면으로 (302)</text>
+    <text x="655" y="104" font-size="10.5" fill="#991B1B">auth.family-example…</text>
+
+    <rect x="560" y="180" width="190" height="80" rx="10" fill="#F0FDF4" stroke="#15803D"/>
+    <text x="655" y="206" font-weight="700" fill="#14532D">이름표를 붙여 넘김</text>
+    <text x="655" y="226" font-size="10.5" fill="#166534">Remote-User: alice</text>
+    <text x="655" y="243" font-size="10.5" fill="#166534">Remote-Groups: admin,album</text>
+
+    <rect x="806" y="180" width="150" height="80" rx="10" fill="#F5F3FF" stroke="#6D28D9"/>
+    <text x="881" y="210" font-weight="700" fill="#4C1D95">앱 (앨범 등)</text>
+    <text x="881" y="230" font-size="10.5" fill="#5B21B6">로그인 코드 없음</text>
+    <text x="881" y="246" font-size="10.5" fill="#5B21B6">이름표만 읽음</text>
+  </g>
+
+  <line x1="174" y1="155" x2="252" y2="155" stroke="#1D4ED8" stroke-width="1.6" marker-end="url(#b)"/>
+  <line x1="345" y1="200" x2="345" y2="248" stroke="#B45309" stroke-width="1.6" marker-end="url(#b)"/>
+  <line x1="375" y1="248" x2="375" y2="202" stroke="#B45309" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#b)"/>
+  <path d="M464 135 L520 135 L520 90 L558 90" fill="none" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#r)"/>
+  <text x="510" y="80" text-anchor="middle" font-size="10.5" fill="#991B1B">통과 못 함</text>
+  <path d="M464 175 L520 175 L520 220 L558 220" fill="none" stroke="#15803D" stroke-width="1.6" marker-end="url(#g)"/>
+  <text x="508" y="246" text-anchor="middle" font-size="10.5" fill="#166534">통과</text>
+  <line x1="750" y1="220" x2="804" y2="220" stroke="#15803D" stroke-width="1.6" marker-end="url(#g)"/>
+
+  <text x="490" y="346" text-anchor="middle" font-size="11" fill="#475569">Caddyfile에서 ①②는 route { } 안에 — 밖에 두면 Caddy 기본 순서 때문에 ①이 ② 뒤에 돌아 붙인 이름표까지 지움</text>
+</svg>
