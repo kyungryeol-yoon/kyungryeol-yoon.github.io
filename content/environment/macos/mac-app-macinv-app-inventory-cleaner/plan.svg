@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" font-family="-apple-system,'SF Pro Text','Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif">
+  <rect width="720" height="520" fill="#E9EDF3"/>
+  <rect x="70" y="24" width="580" height="460" rx="12" fill="#FBFBFC" stroke="#C9CED6"/>
+
+  <g fill="#1F2328">
+    <text x="94" y="62" font-size="17" font-weight="700">앱 삭제 — 예시 앱</text>
+    <text x="94" y="84" font-size="12" fill="#6B7280">실행하기 전에 무엇을 하는지 확인하세요 — 아직 아무것도 지우지 않았습니다</text>
+  </g>
+
+  <!-- 휴지통으로 옮길 것 -->
+  <text x="94" y="118" font-size="12.5" font-weight="700" fill="#1F2328">휴지통으로 옮길 것 5개</text>
+  <rect x="90" y="128" width="540" height="168" rx="10" fill="#F3F5F8" stroke="#E5E7EB"/>
+  <g font-size="12" fill="#1F2328">
+    <rect x="104" y="142" width="14" height="14" rx="3" fill="#2F6FEB"/><text x="107" y="154" fill="#fff" font-size="11">✓</text>
+    <text x="128" y="154">/Applications/예시 앱.app</text><text x="616" y="154" text-anchor="end" fill="#6B7280">412 MB</text>
+    <rect x="104" y="172" width="14" height="14" rx="3" fill="#2F6FEB"/><text x="107" y="184" fill="#fff" font-size="11">✓</text>
+    <text x="128" y="184">~/Library/Application Support/예시 앱</text><text x="616" y="184" text-anchor="end" fill="#6B7280">1.8 GB</text>
+    <rect x="104" y="202" width="14" height="14" rx="3" fill="#2F6FEB"/><text x="107" y="214" fill="#fff" font-size="11">✓</text>
+    <text x="128" y="214">~/Library/Caches/com.example.app</text><text x="616" y="214" text-anchor="end" fill="#6B7280">640 MB</text>
+    <rect x="104" y="232" width="14" height="14" rx="3" fill="#2F6FEB"/><text x="107" y="244" fill="#fff" font-size="11">✓</text>
+    <text x="128" y="244">~/Library/Preferences/com.example.app.plist</text><text x="616" y="244" text-anchor="end" fill="#6B7280">12 KB</text>
+    <rect x="104" y="262" width="14" height="14" rx="3" fill="#fff" stroke="#AEB4BE"/>
+    <text x="128" y="274" fill="#6B7280">~/Library/Logs/Example</text>
+    <rect x="300" y="262" width="66" height="16" rx="4" fill="#FEF3C7"/><text x="333" y="274" text-anchor="middle" font-size="10" fill="#92400E">확신 낮음</text>
+    <text x="616" y="274" text-anchor="end" fill="#6B7280">3 MB</text>
+  </g>
+
+  <!-- 남기는 것 -->
+  <text x="94" y="324" font-size="12.5" font-weight="700" fill="#1F2328">남기는 것 2개</text>
+  <rect x="90" y="334" width="540" height="56" rx="10" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <g font-size="12" fill="#14532D">
+    <text x="104" y="356">~/Library/Application Support/Example Shared — 같은 회사의 다른 앱이 씀</text>
+    <text x="104" y="376">Cookies · IndexedDB — 로그인 정보</text>
+  </g>
+
+  <text x="94" y="414" font-size="12" font-weight="600" fill="#1F2328">💾 회수 예상 2.9 GB</text>
+  <text x="94" y="434" font-size="11" fill="#6B7280">휴지통으로 옮깁니다 — 휴지통을 비우기 전까지는 디스크가 실제로 비지 않습니다.</text>
+
+  <rect x="456" y="446" width="80" height="26" rx="6" fill="#FFFFFF" stroke="#C9CED6"/><text x="496" y="464" text-anchor="middle" font-size="12.5" fill="#1F2328">취소</text>
+  <rect x="546" y="446" width="84" height="26" rx="6" fill="#DC2626"/><text x="588" y="464" text-anchor="middle" font-size="12.5" fill="#fff">삭제</text>
+
+  <text x="360" y="508" text-anchor="middle" font-size="11" fill="#64748B">앱 코드의 확인 화면 구성을 바탕으로 그린 도안입니다 — 경로·숫자는 예시</text>
+</svg>

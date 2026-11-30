@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="-apple-system,'SF Pro Text','Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif">
+  <rect width="720" height="400" fill="#E9EDF3"/>
+  <!-- 메뉴 막대 -->
+  <rect width="720" height="30" fill="#F6F7F9" opacity="0.95"/>
+  <line x1="0" y1="30" x2="720" y2="30" stroke="#D5D9E0"/>
+  <g fill="#1F2328" font-size="13">
+    
+    <text x="708" y="20" text-anchor="end">11월 30일 (월) 오후 7:40</text>
+  </g>
+  <!-- DiSwitch 아이콘(눌린 상태) -->
+  <rect x="514" y="4" width="32" height="22" rx="5" fill="#D3D8E0"/>
+  <g fill="none" stroke="#1F2328" stroke-width="1.5">
+    <rect x="519" y="8" width="13" height="9" rx="1.5"/>
+    <rect x="527" y="12" width="13" height="9" rx="1.5" fill="#D3D8E0"/>
+  </g>
+
+  <!-- 드롭다운 메뉴 -->
+  <rect x="330" y="36" width="300" height="282" rx="10" fill="#FBFBFC" stroke="#C9CED6"/>
+  <g font-size="13" fill="#1F2328">
+    <text x="346" y="60" font-size="11.5" font-weight="600" fill="#6B7280">외부 모니터 (32" OLED)</text>
+    <text x="346" y="86">✓</text><text x="366" y="86">Mac mini  ◀︎</text>
+    <rect x="336" y="96" width="288" height="24" rx="5" fill="#2F6FEB"/>
+    <text x="366" y="113" fill="#FFFFFF">MacBook Pro</text>
+    <text x="366" y="140">Nintendo Switch 2</text>
+    <line x1="342" y1="153" x2="618" y2="153" stroke="#E2E5EA"/>
+    <text x="346" y="174" font-size="11.5" font-weight="600" fill="#6B7280">보조 모니터 (27")</text>
+    <text x="366" y="198" fill="#9AA1AC">DDC 응답 없음 — 전환할 수 없음</text>
+    <line x1="342" y1="212" x2="618" y2="212" stroke="#E2E5EA"/>
+    <text x="366" y="236">새로고침</text>
+    <text x="366" y="262">설정…</text><text x="596" y="262" fill="#9AA1AC" text-anchor="end">⌘,</text>
+    <line x1="342" y1="275" x2="618" y2="275" stroke="#E2E5EA"/>
+    <text x="366" y="299">끝내기</text><text x="596" y="299" fill="#9AA1AC" text-anchor="end">⌘Q</text>
+  </g>
+
+  <!-- 설명 -->
+  <g font-size="12" fill="#334155">
+    <text x="24" y="80" font-weight="700" fill="#1E293B">모니터별로 입력 목록</text>
+    <text x="24" y="100">✓ = 지금 모니터가 보여 주는 입력</text>
+    <text x="24" y="120">◀︎ = 이 맥이 연결된 입력(표시는 바꿀 수 있음)</text>
+    <text x="24" y="150" font-weight="700" fill="#1E293B">이름은 직접 붙인 별칭</text>
+    <text x="24" y="170">처음엔 「입력 17」처럼 번호로 나옴</text>
+    <text x="24" y="200" font-weight="700" fill="#1E293B">DDC를 못 읽는 모니터</text>
+    <text x="24" y="220">목록 대신 안내 한 줄</text>
+  </g>
+  <line x1="300" y1="96" x2="340" y2="86" stroke="#94A3B8" stroke-dasharray="3 3"/>
+  <line x1="300" y1="166" x2="360" y2="113" stroke="#94A3B8" stroke-dasharray="3 3"/>
+  <line x1="300" y1="216" x2="360" y2="198" stroke="#94A3B8" stroke-dasharray="3 3"/>
+
+  <text x="360" y="384" text-anchor="middle" font-size="11" fill="#64748B">앱 코드의 메뉴 구성을 바탕으로 그린 도안입니다 — 실제 화면과 조금 다를 수 있습니다</text>
+</svg>

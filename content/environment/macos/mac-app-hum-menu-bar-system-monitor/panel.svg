@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" font-family="-apple-system,'SF Pro Text','Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif">
+  <rect width="720" height="760" fill="#E9EDF3"/>
+  <!-- 팝오버 -->
+  <path d="M352 22 L360 12 L368 22 Z" fill="#FBFBFC" stroke="#C9CED6"/>
+  <rect x="190" y="22" width="340" height="710" rx="12" fill="#FBFBFC" stroke="#C9CED6"/>
+  <rect x="353" y="21" width="14" height="3" fill="#FBFBFC"/>
+
+  <!-- 머리 -->
+  <g fill="#1F2328">
+    <text x="210" y="62" font-size="18" font-weight="700">여유로워요</text>
+    <text x="510" y="64" font-size="26" font-weight="700" text-anchor="end" fill="#15803D">23%</text>
+  </g>
+  <!-- 그래프 -->
+  <rect x="210" y="76" width="300" height="56" rx="8" fill="#F1F3F6"/>
+  <path d="M214 120 L234 116 L254 118 L274 108 L294 112 L314 96 L334 104 L354 110 L374 100 L394 106 L414 114 L434 110 L454 112 L474 104 L494 108 L506 106 L506 128 L214 128 Z" fill="#30D158" opacity="0.25"/>
+  <path d="M214 120 L234 116 L254 118 L274 108 L294 112 L314 96 L334 104 L354 110 L374 100 L394 106 L414 114 L434 110 L454 112 L474 104 L494 108 L506 106" fill="none" stroke="#30D158" stroke-width="1.6"/>
+  <text x="506" y="88" text-anchor="end" font-size="9.5" fill="#9AA1AC">최근 2분</text>
+
+  <!-- 성능 -->
+  <text x="210" y="160" font-size="12" font-weight="700" fill="#6B7280">성능</text>
+  <rect x="204" y="168" width="312" height="150" rx="10" fill="#F3F5F8" stroke="#E5E7EB"/>
+  <g font-size="12.5" fill="#1F2328">
+    <text x="218" y="192" font-weight="600">CPU</text><text x="500" y="192" text-anchor="end">18%</text>
+    <rect x="218" y="198" width="282" height="6" rx="3" fill="#E5E7EB"/><rect x="218" y="198" width="51" height="6" rx="3" fill="#30D158"/>
+    <text x="218" y="218" font-size="10.5" fill="#6B7280">사용자 11% · 시스템 7% · 대기 82%</text>
+    <text x="218" y="242" font-weight="600">메모리</text><text x="500" y="242" text-anchor="end">압박 낮음</text>
+    <rect x="218" y="248" width="282" height="6" rx="3" fill="#E5E7EB"/><rect x="218" y="248" width="180" height="6" rx="3" fill="#30D158"/>
+    <text x="218" y="268" font-size="10.5" fill="#6B7280">스왑 0 · 앱 9.1GB · 고정 2.0GB · 압축 1.2GB</text>
+    <text x="218" y="292" font-weight="600">GPU</text><text x="500" y="292" text-anchor="end">23%</text>
+    <rect x="218" y="298" width="282" height="6" rx="3" fill="#E5E7EB"/><rect x="218" y="298" width="65" height="6" rx="3" fill="#30D158"/>
+  </g>
+
+  <!-- 저장·연결 -->
+  <text x="210" y="346" font-size="12" font-weight="700" fill="#6B7280">저장 공간 · 연결</text>
+  <rect x="204" y="354" width="312" height="130" rx="10" fill="#F3F5F8" stroke="#E5E7EB"/>
+  <g font-size="12.5" fill="#1F2328">
+    <text x="218" y="378" font-weight="600">저장 공간</text><text x="500" y="378" text-anchor="end">58% 사용</text>
+    <rect x="218" y="384" width="282" height="6" rx="3" fill="#E5E7EB"/><rect x="218" y="384" width="164" height="6" rx="3" fill="#3B82F6"/>
+    <text x="218" y="414" font-weight="600">네트워크 · 유선</text><text x="500" y="414" text-anchor="end">192.168.0.•••</text>
+    <text x="218" y="432" font-size="10.5" fill="#6B7280">받기 1.2MB/s · 보내기 84KB/s</text>
+    <text x="218" y="462" font-weight="600">발열</text><text x="500" y="462" text-anchor="end">정상</text>
+    <text x="218" y="476" font-size="10.5" fill="#6B7280">괜찮아요</text>
+  </g>
+
+  <!-- 많이 쓰는 프로그램 -->
+  <text x="210" y="512" font-size="12" font-weight="700" fill="#6B7280">많이 쓰는 프로그램</text>
+  <text x="510" y="512" text-anchor="end" font-size="10" fill="#9AA1AC">내 계정 프로그램 · CPU 순</text>
+  <rect x="204" y="520" width="312" height="110" rx="10" fill="#F3F5F8" stroke="#E5E7EB"/>
+  <g font-size="12.5" fill="#1F2328">
+    <rect x="218" y="532" width="18" height="18" rx="4" fill="#4285F4"/><text x="244" y="546">브라우저</text><text x="500" y="546" text-anchor="end">12%</text>
+    <rect x="210" y="560" width="300" height="30" rx="6" fill="#E7EAEF"/>
+    <rect x="218" y="566" width="18" height="18" rx="4" fill="#A855F7"/><text x="244" y="580">코드 편집기</text>
+    <rect x="452" y="566" width="48" height="18" rx="5" fill="#FFFFFF" stroke="#D5D9E0"/><text x="476" y="579" text-anchor="middle" font-size="11">종료</text>
+    <rect x="218" y="600" width="18" height="18" rx="4" fill="#F59E0B"/><text x="244" y="614">음악</text><text x="500" y="614" text-anchor="end">2%</text>
+  </g>
+  <text x="210" y="646" font-size="10" fill="#9AA1AC">도우미 프로세스는 앱 하나로 묶음 · 마우스를 올리면 종료 버튼</text>
+
+  <!-- 잠자기 -->
+  <text x="210" y="672" font-size="12" font-weight="700" fill="#6B7280">잠자기를 막는 프로그램</text>
+  <rect x="204" y="680" width="312" height="36" rx="10" fill="#F3F5F8" stroke="#E5E7EB"/>
+  <text x="218" y="703" font-size="12.5" fill="#1F2328">영상 재생 앱</text>
+  <text x="500" y="703" text-anchor="end" font-size="11" fill="#6B7280">화면 켜 둠</text>
+
+  <text x="360" y="752" text-anchor="middle" font-size="11" fill="#64748B">앱 코드의 상태 창 구성을 바탕으로 그린 도안입니다 — 숫자·프로그램 이름은 예시</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" font-family="-apple-system,'SF Pro Text','Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif">
+  <defs>
+    <g id="chip">
+      <!-- 핀(변마다 3개) -->
+      <g fill="#1F2328">
+        <rect x="9" y="0" width="3" height="5" rx="1.5"/><rect x="18.5" y="0" width="3" height="5" rx="1.5"/><rect x="28" y="0" width="3" height="5" rx="1.5"/>
+        <rect x="9" y="35" width="3" height="5" rx="1.5"/><rect x="18.5" y="35" width="3" height="5" rx="1.5"/><rect x="28" y="35" width="3" height="5" rx="1.5"/>
+        <rect x="0" y="9" width="5" height="3" rx="1.5"/><rect x="0" y="18.5" width="5" height="3" rx="1.5"/><rect x="0" y="28" width="5" height="3" rx="1.5"/>
+        <rect x="35" y="9" width="5" height="3" rx="1.5"/><rect x="35" y="18.5" width="5" height="3" rx="1.5"/><rect x="35" y="28" width="5" height="3" rx="1.5"/>
+      </g>
+      <rect x="5.5" y="5.5" width="29" height="29" rx="7" fill="none" stroke="#1F2328" stroke-width="3.2"/>
+    </g>
+  </defs>
+  <rect width="720" height="220" fill="#FFFFFF"/>
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#1E293B">메뉴 막대의 칩 아이콘 — 안쪽 색이 바쁜 정도(CPU·GPU 중 더 바쁜 쪽)</text>
+
+  <g font-size="13" fill="#1F2328">
+    <!-- 초록 -->
+    <rect x="30" y="56" width="200" height="40" rx="8" fill="#F3F4F6"/>
+    <g transform="translate(46,61) scale(0.75)"><use href="#chip"/><rect x="12" y="12" width="16" height="16" rx="3" fill="#30D158"/></g>
+    <text x="88" y="82" fill="#6B7280">12%</text>
+    <text x="130" y="140" text-anchor="middle" font-weight="700" fill="#15803D">여유로워요</text>
+    <text x="130" y="160" text-anchor="middle" font-size="11.5" fill="#6B7280">0~50%</text>
+
+    <!-- 주황 -->
+    <rect x="260" y="56" width="200" height="40" rx="8" fill="#F3F4F6"/>
+    <g transform="translate(276,61) scale(0.75)"><use href="#chip"/><rect x="12" y="12" width="16" height="16" rx="3" fill="#FF9F0A"/></g>
+    <text x="318" y="82" fill="#6B7280">78%</text>
+    <text x="360" y="140" text-anchor="middle" font-weight="700" fill="#C2410C">바빠요</text>
+    <text x="360" y="160" text-anchor="middle" font-size="11.5" fill="#6B7280">75% 근처 — 색상환을 따라 서서히</text>
+
+    <!-- 빨강 -->
+    <rect x="490" y="56" width="200" height="40" rx="8" fill="#F3F4F6"/>
+    <g transform="translate(506,61) scale(0.75)"><use href="#chip"/><rect x="12" y="12" width="16" height="16" rx="3" fill="#FF453A"/></g>
+    <text x="548" y="82" fill="#6B7280">96%</text>
+    <text x="590" y="140" text-anchor="middle" font-weight="700" fill="#B91C1C">아주 바빠요</text>
+    <text x="590" y="160" text-anchor="middle" font-size="11.5" fill="#6B7280">92% 이상</text>
+  </g>
+  <text x="360" y="204" text-anchor="middle" font-size="11" fill="#64748B">옆 숫자는 설정에서 끌 수 있음 · 앱 코드의 아이콘 그리기를 바탕으로 그린 도안입니다</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" font-family="-apple-system,'SF Pro Text','Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif">
+  <rect width="720" height="440" fill="#E9EDF3"/>
+  <!-- 창 -->
+  <rect x="60" y="20" width="600" height="390" rx="12" fill="#FBFBFC" stroke="#C9CED6"/>
+  <circle cx="80" cy="38" r="6" fill="#FF5F57"/><circle cx="100" cy="38" r="6" fill="#FEBC2E"/><circle cx="120" cy="38" r="6" fill="#28C840"/>
+  <text x="360" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#1F2328">DiSwitch 설정</text>
+  <!-- 탭 -->
+  <g font-size="11.5" text-anchor="middle" fill="#4B5563">
+    <rect x="252" y="56" width="64" height="44" rx="7" fill="none"/>
+    <text x="284" y="76">⚙︎</text><text x="284" y="93">일반</text>
+    <text x="360" y="76">🖌</text><text x="360" y="93">아이콘</text>
+    <rect x="404" y="56" width="64" height="44" rx="7" fill="#E4E7EC"/>
+    <text x="436" y="76" fill="#2F6FEB">☰</text><text x="436" y="93" fill="#2F6FEB" font-weight="600">입력</text>
+  </g>
+  <line x1="60" y1="108" x2="660" y2="108" stroke="#E2E5EA"/>
+
+  <!-- 모니터 줄 -->
+  <g font-size="12.5" fill="#1F2328">
+    <text x="84" y="136" fill="#6B7280">모니터</text>
+    <text x="140" y="136" font-weight="700">외부 모니터 (32" OLED)</text>
+    <rect x="456" y="120" width="180" height="24" rx="6" fill="#FFFFFF" stroke="#C9CED6"/>
+    <text x="546" y="137" text-anchor="middle" font-size="12">모니터에서 번호 다시 읽기</text>
+  </g>
+
+  <!-- 표 카드 -->
+  <rect x="80" y="156" width="560" height="196" rx="10" fill="#F3F5F8" stroke="#E2E5EA"/>
+  <g font-size="11.5" fill="#6B7280">
+    <text x="96" y="178">메뉴</text><text x="140" y="178">번호</text><text x="210" y="178">포트</text><text x="380" y="178">별칭</text>
+  </g>
+  <line x1="92" y1="186" x2="628" y2="186" stroke="#E2E5EA"/>
+  <g font-size="12.5" fill="#1F2328">
+    <!-- 행 -->
+    <g>
+      <rect x="98" y="196" width="14" height="14" rx="3" fill="#2F6FEB"/><text x="101" y="208" fill="#fff" font-size="11">✓</text>
+      <text x="140" y="208">17</text>
+      <rect x="206" y="194" width="150" height="20" rx="5" fill="#fff" stroke="#D5D9E0"/><text x="214" y="208" fill="#9AA1AC">표준: HDMI 1</text>
+      <rect x="376" y="194" width="250" height="20" rx="5" fill="#fff" stroke="#D5D9E0"/><text x="384" y="208">Nintendo Switch 2</text>
+    </g>
+    <g>
+      <rect x="98" y="226" width="14" height="14" rx="3" fill="#2F6FEB"/><text x="101" y="238" fill="#fff" font-size="11">✓</text>
+      <text x="140" y="238">18  ◀︎</text>
+      <rect x="206" y="224" width="150" height="20" rx="5" fill="#fff" stroke="#D5D9E0"/><text x="214" y="238" fill="#9AA1AC">표준: HDMI 2</text>
+      <rect x="376" y="224" width="250" height="20" rx="5" fill="#fff" stroke="#D5D9E0"/><text x="384" y="238">Mac mini</text>
+    </g>
+    <g>
+      <rect x="98" y="256" width="14" height="14" rx="3" fill="#2F6FEB"/><text x="101" y="268" fill="#fff" font-size="11">✓</text>
+      <text x="140" y="268">21</text>
+      <rect x="206" y="254" width="150" height="20" rx="5" fill="#fff" stroke="#D5D9E0"/><text x="214" y="268">USB-C</text>
+      <rect x="376" y="254" width="250" height="20" rx="5" fill="#fff" stroke="#D5D9E0"/><text x="384" y="268">MacBook Pro</text>
+    </g>
+    <g>
+      <rect x="98" y="286" width="14" height="14" rx="3" fill="#fff" stroke="#AEB4BE"/>
+      <text x="140" y="298" fill="#9AA1AC">15</text>
+      <rect x="206" y="284" width="150" height="20" rx="5" fill="#fff" stroke="#D5D9E0"/><text x="214" y="298" fill="#9AA1AC">표준: DisplayPort 1</text>
+      <rect x="376" y="284" width="250" height="20" rx="5" fill="#fff" stroke="#D5D9E0"/><text x="384" y="298" fill="#B4BAC4">입력 15</text>
+    </g>
+  </g>
+  <text x="96" y="334" font-size="11" fill="#6B7280">모니터가 알려 준 입력 번호예요. 체크를 끄면 메뉴에서 숨겨요.</text>
+
+  <!-- 설명 말풍선 -->
+  <g font-size="11" fill="#2F6FEB">
+    <text x="210" y="378">포트는 참고용 표준 이름 — 눌러서 실제 포트로 고를 수 있음</text>
+  </g>
+  <text x="360" y="428" text-anchor="middle" font-size="11" fill="#64748B">앱 코드의 설정 화면 구성을 바탕으로 그린 도안입니다 — 실제 화면과 조금 다를 수 있습니다</text>
+</svg>
