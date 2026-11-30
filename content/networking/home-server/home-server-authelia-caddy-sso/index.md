@@ -1,6 +1,6 @@
 ---
 title: "집 서버 통합 로그인 — Caddy forward_auth와 Authelia로 앱마다 로그인 없애기"
-date: 2026-11-24
+date: 2026-10-15
 tags: [authelia, caddy, forward-auth, sso, home-server, kubernetes, reverse-proxy, authentication]
 description: "집 서버 앱마다 로그인을 만들지 않고 입구(Caddy) 한 곳에서 Authelia로 확인하는 통합 로그인(SSO)을 쉽게 정리합니다. forward_auth 설정, route 순서 함정, 431 오류, enableServiceLinks 충돌, 그룹별 접근 제어와 확인 방법까지 다룹니다."
 series: "집 서버 로그인"

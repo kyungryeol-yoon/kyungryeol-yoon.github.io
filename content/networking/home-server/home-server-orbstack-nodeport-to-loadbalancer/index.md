@@ -1,6 +1,6 @@
 ---
 title: "[Kubernetes] 🚪 NodePort 30443 대신 LoadBalancer로 443 열기 — OrbStack 집 서버"
-date: 2026-11-29T01:00:00Z
+date: 2026-09-25
 tags: [kubernetes, nodeport, loadbalancer, orbstack, service, caddy, port-forwarding, home-server]
 description: "NodePort는 30000~32767만 쓸 수 있어 집 안에서 :30443을 입력해야 했습니다. OrbStack에서 Service를 LoadBalancer로 바꿔 맥 미니 443을 직접 열고, 공유기 포트포워드를 끊김 없이 옮긴 4단계 순서와 확인 명령을 함께 정리합니다."
 series: "집 서버 네트워크"

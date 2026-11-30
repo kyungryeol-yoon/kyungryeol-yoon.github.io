@@ -1,6 +1,6 @@
 ---
 title: "헤더 인증(Remote-User)을 믿으려면 NetworkPolicy가 필요한 이유 — 집 서버 쿠버네티스 안쪽 구멍 막기"
-date: 2026-11-28
+date: 2026-10-30
 tags: [networkpolicy, kubernetes, authelia, trusted-header, remote-user, home-server, security, orbstack]
 description: "Caddy가 붙인 Remote-User 헤더를 앱이 그대로 믿는 집 서버에서, 쿠버네티스 안쪽 pod가 가짜 헤더로 앱을 직접 부를 수 있던 구멍을 NetworkPolicy 허용 목록으로 막고 실제로 막혔는지 확인하는 방법을 정리합니다. AND/OR 실수와 Egress 판단도 다룹니다."
 series: "집 서버 로그인"

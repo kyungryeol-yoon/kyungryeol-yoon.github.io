@@ -1,6 +1,6 @@
 ---
 title: "[Kubernetes] 🆚 Caddy vs Ingress vs Gateway API — 집 서버엔 무엇이 맞을까"
-date: 2026-11-29T02:00:00Z
+date: 2026-09-30
 tags: [caddy, gateway-api, ingress, ingress-nginx, cert-manager, envoy-gateway, home-server, kubernetes]
 description: "Ingress는 기능이 동결됐고 ingress-nginx는 2026년 3월 지원이 끝났습니다. 후속인 Gateway API와 Caddy를 보안·부하·인증서 자동 갱신 기준으로 비교하고, 혼자 운영하는 쿠버네티스 집 서버에 무엇이 맞는지 예제 yaml과 함께 정리합니다."
 series: "집 서버 네트워크"
@@ -46,7 +46,7 @@ drive.example.duckdns.org {
 }
 ```
 
-`(authelia)`는 재사용 스니펫이고, 각 도메인 블록에서 `import authelia` 한 줄로 로그인을 붙입니다.
+`(authelia)`는 재사용 스니펫이고, 각 도메인 블록에서 `import authelia` 한 줄로 로그인을 붙입니다. 이 로그인 구성(Authelia 설정, `route`가 꼭 필요한 이유 등)은 [집 서버 통합 로그인 — Caddy forward_auth와 Authelia](/networking/home-server/home-server-authelia-caddy-sso/)에서 자세히 다룹니다.
 
 ---
 

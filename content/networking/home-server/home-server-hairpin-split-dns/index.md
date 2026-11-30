@@ -1,6 +1,6 @@
 ---
 title: "[Networking] 🔁 집 안에서 내 도메인이 느린 이유 — 헤어핀 NAT와 CoreDNS split DNS"
-date: 2026-11-29
+date: 2026-09-15
 tags: [hairpin-nat, split-dns, coredns, dns, home-server, iptime, orbstack, kubernetes]
 description: "집 안에서 내 도메인으로 접속하면 20MB/s로 느려지는 원인은 공유기 헤어핀 NAT입니다. 집 안 전용 CoreDNS로 split DNS를 구성하고 iptime 공유기 DHCP DNS 한 칸만 바꿔 기기 설정 없이 1Gbps로 직행하는 방법과 겪은 오류까지 정리합니다."
 series: "집 서버 네트워크"

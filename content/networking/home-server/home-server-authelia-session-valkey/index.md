@@ -1,6 +1,6 @@
 ---
 title: "Authelia 재시작하면 모두 로그아웃될 때 — Valkey AOF로 세션 유지하기"
-date: 2026-11-26
+date: 2026-10-21
 tags: [authelia, valkey, redis, session, aof, home-server, kubernetes, remember-me]
 description: "Authelia를 재시작할 때마다 가족 모두 로그아웃되던 문제를 Valkey(Redis 호환) 세션 저장소와 AOF 디스크 기록으로 해결한 과정과, 「날 기억해」가 실제로 무엇을 어디에 저장하는지 Authelia 소스 기준으로 쉽게 정리합니다. 옵션별 설명과 확인 방법도 함께 다룹니다."
 series: "집 서버 로그인"

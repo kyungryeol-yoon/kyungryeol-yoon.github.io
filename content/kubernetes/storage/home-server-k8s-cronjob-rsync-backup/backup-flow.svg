@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B91C1C"/></marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="400" fill="#FFFFFF"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">매일 04:00 백업 — 원본이 이상하면 아무것도 안 하고 멈춤</text>
+
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="24" y="60" width="130" height="56" rx="10" fill="#F8FAFC" stroke="#64748B"/>
+    <text x="89" y="84" font-weight="700" fill="#1E293B">CronJob 04:00</text>
+    <text x="89" y="102" font-size="10" fill="#475569">하나씩만(Forbid)</text>
+
+    <rect x="194" y="60" width="160" height="56" rx="10" fill="#FFFBEB" stroke="#B45309"/>
+    <text x="274" y="84" font-weight="700" fill="#78350F">① 디스크 붙었나</text>
+    <text x="274" y="102" font-size="10" fill="#92400E">stat -f 크기 ≠ 내장 디스크</text>
+    <rect x="394" y="60" width="160" height="56" rx="10" fill="#FFFBEB" stroke="#B45309"/>
+    <text x="474" y="84" font-weight="700" fill="#78350F">② 원본 폴더 비었나</text>
+    <text x="474" y="102" font-size="10" fill="#92400E">Album·Drive 핵심 폴더</text>
+    <rect x="594" y="60" width="170" height="56" rx="10" fill="#FFFBEB" stroke="#B45309"/>
+    <text x="679" y="84" font-weight="700" fill="#78350F">③ 갑자기 줄었나</text>
+    <text x="679" y="102" font-size="10" fill="#92400E">파일 수 &lt; 지난 백업의 절반</text>
+
+    <rect x="804" y="60" width="152" height="56" rx="10" fill="#FEF2F2" stroke="#B91C1C"/>
+    <text x="880" y="84" font-weight="700" fill="#7F1D1D">멈춤(실패)</text>
+    <text x="880" y="102" font-size="10" fill="#991B1B">백업은 손대지 않음</text>
+  </g>
+  <line x1="154" y1="88" x2="192" y2="88" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="354" y1="88" x2="392" y2="88" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="554" y1="88" x2="592" y2="88" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="764" y1="88" x2="802" y2="88" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#r)"/>
+  <text x="783" y="134" text-anchor="middle" font-size="10" fill="#991B1B">하나라도 걸리면</text>
+  <path d="M679 116 L679 160 L130 160 L130 186" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="400" y="152" text-anchor="middle" font-size="10" fill="#475569">모두 통과</text>
+
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="24" y="188" width="212" height="76" rx="10" fill="#EFF6FF" stroke="#1D4ED8"/>
+    <text x="130" y="212" font-weight="700" fill="#1E3A8A">④ rsync 미러</text>
+    <text x="130" y="232" font-size="10" fill="#1E40AF">SSD → HDD · 50MB/s 제한</text>
+    <text x="130" y="250" font-size="10" fill="#1E40AF">캐시·휴지통 제외</text>
+
+    <rect x="276" y="188" width="212" height="76" rx="10" fill="#FDF4FF" stroke="#A21CAF"/>
+    <text x="382" y="212" font-weight="700" fill="#701A75">지울·덮어쓸 파일</text>
+    <text x="382" y="232" font-size="10" fill="#86198F">바로 안 버리고 _deleted/날짜/로</text>
+    <text x="382" y="250" font-size="10" fill="#86198F">30일 뒤 삭제</text>
+
+    <rect x="528" y="188" width="200" height="76" rx="10" fill="#EFF6FF" stroke="#1D4ED8"/>
+    <text x="628" y="212" font-weight="700" fill="#1E3A8A">⑤ SQLite DB는 따로</text>
+    <text x="628" y="232" font-size="10" fill="#1E40AF">sqlite .backup</text>
+    <text x="628" y="250" font-size="10" fill="#1E40AF">+ integrity_check = ok</text>
+
+    <rect x="768" y="188" width="188" height="76" rx="10" fill="#EFF6FF" stroke="#1D4ED8"/>
+    <text x="862" y="212" font-weight="700" fill="#1E3A8A">⑥ 다시 대조</text>
+    <text x="862" y="232" font-size="10" fill="#1E40AF">차이 0개 +</text>
+    <text x="862" y="250" font-size="10" fill="#1E40AF">파일 수 일치</text>
+  </g>
+  <line x1="236" y1="226" x2="274" y2="226" stroke="#A21CAF" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="488" y1="226" x2="526" y2="226" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="728" y1="226" x2="766" y2="226" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <g font-size="11.5">
+    <rect x="24" y="300" width="932" height="84" rx="10" fill="#F0FDF4" stroke="#15803D"/>
+    <text x="44" y="326" font-weight="700" fill="#14532D">⑦ 결과 한 줄 → /dev/termination-log → pod 상태에 남음 (로그를 안 뒤져도 됨)</text>
+    <text x="44" y="350" font-size="11" fill="#166534" font-family="ui-monospace,Menlo,monospace">성공 · 복사 1.2GB · Album 12345개 · Drive 678개 · 대조 일치 · _deleted 보관 300MB</text>
+    <text x="44" y="372" font-size="10.5" fill="#475569">원본은 readOnly 마운트 · HDD 폴더는 hostPath type: Directory(빠지면 pod가 안 떠서 내장 디스크에 잘못 쓰지 않음)</text>
+  </g>
+  <line x1="862" y1="264" x2="862" y2="298" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>

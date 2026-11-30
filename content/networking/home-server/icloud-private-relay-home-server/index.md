@@ -1,6 +1,6 @@
 ---
 title: "[Networking] 🍎 iCloud 비공개 릴레이와 집 서버 — 사파리만 바깥으로 도는 이유"
-date: 2026-11-29T03:00:00Z
+date: 2026-10-09
 tags: [icloud-private-relay, safari, split-dns, dns, home-server, iphone, doh, dot]
 description: "iCloud 비공개 릴레이가 켜진 아이폰 사파리는 집 안 DNS를 거치지 않아 집 서버 접속이 애플 릴레이를 거쳐 바깥으로 돕니다. 애플 공식 문서 기준으로 원인과 경로 확인법, 기기별 끄기·집 DNS 차단 선택지와 트레이드오프, 안드로이드·크롬과의 차이를 정리합니다."
 series: "집 서버 네트워크"
