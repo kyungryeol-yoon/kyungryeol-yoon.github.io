@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="430" fill="#FFFFFF"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">WireGuard — 공개키를 서로 적어 두고, UDP 포트 하나로 두 기기 사이에 전용 복도</text>
+
+  <!-- 집 서버 -->
+  <rect x="24" y="64" width="290" height="250" rx="12" fill="#F0FDF4" stroke="#15803D"/>
+  <text x="169" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#14532D">집 서버</text>
+  <text x="169" y="110" text-anchor="middle" font-size="11" fill="#166534">공유기 포트포워드 51820/udp (이것 하나)</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="44" y="126" width="250" height="44" rx="8" fill="#FFFFFF" stroke="#15803D"/>
+    <text x="169" y="145" font-weight="700" fill="#14532D">wg0  10.8.0.1</text>
+    <text x="169" y="161" font-size="11" fill="#166534">ListenPort 51820</text>
+    <rect x="44" y="180" width="250" height="56" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+    <text x="169" y="198" fill="#1E293B">내 개인키 (밖에 안 나감)</text>
+    <text x="169" y="216" fill="#1D4ED8">상대: 원격 PC 공개키</text>
+    <text x="169" y="230" font-size="11" fill="#475569">AllowedIPs 10.8.0.2/32</text>
+    <rect x="44" y="246" width="250" height="50" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="4 3"/>
+    <text x="169" y="266" font-size="11" fill="#475569">키가 안 맞는 패킷에는</text>
+    <text x="169" y="283" font-size="11" fill="#475569">아무 응답도 안 함(조용함)</text>
+  </g>
+
+  <!-- 원격 PC -->
+  <rect x="666" y="64" width="290" height="250" rx="12" fill="#F8FAFC" stroke="#64748B"/>
+  <text x="811" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">원격 PC (다른 장소)</text>
+  <text x="811" y="110" text-anchor="middle" font-size="11" fill="#475569">NAT 뒤 — 들어오는 포트 없음</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="686" y="126" width="250" height="44" rx="8" fill="#FFFFFF" stroke="#64748B"/>
+    <text x="811" y="145" font-weight="700" fill="#1E293B">wg0  10.8.0.2</text>
+    <text x="811" y="161" font-size="11" fill="#475569">Endpoint example.duckdns.org:51820</text>
+    <rect x="686" y="180" width="250" height="56" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+    <text x="811" y="198" fill="#1E293B">내 개인키 (밖에 안 나감)</text>
+    <text x="811" y="216" fill="#1D4ED8">상대: 집 서버 공개키</text>
+    <text x="811" y="230" font-size="11" fill="#475569">AllowedIPs 10.8.0.0/24</text>
+    <rect x="686" y="246" width="250" height="50" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="4 3"/>
+    <text x="811" y="266" font-size="11" fill="#475569">PersistentKeepalive 25</text>
+    <text x="811" y="283" font-size="11" fill="#475569">NAT가 길을 닫지 않게 주기적 신호</text>
+  </g>
+
+  <!-- 공개키 교환 -->
+  <path d="M314 196 C 420 150, 560 150, 666 196" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="6 4" marker-start="url(#b)" marker-end="url(#b)"/>
+  <rect x="400" y="132" width="180" height="26" rx="13" fill="#DBEAFE" stroke="#1D4ED8"/>
+  <text x="490" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">공개키만 서로 교환(미리 한 번)</text>
+
+  <!-- 터널 -->
+  <rect x="314" y="236" width="352" height="46" rx="23" fill="#ECFDF5" stroke="#15803D" stroke-width="2"/>
+  <text x="490" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#14532D">암호화된 터널 (UDP 51820)</text>
+  <text x="490" y="273" text-anchor="middle" font-size="11" fill="#166534">10.8.0.1 ⇄ 10.8.0.2</text>
+  <path d="M666 300 C 600 340, 380 340, 314 300" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#g)"/>
+  <text x="490" y="352" text-anchor="middle" font-size="11" fill="#15803D">원격 PC가 먼저 연결을 걸면 그 길로 양방향 통신</text>
+
+  <text x="490" y="400" text-anchor="middle" font-size="12" fill="#334155">VPN = 두 건물 사이의 전용 복도 · WireGuard = 설정 파일 하나씩으로 그 복도를 만드는 가장 단순한 방법</text>
+</svg>
