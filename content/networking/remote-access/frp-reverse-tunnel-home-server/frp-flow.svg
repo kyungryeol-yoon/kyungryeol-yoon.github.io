@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="470" fill="#FFFFFF"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">frp 역방향 터널 — 원격 PC가 밖으로 연결을 걸고, 그 선으로 정해 둔 포트만 집으로</text>
+
+  <!-- 원격 PC -->
+  <rect x="24" y="64" width="250" height="300" rx="12" fill="#F8FAFC" stroke="#64748B"/>
+  <text x="149" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">원격 PC (다른 장소)</text>
+  <text x="149" y="108" text-anchor="middle" font-size="11" fill="#475569">AI 모델을 돌리는 맥</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="44" y="124" width="210" height="34" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+    <text x="149" y="146" fill="#1E293B">Open WebUI  127.0.0.1:3000</text>
+    <rect x="44" y="166" width="210" height="34" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+    <text x="149" y="188" fill="#1E293B">ollama API  127.0.0.1:11434</text>
+    <rect x="44" y="208" width="210" height="34" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+    <text x="149" y="230" fill="#1E293B">SSH  :22</text>
+    <rect x="44" y="270" width="210" height="46" rx="8" fill="#DBEAFE" stroke="#1D4ED8"/>
+    <text x="149" y="291" font-weight="700" fill="#1E3A8A">frpc</text>
+    <text x="149" y="308" font-size="11" fill="#1E3A8A">세 포트를 안에서 받아 터널로 넘김</text>
+  </g>
+  <text x="149" y="350" text-anchor="middle" font-size="11" fill="#B91C1C">들어오는 포트 없음 · 같은 와이파이 기기에도 안 보임</text>
+
+  <!-- 터널 -->
+  <path d="M254 293 C 320 293, 330 293, 372 293" fill="none" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="313" y="280" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">밖으로 연결</text>
+  <text x="313" y="312" text-anchor="middle" font-size="11" fill="#1D4ED8">wss :443</text>
+
+  <!-- 인터넷 + 공유기 -->
+  <rect x="376" y="268" width="110" height="50" rx="25" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="4 3"/>
+  <text x="431" y="298" text-anchor="middle" font-size="12" fill="#334155">인터넷</text>
+  <path d="M486 293 L 540 293" fill="none" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#b)"/>
+
+  <!-- 집 -->
+  <rect x="524" y="64" width="432" height="384" rx="12" fill="#F0FDF4" stroke="#15803D"/>
+  <text x="740" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#14532D">집 서버 (쿠버네티스)</text>
+  <text x="740" y="108" text-anchor="middle" font-size="11" fill="#166534">공유기는 원래 있던 443 포트포워드 하나만</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="544" y="270" width="170" height="46" rx="8" fill="#FFFFFF" stroke="#15803D"/>
+    <text x="629" y="290" font-weight="700" fill="#14532D">Caddy :443</text>
+    <text x="629" y="307" font-size="11" fill="#166534">frp.example.duckdns.org</text>
+    <path d="M714 293 L 754 293" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#g)"/>
+    <rect x="758" y="270" width="178" height="46" rx="8" fill="#DBEAFE" stroke="#1D4ED8"/>
+    <text x="847" y="290" font-weight="700" fill="#1E3A8A">frps pod :7000</text>
+    <text x="847" y="307" font-size="11" fill="#1E3A8A">토큰 확인 · 허용 포트만</text>
+    <path d="M847 270 L 847 222" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#g)"/>
+    <rect x="740" y="160" width="196" height="60" rx="8" fill="#FFFFFF" stroke="#15803D"/>
+    <text x="838" y="182" font-weight="700" fill="#14532D">Service remote</text>
+    <text x="838" y="200" font-size="11" fill="#166534">3000 · 11434 · 22 (ClusterIP)</text>
+    <text x="838" y="214" font-size="10" fill="#166534">부르는 쪽은 이 이름만 씀</text>
+    <path d="M740 180 L 718 160" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#g)"/>
+    <path d="M740 200 L 718 220" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#g)"/>
+    <rect x="544" y="130" width="170" height="46" rx="8" fill="#FFFFFF" stroke="#64748B"/>
+    <text x="629" y="150" font-weight="700" fill="#1E293B">집 안 앱·관리 도구</text>
+    <text x="629" y="167" font-size="11" fill="#475569">ollama API · SSH (바깥 주소 없음)</text>
+    <rect x="544" y="196" width="170" height="54" rx="8" fill="#FFFFFF" stroke="#64748B"/>
+    <text x="629" y="216" font-weight="700" fill="#1E293B">웹 채팅</text>
+    <text x="629" y="232" font-size="11" fill="#475569">ai.example.duckdns.org</text>
+    <text x="629" y="245" font-size="10" fill="#475569">Caddy + 로그인(Authelia)</text>
+  </g>
+  <text x="740" y="352" text-anchor="middle" font-size="11" fill="#166534">NetworkPolicy: 이 상자에 들어오는 건 Caddy만</text>
+  <text x="740" y="420" text-anchor="middle" font-size="11" fill="#334155">VPN이 건물끼리 복도를 잇는 거라면, frp는 원격 PC의 방 몇 개에만 전화선을 끌어오는 것</text>
+</svg>
