@@ -45,7 +45,7 @@ agy --version
 
 | 항목 | 내용 |
 |---|---|
-| 설치한 버전 | 1.5.22 (2026년 12월 초 설치 당시). 12월 3일 기준 cask는 1.5.23 |
+| 설치한 버전 | 1.5.22 (2026년 12월 초 설치 당시) |
 | 요구 사항 | macOS 12(Monterey) 이상 |
 | 업데이트 | `brew upgrade --cask antigravity-cli` — Homebrew로 깔면 **agy 자체 자동 업데이트가 꺼지고** Homebrew가 관리 |
 | 삭제 | `brew uninstall --zap --cask antigravity-cli` (설정 폴더 `~/.gemini/antigravity-cli`까지) |

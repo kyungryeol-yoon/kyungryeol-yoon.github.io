@@ -156,7 +156,7 @@ CIS 쿠버네티스 벤치마크도 둘을 따로 봅니다. 5.1 "RBAC and Servi
 - 통합 로그인(Authelia)과 세션 저장소(Valkey)
 - 집 안 DNS(CoreDNS)
 - DuckDNS 갱신 CronJob, 백업 CronJob
-- n8n, 가족용 웹앱들(사진 앨범·드라이브·가계부 등), 공개 사이트, AI API 게이트웨이
+- n8n, 가족용 웹앱들(사진 앨범·드라이브·가계부 등), 공개 사이트
 
 ### yaml — 어디에 넣나?
 
