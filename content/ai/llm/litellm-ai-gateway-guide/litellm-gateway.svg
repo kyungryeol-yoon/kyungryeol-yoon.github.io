@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1000" height="470" fill="#FFFFFF"/>
+  <text x="500" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">LiteLLM — 여러 LLM 서버를 API 주소 하나·기기별 키로 묶는 게이트웨이</text>
+
+  <!-- 부르는 쪽 -->
+  <text x="110" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">부르는 쪽</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="20" y="82" width="180" height="50" rx="8" fill="#F8FAFC" stroke="#64748B"/>
+    <text x="110" y="103" font-weight="700" fill="#1E293B">VS Code · opencode</text>
+    <text x="110" y="121" font-size="11" fill="#475569">기기 × 도구마다 가상 키</text>
+    <rect x="20" y="146" width="180" height="50" rx="8" fill="#F8FAFC" stroke="#64748B"/>
+    <text x="110" y="167" font-weight="700" fill="#1E293B">스크립트 · n8n</text>
+    <text x="110" y="185" font-size="11" fill="#475569">각자 키</text>
+    <rect x="20" y="230" width="180" height="50" rx="8" fill="#F8FAFC" stroke="#64748B"/>
+    <text x="110" y="251" font-weight="700" fill="#1E293B">웹 채팅 (Open WebUI)</text>
+    <text x="110" y="269" font-size="11" fill="#475569">집 안에서 바로 연결</text>
+  </g>
+
+  <!-- Caddy -->
+  <rect x="240" y="70" width="210" height="150" rx="10" fill="#EFF6FF" stroke="#1D4ED8"/>
+  <text x="345" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Caddy (443)</text>
+  <text x="345" y="110" text-anchor="middle" font-size="11" fill="#1D4ED8">llm.example.duckdns.org</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="254" y="122" width="182" height="40" rx="6" fill="#FFFFFF" stroke="#1D4ED8"/>
+    <text x="345" y="139" fill="#1E293B">AI API 경로만 (/v1/chat/…)</text>
+    <text x="345" y="154" fill="#15803D">로그인 없이 · 키로</text>
+    <rect x="254" y="168" width="182" height="40" rx="6" fill="#FFFFFF" stroke="#B45309"/>
+    <text x="345" y="185" fill="#1E293B">관리 화면 · /key · /spend</text>
+    <text x="345" y="200" fill="#B45309">통합 로그인(Authelia) 뒤</text>
+  </g>
+  <line x1="200" y1="107" x2="238" y2="135" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="200" y1="171" x2="238" y2="145" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- LiteLLM -->
+  <rect x="490" y="70" width="210" height="230" rx="12" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+  <text x="595" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#14532D">LiteLLM 프록시</text>
+  <text x="595" y="114" text-anchor="middle" font-size="11" fill="#166534">OpenAI 방식 + Claude 방식 API</text>
+  <g font-size="11" fill="#1E293B">
+    <text x="508" y="140">• 가상 키 확인 · 개별 차단</text>
+    <text x="508" y="160">• 모델 목록 (model_list)</text>
+    <text x="508" y="180">• 사용 기록: 키·모델·토큰 수</text>
+    <text x="520" y="196" fill="#475569">(질문·답 내용은 기본 저장 안 함)</text>
+    <text x="508" y="216">• 관리 화면(Admin UI)</text>
+  </g>
+  <rect x="510" y="236" width="170" height="46" rx="8" fill="#FFFFFF" stroke="#15803D"/>
+  <text x="595" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#14532D">전용 PostgreSQL</text>
+  <text x="595" y="273" text-anchor="middle" font-size="11" fill="#166534">키 · 사용 기록</text>
+  <line x1="450" y1="142" x2="488" y2="142" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="450" y1="188" x2="488" y2="188" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M200 255 C 330 290, 420 240, 488 222" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="345" y="300" text-anchor="middle" font-size="11" fill="#475569">집 쿠버네티스 안 (Service 이름으로)</text>
+
+  <!-- 모델 서버 -->
+  <rect x="750" y="70" width="230" height="130" rx="10" fill="#F8FAFC" stroke="#64748B"/>
+  <text x="865" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">원격 PC ollama</text>
+  <text x="865" y="111" text-anchor="middle" font-size="11" fill="#475569">다른 곳의 맥 미니 M4 24GB</text>
+  <g font-size="11" fill="#1E293B" text-anchor="middle">
+    <text x="865" y="135">gemma4:12b · gpt-oss:20b</text>
+    <text x="865" y="153">qwen3:14b · qwen2.5-coder:14b …</text>
+    <text x="865" y="177" fill="#B45309">OLLAMA_CONTEXT_LENGTH=32768</text>
+  </g>
+  <line x1="700" y1="135" x2="748" y2="135" stroke="#15803D" stroke-width="2" marker-end="url(#g)"/>
+  <text x="724" y="125" text-anchor="middle" font-size="10" fill="#15803D">frp 터널</text>
+
+  <rect x="750" y="222" width="230" height="78" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="5 4"/>
+  <text x="865" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">(나중에) 집 ollama</text>
+  <text x="865" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">· 클라우드 모델 API</text>
+  <text x="865" y="288" text-anchor="middle" font-size="11" fill="#64748B">model_list에 한 줄 추가</text>
+  <line x1="700" y1="250" x2="748" y2="258" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m)"/>
+
+  <!-- 바닥 설명 -->
+  <rect x="20" y="340" width="960" height="100" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g font-size="12" fill="#334155">
+    <text x="40" y="366">• 주소는 제품 이름이 아니라 역할 이름(llm.) — 게이트웨이를 바꿔도 부르는 쪽 설정은 그대로</text>
+    <text x="40" y="390">• ollama API는 바깥에 직접 열지 않음 — 인증이 없고 모델 삭제 API도 있어서, 게이트웨이가 추론 API만 키로 노출</text>
+    <text x="40" y="414">• 대화 화면 = Open WebUI, 프로그램용 API · 키 · 사용량 = LiteLLM</text>
+  </g>
+</svg>

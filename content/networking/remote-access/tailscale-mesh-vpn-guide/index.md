@@ -1,12 +1,12 @@
 ---
 title: "Tailscale이란? — WireGuard 위의 메시 VPN, 무료·유료 플랜과 주요 기능"
-date: 2026-11-28
+date: 2026-08-26
 tags: [tailscale, vpn, wireguard, mesh-vpn, magicdns, home-server, remote-access, derp]
-description: "Tailscale은 기기마다 로그인만 하면 WireGuard로 서로 연결해 주는 메시 VPN입니다. 조정 서버·DERP 중계의 구조, 무료 플랜(6명·기기 무제한) 한도와 유료 플랜 차이, MagicDNS·SSH·Exit Node 같은 기능을 2026년 12월 기준으로 정리합니다."
+description: "Tailscale은 기기마다 로그인만 하면 WireGuard로 서로 연결해 주는 메시 VPN입니다. 조정 서버·DERP 중계의 구조, 무료 플랜(6명·기기 무제한) 한도와 유료 플랜 차이, MagicDNS·SSH·Exit Node 같은 기능을 글 쓴 시점 기준으로 정리합니다."
 series: "원격 연결 도구"
 ---
 
-Tailscale은 **WireGuard를 바탕으로, 기기마다 로그인만 하면 서로 자동으로 연결되는 메시(mesh) VPN 서비스**입니다. WireGuard에서 직접 하던 키 교환·주소 관리를 Tailscale의 조정 서버가 대신해 주고, 공유기 포트를 열지 않아도 대부분 기기끼리 바로 연결됩니다. 이 글에서는 Tailscale이 어떻게 동작하는지, 무료로 어디까지 되고 유료는 무엇이 다른지, 주요 기능과 고려할 점을 2026년 12월 기준으로 정리합니다.
+Tailscale은 **WireGuard를 바탕으로, 기기마다 로그인만 하면 서로 자동으로 연결되는 메시(mesh) VPN 서비스**입니다. WireGuard에서 직접 하던 키 교환·주소 관리를 Tailscale의 조정 서버가 대신해 주고, 공유기 포트를 열지 않아도 대부분 기기끼리 바로 연결됩니다. 이 글에서는 Tailscale이 어떻게 동작하는지, 무료로 어디까지 되고 유료는 무엇이 다른지, 주요 기능과 고려할 점을 글 쓴 시점 기준으로 정리합니다.
 
 > 이 글은 「원격 연결 도구」 시리즈 2편입니다. 1편 [WireGuard란?](/networking/remote-access/wireguard-vpn-basics/)에서 이어지고, 3편 [Headscale — 조정 서버를 직접 운영](/networking/remote-access/headscale-self-hosted-tailscale/)으로 이어집니다.
 
@@ -68,7 +68,7 @@ Tailscale은 세 부분으로 이루어집니다.
 
 ---
 
-## 💰 플랜과 요금 (2026년 12월 기준)
+## 💰 플랜과 요금 (글 쓴 시점 기준)
 
 | 플랜 | 가격 | 핵심 |
 |---|---|---|

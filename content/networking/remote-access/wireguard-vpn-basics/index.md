@@ -1,6 +1,6 @@
 ---
 title: "WireGuard란? — 가장 단순하고 빠른 오픈소스 VPN 기본기"
-date: 2026-11-26
+date: 2026-08-12
 tags: [wireguard, vpn, networking, home-server, remote-access, udp, wg-quick, self-hosted]
 description: "WireGuard는 공개키 한 쌍과 설정 파일 하나로 두 기기 사이에 암호화된 전용 복도를 만드는 오픈소스 VPN입니다. 핵심 개념(Peer·AllowedIPs·Endpoint), 양쪽 설정 예시, 키 만들기, 한계와 자주 묻는 질문까지 처음 쓰는 사람 눈높이로 정리합니다."
 series: "원격 연결 도구"

@@ -1,6 +1,6 @@
 ---
 title: "frp란? — 포트 추가 없이 HTTPS(443) 하나로 원격 PC를 집 서버에 잇는 역방향 터널"
-date: 2026-12-03
+date: 2026-11-28
 tags: [frp, reverse-tunnel, home-server, kubernetes, caddy, websocket, ollama, self-hosted]
 description: "frp는 원격 PC가 밖으로 연결을 걸어 정해 둔 포트만 서버 쪽에 열어 주는 오픈소스 역방향 터널입니다. 공유기 포트를 늘리지 않고 HTTPS(443) 하나로 원격 맥의 웹 채팅·ollama·SSH를 집 쿠버네티스에 이은 실제 구성, 시험 결과, 보안 정리를 담았습니다."
 series: "원격 연결 도구"
