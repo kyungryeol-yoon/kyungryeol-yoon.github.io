@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubectl get command"
 date: 2022-01-22
 tags: [kubernetes, kubectl, command, get]
-description: "kubectl get 명령어로 파드·서비스·디플로이먼트 등 리소스 목록과 상태를 조회하는 방법. -A, -o, --selector 등 핵심 옵션을 예제로 정리합니다."
+description: "kubectl get 명령어로 파드·서비스·디플로이먼트 등 리소스 목록과 상태를 조회하는 방법. -A, -o, --selector 등 핵심 옵션을 예제로 정리한다."
 ---
 
 ## 기본 구조
@@ -53,7 +53,7 @@ kubectl get [리소스 종류] [옵션]
     kubectl get pods --sort-by=.status.phase
     ```
 
--` --field-selector`: 필드 셀렉터를 사용하여 특정 필드의 값을 기준으로 리소스를 조회
+- `--field-selector`: 필드 셀렉터를 사용하여 특정 필드의 값을 기준으로 리소스를 조회
     ```bash
     kubectl get pods --field-selector=status.phase=Running
     ```
@@ -63,7 +63,7 @@ kubectl get [리소스 종류] [옵션]
     kubectl get pods --show-labels
     ```
 
-- `--no-headers`: 표 헤더를 표시하지 않는다.
+- `--no-headers`: 표 헤더를 표시하지 않음
     ```bash
     kubectl get pods --no-headers
     ```
@@ -74,8 +74,8 @@ kubectl get [리소스 종류] [옵션]
     kubectl get pod my-pod -o yaml --export > my-pod.yaml
     ```
 
-- `--field-selector`와 함께 사용할 수 있는 필드는 다양
-    - `"status.phase"` 필드는 파드의 실행 상태를 나타내며, `"metadata.name"` 필드는 파드의 이름을 나타낸다.
+- `--field-selector`와 함께 사용할 수 있는 필드 예시
+    - `"status.phase"` 필드는 파드의 실행 상태, `"metadata.name"` 필드는 파드의 이름을 나타냄
 
 - `--show-kind`: 조회 결과에 리소스 유형을 표시
     ```bash
@@ -93,7 +93,7 @@ kubectl get [리소스 종류] [옵션]
     kubectl get pods --timeout=10s
     ```
 
-- `--selector`와 함께 사용할 수 있는 라벨 셀렉터의 사용 예시는 다음과 같다.
+- `--selector`와 함께 사용할 수 있는 라벨 셀렉터 사용 예시
     ```bash
     # "app=myapp" 라벨을 가진 파드를 조회
     kubectl get pods -l app=myapp

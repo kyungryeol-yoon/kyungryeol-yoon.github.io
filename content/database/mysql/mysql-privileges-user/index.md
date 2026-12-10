@@ -2,7 +2,7 @@
 title: "[MySQL] MySQL 사용자에게 데이터베이스 사용권한 부여"
 date: 2016-11-05
 tags: [database, mysql, privileges]
-description: "MySQL 데이터베이스에서 사용자 계정을 관리하고 GRANT, REVOKE 명령을 사용하여 데이터베이스 및 테이블에 대한 권한을 부여하거나 제거하는 방법을 정리합니다."
+description: "MySQL 데이터베이스에서 사용자 계정을 관리하고 GRANT, REVOKE 명령을 사용하여 데이터베이스 및 테이블에 대한 권한을 부여하거나 제거하는 방법을 정리한다."
 ---
 
 MySQL은 사용자 이름, 비밀번호, 접속 호스트로 인증한다.\\
@@ -17,7 +17,7 @@ MySQL에서 사용자 계정을 추가하고 권한을 추가하거나 제거하
 mysql > GRANT ALL PRIVILEGES ON DB_NAME.TABLE_NAME TO USER_ID@host IDENTIFIED BY 'PASSWORD';
 ```
 
-## 계정이 이미 존재 하는데 'identified by '비밀번호' 부분을 추가하면 비밀번호가 변경된다
+## 계정이 이미 존재하는데 `identified by '비밀번호'` 부분을 추가하면 비밀번호가 변경된다
 ```sql
 mysql> GRANT ALL privileges ON DB_NAME.* TO USER_ID@locahost IDENTIFIED BY 'PASSWORD';
 ```
@@ -39,7 +39,7 @@ mysql> grant all privileges on test.* to userid@localhost identified by 'passwor
 mysql> grant select, insert, update on test.* to user@localhost identified by 'password';
 ```
 
-## user에게 test 데이터베이스 모든 테이블에 select, insert, update 권한 부여
+## user에게 test 데이터베이스 모든 테이블에 select, insert, update 권한 부여 (비밀번호 변경 없이)
 ```sql
 mysql> grant select, insert, update on test.* to user@localhost;    -- 패스워드는 변경없이 권한만 부여하는 경우
 ```

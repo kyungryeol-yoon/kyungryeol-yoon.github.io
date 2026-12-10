@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubectl copy command"
 date: 2023-06-11
 tags: [kubernetes, kubectl, command, copy]
-description: "kubectl cp(copy) 명령어로 컨테이너와 로컬 간 파일을 복사하는 방법. -c, --no-preserve 옵션과 사용 예제를 정리합니다."
+description: "kubectl cp(copy) 명령어로 컨테이너와 로컬 간 파일을 복사하는 방법. -c, --no-preserve 옵션과 사용 예제를 정리한다."
 ---
 
 ## 기본 구조
@@ -23,7 +23,7 @@ kubectl cp /path/to/local/file my-pod:/path/to/destination
     kubectl cp /path/to/local/file my-pod:/path/to/destination -c my-container
     ```
 
-- `--no-preserve`: 파일 속성을 유지하지 않는다.
+- `--no-preserve`: 파일 속성을 유지하지 않음
     ```bash
     # my-pod 파드의 /path/to/destination 경로에 로컬 머신의 /path/to/local/file 파일을 복사하되, 속성은 유지하지 않는다.
     kubectl cp /path/to/local/file my-pod:/path/to/destination --no-preserve

@@ -7,7 +7,7 @@ tags: [kubernetes, kubectl]
 
 ## The server is currently unable to handle the request 오류 해결법
 
-- kubectl 명령어를 입력하면 다음 오류 메시지가 발생하는 경우가 있습니다.
+- kubectl 명령어를 입력하면 다음 오류 메시지가 발생하는 경우가 있다.
   ```bash
   couldn't get resource list for metrics.k8s.io/v1beta1: the server is currently unable to handle the request
 

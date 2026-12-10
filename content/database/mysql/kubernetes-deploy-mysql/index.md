@@ -2,7 +2,7 @@
 title: "[Kubernetes] Deploy MySQL"
 date: 2020-01-30
 tags: [kubernetes, kubectl, mysql, pod]
-description: "쿠버네티스에 MySQL을 배포하는 방법. 컨테이너 이미지 준비, Deployment·Service 구성과 데이터 보존을 위한 볼륨 설정을 정리합니다."
+description: "쿠버네티스에 MySQL을 배포하는 방법. 컨테이너 이미지 준비, Deployment·Service 구성과 데이터 보존을 위한 볼륨 설정을 정리한다."
 ---
 
 - 컨테이너 이미지가 존재한다는 가정하에 가능하다.
@@ -28,7 +28,7 @@ kubectl apply -f mysql-test.yaml mysql-test
 ## yaml을 통한 명령어
 
 yaml을 통해 세부적으로 작성하기 편하며,
-혹시나 pod에 대한 속성을 수정할 일이 있다면, 이전에는 어떻게 구성하였는지 확인하기 위해 yaml파일을 폴더 별로 관리를 추천한다.
+혹시나 pod에 대한 속성을 수정할 일이 있다면, 이전에는 어떻게 구성하였는지 확인하기 위해 yaml 파일을 폴더별로 관리하기를 추천한다.
 
 ```yaml
 apiVersion: v1

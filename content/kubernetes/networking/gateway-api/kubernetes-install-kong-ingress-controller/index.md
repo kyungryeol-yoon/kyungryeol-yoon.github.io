@@ -2,7 +2,7 @@
 title: "[Kubernetes] Install Kong Ingress Controller - Gateway API"
 date: 2024-11-30
 tags: [kubernetes, kong, ingress, controller, gateway, api]
-description: "Helm으로 Kong Ingress Controller를 설치해 Gateway API를 사용하는 방법. 설치와 게이트웨이·라우트 구성을 정리합니다."
+description: "Helm으로 Kong Ingress Controller를 설치해 Gateway API를 사용하는 방법. 설치와 게이트웨이·라우트 구성을 정리한다."
 ---
 
 > 💡 [Helm 설치 및 설명 참고](/kubernetes/tools/kubernetes-helm/)
@@ -107,7 +107,7 @@ kubectl set env -n kong deployment/kong-controller CONTROLLER_FEATURE_GATES="Gat
 
 - 포트 기반 라우팅: Kong Gateway는 특정 포트에서 수신한 모든 트래픽을 Kubernetes 서비스로 단순히 프록시한다. TCP 연결은 서비스의 모든 사용 가능한 Pods에 걸쳐 로드 밸런싱된다.
 
-- SNI 기반 라우팅: Kong Gateway는 지정된 포트에서 TLS 암호화된 스트림을 수락하고, TLS 핸드쉐이크에서 제공되는 SNI를 기준으로 트래픽을 다른 서비스로 라우팅할 수 있다. 또한 Kong Gateway는 TLS 핸드쉐이크를 종료하고 TCP 스트림을 Kubernetes 서비스로 전달한한다.
+- SNI 기반 라우팅: Kong Gateway는 지정된 포트에서 TLS 암호화된 스트림을 수락하고, TLS 핸드쉐이크에서 제공되는 SNI를 기준으로 트래픽을 다른 서비스로 라우팅할 수 있다. 또한 Kong Gateway는 TLS 핸드쉐이크를 종료하고 TCP 스트림을 Kubernetes 서비스로 전달한다.
 
 ### Patch Deployment kong-gateway
 

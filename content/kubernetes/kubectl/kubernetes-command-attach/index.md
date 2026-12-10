@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubectl attach command"
 date: 2022-03-05
 tags: [kubernetes, kubectl, command, attach]
-description: "kubectl attach 명령어로 실행 중인 컨테이너의 표준 입출력에 연결하는 방법. -c, --stdin, --tty 옵션과 사용 예제를 정리합니다."
+description: "kubectl attach 명령어로 실행 중인 컨테이너의 표준 입출력에 연결하는 방법. -c, --stdin, --tty 옵션과 사용 예제를 정리한다."
 ---
 
 ## 기본 구조
@@ -24,7 +24,7 @@ kubectl attach my-pod -c my-container
     kubectl attach my-pod -c my-container
     ```
 
-- `--stdin`, `--tty`: 터미널 입력/출력을 가능하게 한다.
+- `--stdin`, `--tty`: 터미널 입력/출력을 가능하게 함
     ```bash
     # my-pod 파드의 my-container 컨테이너 내부의 터미널 세션에 접속하면서 터미널 입력/출력을 가능하게 한다.
     kubectl attach my-pod -c my-container --stdin --tty

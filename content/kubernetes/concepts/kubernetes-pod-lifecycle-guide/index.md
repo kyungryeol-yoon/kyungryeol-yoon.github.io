@@ -2,16 +2,16 @@
 title: "[Kubernetes] Pod Lifecycle 완벽 정리 (Pod 상태, Restart 정책, Health Check)"
 date: 2019-02-15
 tags: [kubernetes, pod, lifecycle, container, devops, cloud, backend]
-description: "Kubernetes Pod Lifecycle, Pod 상태, Restart Policy, Liveness Probe, Readiness Probe까지 실무 중심으로 정리합니다."
+description: "Kubernetes Pod Lifecycle, Pod 상태, Restart Policy, Liveness Probe, Readiness Probe까지 실무 중심으로 정리한다."
 ---
 
 ### ☸️ Kubernetes Pod Lifecycle 이해하기
 
-Kubernetes에서 **Pod는 가장 작은 배포 단위**입니다.
+Kubernetes에서 **Pod는 가장 작은 배포 단위**다.
 
-하지만 Pod는 단순히 생성되고 종료되는 것이 아니라 **여러 상태를 거치며 생명주기(Lifecycle)** 를 가지게 됩니다.
+하지만 Pod는 단순히 생성되고 종료되는 것이 아니라 **여러 상태를 거치며 생명주기**(Lifecycle)를 가지게 된다.
 
-Pod Lifecycle을 이해하면 다음과 같은 문제를 해결할 수 있습니다.
+Pod Lifecycle을 이해하면 다음과 같은 문제를 해결할 수 있다.
 
 - Pod가 왜 재시작되는지
 - Pod가 Pending 상태에서 멈춘 이유
@@ -22,7 +22,7 @@ Pod Lifecycle을 이해하면 다음과 같은 문제를 해결할 수 있습니
 
 ## Pod Lifecycle 전체 흐름
 
-Pod는 다음과 같은 상태를 거칩니다.
+Pod는 다음과 같은 상태를 거친다.
 
 ```mermaid
 graph LR
@@ -47,9 +47,9 @@ B --> E
 
 ## Pod Phase
 
-Pod 상태는 **Pod Phase**로 표현됩니다.
+Pod 상태는 **Pod Phase**로 표현된다.
 
-대표적으로 5가지 상태가 있습니다.
+대표적으로 5가지 상태가 있다.
 
 | Phase     | 설명                  |
 | --------- | ------------------- |
@@ -63,7 +63,7 @@ Pod 상태는 **Pod Phase**로 표현됩니다.
 
 ## Pending 상태
 
-Pod가 생성되었지만 아직 실행되지 않은 상태입니다.
+Pod가 생성되었지만 아직 실행되지 않은 상태다.
 
 주요 원인
 
@@ -94,7 +94,7 @@ C --> D
 
 ## Running 상태
 
-Pod가 정상적으로 실행되고 있는 상태입니다.
+Pod가 정상적으로 실행되고 있는 상태다.
 
 조건
 
@@ -118,9 +118,9 @@ B --> C
 
 ## Succeeded 상태
 
-Pod의 작업이 정상적으로 완료된 상태입니다.
+Pod의 작업이 정상적으로 완료된 상태다.
 
-주로 **Batch 작업**에서 발생합니다.
+주로 **Batch 작업**에서 발생한다.
 
 예
 
@@ -132,7 +132,7 @@ Pod의 작업이 정상적으로 완료된 상태입니다.
 
 ## Failed 상태
 
-컨테이너가 오류로 종료된 경우입니다.
+컨테이너가 오류로 종료된 경우다.
 
 대표적인 원인
 
@@ -144,7 +144,7 @@ Pod의 작업이 정상적으로 완료된 상태입니다.
 
 ## Pod 상태 확인
 
-Pod 상태는 다음 명령어로 확인할 수 있습니다.
+Pod 상태는 다음 명령어로 확인할 수 있다.
 
 ```bash
 kubectl get pods
@@ -163,7 +163,7 @@ api-pod     0/1     CrashLoopBackOff 3
 
 ## Restart Policy
 
-Pod는 컨테이너가 종료되면 **Restart Policy**에 따라 재시작됩니다.
+Pod는 컨테이너가 종료되면 **Restart Policy**에 따라 재시작된다.
 
 | Policy    | 설명       |
 | --------- | -------- |
@@ -195,9 +195,9 @@ B --> D
 
 ## Liveness Probe
 
-Liveness Probe는 **컨테이너가 살아있는지 확인**하는 기능입니다.
+Liveness Probe는 **컨테이너가 살아있는지 확인**하는 기능이다.
 
-애플리케이션이 **deadlock 상태**가 되면 자동으로 재시작합니다.
+애플리케이션이 **deadlock 상태**가 되면 자동으로 재시작한다.
 
 ---
 
@@ -237,9 +237,9 @@ livenessProbe:
 
 ## Readiness Probe
 
-Readiness Probe는 **Pod가 트래픽을 받을 준비가 되었는지 확인**합니다.
+Readiness Probe는 **Pod가 트래픽을 받을 준비가 되었는지 확인**한다.
 
-준비되지 않은 경우 Service에서 제외됩니다.
+준비되지 않은 경우 Service에서 제외된다.
 
 ---
 
@@ -276,7 +276,7 @@ readinessProbe:
 
 ## Liveness vs Readiness
 
-두 Probe는 목적이 다릅니다.
+두 Probe는 목적이 다르다.
 
 | Probe     | 역할       |
 | --------- | -------- |

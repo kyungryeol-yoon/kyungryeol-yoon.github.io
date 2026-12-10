@@ -2,14 +2,14 @@
 title: "[Kubernetes] PostgreSQL initdb 설정"
 date: 2022-11-19
 tags: [kubernetes, postgresql]
-description: "쿠버네티스에서 PostgreSQL 파드 최초 생성 시 initdb로 기본 테이블을 세팅하는 방법. ConfigMap·PV·PVC·Deployment 매니페스트 구성을 정리합니다."
+description: "쿠버네티스에서 PostgreSQL 파드 최초 생성 시 initdb로 기본 테이블을 세팅하는 방법. ConfigMap·PV·PVC·Deployment 매니페스트 구성을 정리한다."
 ---
 
 - PV 또는 PVC 설정이 되어 있지 않았을 때
-- PV 또는 PVC 실수로 지웠을 때
+- PV 또는 PVC를 실수로 지웠을 때
 - 환경이 동일하고 같은 테이블을 사용하는 db를 재사용할 때
 
-postgresql pod가 생성될 때 최초로 아래와 같은 기본 테이블 세팅 설정
+postgresql pod가 생성될 때 최초로 아래와 같이 기본 테이블을 세팅한다.
 
 ## ConfigMap yaml
 ```yaml

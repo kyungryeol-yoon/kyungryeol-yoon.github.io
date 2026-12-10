@@ -2,18 +2,18 @@
 title: "[Linux] ⏱️ Chrony NTP 시간 동기화 완벽 가이드: 설정부터 iburst 에러 해결까지"
 date: 2023-01-26
 tags: [linux, chrony, ntp, chronyd, chrony-conf, iburst, time-sync, centos, ubuntu, rhel]
-description: "Linux에서 Chrony로 NTP 시간 동기화를 설정하는 방법을 정리했습니다. chrony.conf iburst 설정, 특정 NTP 서버 교체, chronyc 진단 명령어, 에러 트러블슈팅까지 실무 기준으로 다룹니다."
+description: "Linux에서 Chrony로 NTP 시간 동기화를 설정하는 방법을 정리했다. chrony.conf iburst 설정, 특정 NTP 서버 교체, chronyc 진단 명령어, 에러 트러블슈팅까지 실무 기준으로 다룬다."
 ---
 
-**Chrony**는 Linux에서 NTP(Network Time Protocol) 기반 시간 동기화를 담당하는 데몬입니다.
-기존 `ntpd`를 대체하는 최신 표준으로, RHEL 7 / CentOS 7 이상과 Ubuntu 18.04 이상에서 기본 탑재되어 있습니다.
-이 글에서는 `chrony.conf` 설정 방법, `iburst` 옵션, 특정 NTP 서버로의 교체, `chronyc` 진단 명령어, 그리고 흔히 발생하는 에러 해결 방법을 실무 기준으로 정리합니다.
+**Chrony**는 Linux에서 NTP(Network Time Protocol) 기반 시간 동기화를 담당하는 데몬이다.
+기존 `ntpd`를 대체하는 최신 표준으로, RHEL 7 / CentOS 7 이상과 Ubuntu 18.04 이상에서 기본 탑재되어 있다.
+이 글에서는 `chrony.conf` 설정 방법, `iburst` 옵션, 특정 NTP 서버로의 교체, `chronyc` 진단 명령어, 그리고 흔히 발생하는 에러 해결 방법을 실무 기준으로 정리한다.
 
 ---
 
 ## 🧭 Chrony란?
 
-Chrony는 불안정한 네트워크 환경(재부팅, 슬립 모드, 간헐적 연결)에서도 빠르고 정확하게 시스템 시간을 동기화하는 NTP 구현체입니다.
+Chrony는 불안정한 네트워크 환경(재부팅, 슬립 모드, 간헐적 연결)에서도 빠르고 정확하게 시스템 시간을 동기화하는 NTP 구현체다.
 
 ```text
 NTP 서버 (Stratum 1/2)
@@ -76,7 +76,7 @@ pool 2.rocky.pool.ntp.org iburst
 server time.google.com iburst
 ```
 
-> **Tip**: `pool`은 여러 서버를 자동으로 활용해 안정성이 높습니다. 사내 전용 NTP 서버가 있다면 `server`로 직접 지정하세요.
+> **Tip**: `pool`은 여러 서버를 자동으로 활용해 안정성이 높다. 사내 전용 NTP 서버가 있다면 `server`로 직접 지정하자.
 
 ### 주요 옵션 설명
 
@@ -126,7 +126,7 @@ logdir /var/log/chrony
 
 ## 🔄 특정 NTP 서버로 교체하기
 
-사내 NTP 서버 또는 클라우드 내부 NTP 서버로 교체하는 실무 절차입니다.
+사내 NTP 서버 또는 클라우드 내부 NTP 서버로 교체하는 실무 절차다.
 
 ### 1단계: 설정 파일 편집
 
@@ -136,7 +136,7 @@ sudo vi /etc/chrony.conf
 sudo vi /etc/chrony/chrony.conf
 ```
 
-기존 `pool` 또는 `server` 라인을 주석 처리하고 새 서버를 추가합니다.
+기존 `pool` 또는 `server` 라인을 주석 처리하고 새 서버를 추가한다.
 
 ```ini
 # 기존 pool 비활성화
@@ -172,7 +172,7 @@ MS Name/IP address         Stratum Poll Reach LastRx Last sample
 
 ## ☁️ 클라우드 환경별 NTP 설정
 
-클라우드 인스턴스는 해당 클라우드 내부 NTP 서버를 사용하는 것이 정확도·안정성 측면에서 유리합니다.
+클라우드 인스턴스는 해당 클라우드 내부 NTP 서버를 사용하는 것이 정확도·안정성 측면에서 유리하다.
 
 | 클라우드 | 내부 NTP 서버 |
 |----------|-------------|
@@ -187,7 +187,7 @@ AWS 환경 예시:
 server 169.254.169.123 prefer iburst minpoll 4 maxpoll 4
 ```
 
-> **Tip**: `prefer` 옵션으로 내부 서버를 우선 참조 소스로 지정하고, `minpoll`/`maxpoll 4`로 폴링 간격을 16초로 고정해 빠른 동기화를 유지할 수 있습니다.
+> **Tip**: `prefer` 옵션으로 내부 서버를 우선 참조 소스로 지정하고, `minpoll`/`maxpoll 4`로 폴링 간격을 16초로 고정해 빠른 동기화를 유지할 수 있다.
 
 ---
 
@@ -229,7 +229,7 @@ Root dispersion : 0.001234567 seconds
 
 ### makestep — 즉시 시간 강제 동기화
 
-시스템 시간이 크게 틀어졌을 때 즉시 보정합니다.
+시스템 시간이 크게 틀어졌을 때 즉시 보정한다.
 
 ```bash
 sudo chronyc makestep
@@ -250,7 +250,7 @@ timedatectl set-timezone Asia/Seoul   # 타임존 변경
 
 ## 🌏 타임존 설정
 
-시간 동기화와 함께 타임존도 올바르게 설정해야 합니다.
+시간 동기화와 함께 타임존도 올바르게 설정해야 한다.
 
 ```bash
 # 현재 타임존 확인
@@ -267,7 +267,7 @@ date
 
 ## 🔒 방화벽 설정 (UDP 123)
 
-NTP는 **UDP 123번 포트**를 사용합니다. 클라이언트가 외부 NTP 서버에 접근하려면 아웃바운드 규칙이 열려 있어야 합니다.
+NTP는 **UDP 123번 포트**를 사용한다. 클라이언트가 외부 NTP 서버에 접근하려면 아웃바운드 규칙이 열려 있어야 한다.
 
 ```bash
 # firewalld (RHEL/CentOS)
@@ -281,15 +281,15 @@ sudo ufw allow 123/udp
 sudo iptables -A OUTPUT -p udp --dport 123 -j ACCEPT
 ```
 
-클라우드 환경이라면 **보안 그룹(Security Group)** 의 아웃바운드 규칙에서도 UDP 123번을 허용해야 합니다.
+클라우드 환경이라면 **보안 그룹**(Security Group)의 아웃바운드 규칙에서도 UDP 123번을 허용해야 한다.
 
 ---
 
 ## ❓ 자주 묻는 질문 및 트러블슈팅
 
-### Q. chronyc sources에서 모든 서버가 `?` 로 표시됩니다
+### Q. chronyc sources에서 모든 서버가 `?` 로 표시된다
 
-→ NTP 서버에 연결이 안 되는 상태입니다. 다음 순서로 확인합니다.
+→ NTP 서버에 연결이 안 되는 상태다. 다음 순서로 확인한다.
 
 ```bash
 # 1. 방화벽 UDP 123 허용 여부 확인
@@ -305,18 +305,18 @@ sudo nc -uzv time.google.com 123
 sudo systemctl restart chronyd
 ```
 
-### Q. iburst 옵션을 추가했는데 시간이 빨리 맞지 않습니다
+### Q. iburst 옵션을 추가했는데 시간이 빨리 맞지 않는다
 
-→ `iburst`는 초기 동기화 속도를 높이지만, 시간 오차가 크면 `makestep`으로 즉시 강제 보정해야 합니다.
+→ `iburst`는 초기 동기화 속도를 높이지만, 시간 오차가 크면 `makestep`으로 즉시 강제 보정해야 한다.
 
 ```bash
 sudo chronyc makestep
 chronyc tracking    # System time 값이 줄어드는지 확인
 ```
 
-### Q. `iburst`를 설정 파일에 단독 라인으로 넣으면 에러가 납니다
+### Q. `iburst`를 설정 파일에 단독 라인으로 넣으면 에러가 난다
 
-→ `iburst`는 독립 지시어가 아니라 `server` 또는 `pool` 명령어의 **옵션**입니다. 반드시 서버 주소 뒤에 붙여야 합니다.
+→ `iburst`는 독립 지시어가 아니라 `server` 또는 `pool` 명령어의 **옵션**이다. 반드시 서버 주소 뒤에 붙여야 한다.
 
 ```ini
 # 잘못된 예

@@ -1,7 +1,7 @@
 ---
 title: "[Kubernetes] kubectl Connection Refused 문제 분석 및 해결"
 date: 2022-11-21
-description: "Windows 환경에서 Ubuntu Multipass를 이용해 k3s 기반 Kubernetes 클러스터를 구축하는 실전 설치 가이드"
+description: "kubeadm 기반 Ubuntu 22.04 클러스터에서 kubectl connection refused와 kube-system 재시작이 반복된 원인을 containerd·kubelet cgroup driver 불일치로 찾아 SystemdCgroup = true로 해결한 과정을 정리한다."
 tags: [kubernetes, troubleshooting, containerd, connection-refused]
 ---
 
@@ -14,7 +14,7 @@ tags: [kubernetes, troubleshooting, containerd, connection-refused]
 - CNI: Weave Net
 - Swap off, Firewall off
 
-Master / Worker 노드 join은 정상적으로 완료된 상태였습니다.
+Master / Worker 노드 join은 정상적으로 완료된 상태였다.
 
 ---
 
@@ -22,9 +22,9 @@ Master / Worker 노드 join은 정상적으로 완료된 상태였습니다.
 
 ### 1️⃣ kube-system 컴포넌트 CrashLoopBackOff
 
-`kube-system` 네임스페이스의 일부 컴포넌트가 반복적으로 재시작되었습니다.
+`kube-system` 네임스페이스의 일부 컴포넌트가 반복적으로 재시작됐다.
 
-kube-proxy 로그에서 다음과 같은 메시지가 확인되었습니다.
+kube-proxy 로그에서 다음과 같은 메시지가 확인됐다.
 
 ```
 
@@ -32,13 +32,13 @@ dial tcp <IP>:6443: connect: connection refused
 
 ```
 
-이는 kube-proxy가 API Server에 연결하지 못하고 있다는 의미입니다.
+이는 kube-proxy가 API Server에 연결하지 못하고 있다는 의미다.
 
 ---
 
 ### 2️⃣ 노드 IP 감지 오류 의심
 
-로그 중 다음 메시지도 확인되었습니다.
+로그 중 다음 메시지도 확인됐다.
 
 ```
 
@@ -46,7 +46,7 @@ Can't determine this node's IP, assuming 127.0.0.1
 
 ```
 
-IP 인식 문제를 의심했으나, admin.conf 및 API Server 설정을 점검해도 해결되지 않았습니다.
+IP 인식 문제를 의심했으나, admin.conf 및 API Server 설정을 점검해도 해결되지 않았다.
 
 ---
 
@@ -59,21 +59,21 @@ kube-proxy running in dual-stack mode
 
 ```
 
-IPv6 또는 proxy-mode 설정 문제도 의심했지만 직접적인 원인은 아니었습니다.
+IPv6 또는 proxy-mode 설정 문제도 의심했지만 직접적인 원인은 아니었다.
 
 ---
 
 ### 4️⃣ OOM 여부 확인
 
-Memory 부족으로 프로세스가 종료되는지 확인했으나 OOM 로그는 발견되지 않았습니다.
+Memory 부족으로 프로세스가 종료되는지 확인했으나 OOM 로그는 발견되지 않았다.
 
 ---
 
 ## 🧠 최종 원인
 
-문제의 핵심은 **containerd와 kubelet 간 cgroup driver 불일치**였습니다.
+문제의 핵심은 **containerd와 kubelet 간 cgroup driver 불일치**였다.
 
-Ubuntu 22.04 기본 containerd 설정은 다음과 같습니다.
+Ubuntu 22.04 기본 containerd 설정은 다음과 같다.
 
 ```
 
@@ -81,8 +81,8 @@ SystemdCgroup = false
 
 ```
 
-하지만 kubelet은 systemd cgroup을 사용하는 경우가 많습니다.  
-이 설정 불일치로 인해 kubelet ↔ container runtime 간 충돌이 발생하면서 API Server 연결이 불안정해진 것으로 보입니다.
+하지만 kubelet은 systemd cgroup을 사용하는 경우가 많다.  
+이 설정 불일치로 인해 kubelet ↔ container runtime 간 충돌이 발생하면서 API Server 연결이 불안정해진 것으로 보인다.
 
 ---
 
@@ -95,7 +95,7 @@ sudo sed -i 's/SystemdCgroup = false/SystemdCgroup = true/' /etc/containerd/conf
 sudo systemctl restart containerd
 ```
 
-수정 후 kubelet도 재시작합니다.
+수정 후 kubelet도 재시작한다.
 
 ```bash
 sudo systemctl restart kubelet
@@ -127,7 +127,7 @@ master    Ready    control-plane   v1.25.x
 worker1   Ready    <none>          v1.25.x
 ```
 
-이후 `kubectl` connection refused 오류는 더 이상 발생하지 않았습니다.
+이후 `kubectl` connection refused 오류는 더 이상 발생하지 않았다.
 
 ---
 
@@ -144,7 +144,7 @@ worker1   Ready    <none>          v1.25.x
 ## 🏁 마무리
 
 Ubuntu 22.04 + containerd + kubeadm 조합에서는
-**cgroup driver 설정을 반드시 확인해야 합니다.**
+**cgroup driver 설정을 반드시 확인해야 한다.**
 
 Kubernetes 트러블슈팅 시에는:
 
@@ -152,6 +152,6 @@ Kubernetes 트러블슈팅 시에는:
 2. container runtime 설정 점검
 3. cgroup driver 일치 여부 확인
 
-이 3가지를 우선 체크하는 것이 좋습니다.
+이 3가지를 우선 체크하는 것이 좋다.
 
 ---

@@ -2,13 +2,13 @@
 title: "[Docker] DFOREGROUND 옵션 이해 및 활용"
 date: 2021-05-21
 tags: [docker, container, foreground, background, apache, daemon]
-description: "Docker·리눅스 서비스의 DFOREGROUND(포그라운드 실행) 옵션 개념과 활용. 백그라운드와의 차이, 컨테이너에서 포그라운드 실행이 필요한 이유를 쉽게 설명합니다."
+description: "Docker·리눅스 서비스의 DFOREGROUND(포그라운드 실행) 옵션 개념과 활용. 백그라운드와의 차이, 컨테이너에서 포그라운드 실행이 필요한 이유를 쉽게 설명한다."
 ---
 
 ## ⚡ DFOREGROUND 옵션이란?
 
 `DFOREGROUND`는 일반적으로 **컨테이너나 리눅스 서비스**에서 사용되는 옵션으로,  
-**프로세스를 포그라운드(Foreground)에서 실행**하라는 의미입니다.
+**프로세스를 포그라운드(Foreground)에서 실행**하라는 의미다.
 
 ---
 
@@ -59,4 +59,4 @@ apache2 -D FOREGROUND
 ---
 
 💡 **Tip**:
-컨테이너에서 항상 주 프로세스는 **포그라운드**로 실행하는 것이 안전합니다.
+컨테이너에서 항상 주 프로세스는 **포그라운드**로 실행하는 것이 안전하다.

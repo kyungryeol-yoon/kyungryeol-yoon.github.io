@@ -2,16 +2,16 @@
 title: "Vector로 K8s 로그 수집 설치하기: Agent/Aggregator Helm values와 VictoriaLogs 연동"
 date: 2026-06-17
 tags: ["vector", "victorialogs", "kubernetes", "helm", "logging", "aggregator", "observability"]
-description: "Vector를 Helm으로 설치해 kubernetes_logs로 파드 로그를 수집하고 VictoriaLogs로 보내는 방법을 다룹니다. Agent/Aggregator role별 customConfig, elasticsearch sink, 보안·Secret 설정을 대규모 기준으로 설명합니다."
+description: "Vector를 Helm으로 설치해 kubernetes_logs로 파드 로그를 수집하고 VictoriaLogs로 보내는 방법을 다룬다. Agent/Aggregator role별 customConfig, elasticsearch sink, 보안·Secret 설정을 대규모 기준으로 설명한다."
 series: "OTel + VictoriaLogs 로그 스택"
 series_order: 6
 ---
 
-Vector는 Helm 차트의 **`role` 값(Agent=DaemonSet, Aggregator=StatefulSet)으로 워크로드가 결정**되며, **`customConfig`에 sources/transforms/sinks를 직접 정의**합니다. Agent가 `kubernetes_logs`로 파드 로그를 수집해 `type: vector` sink로 Aggregator(6000)에 보내고, Aggregator가 **elasticsearch sink로 VictoriaLogs에 적재**합니다. 소규모는 Aggregator 없이 Agent가 VictoriaLogs로 직결할 수 있습니다. 이 글은 **"OTel + VictoriaLogs 로그 스택" 시리즈의 Vector 트랙 2편(설치편)** 으로, [1편(Vector 개념)](/observability/opentelemetry/vector/kubernetes-vector-log-pipeline-concept/)에서 다룬 파이프라인 구조를 **실제 Helm values**로 구현합니다.
+Vector는 Helm 차트의 **`role` 값(Agent=DaemonSet, Aggregator=StatefulSet)으로 워크로드가 결정**되며, **`customConfig`에 sources/transforms/sinks를 직접 정의**한다. Agent가 `kubernetes_logs`로 파드 로그를 수집해 `type: vector` sink로 Aggregator(6000)에 보내고, Aggregator가 **elasticsearch sink로 VictoriaLogs에 적재**한다. 소규모는 Aggregator 없이 Agent가 VictoriaLogs로 직결할 수 있다. 이 글은 **"OTel + VictoriaLogs 로그 스택" 시리즈의 Vector 트랙 2편**(설치편)으로, [1편(Vector 개념)](/observability/opentelemetry/vector/kubernetes-vector-log-pipeline-concept/)에서 다룬 파이프라인 구조를 **실제 Helm values**로 구현한다.
 
 ## 🧭 설치 전 정리: role이 워크로드를 결정한다
 
-**Vector Helm 차트는 하나지만, `role` 값에 따라 생성되는 워크로드가 달라집니다.** OTel이 차트는 같고 `mode`로 갈리는 것과 같은 발상입니다.
+**Vector Helm 차트는 하나지만, `role` 값에 따라 생성되는 워크로드가 달라진다.** OTel이 차트는 같고 `mode`로 갈리는 것과 같은 발상이다.
 
 | `role` | 워크로드 | 용도 |
 |---|---|---|
@@ -19,9 +19,9 @@ Vector는 Helm 차트의 **`role` 값(Agent=DaemonSet, Aggregator=StatefulSet)�
 | `Aggregator` | StatefulSet | 중앙 집계(PVC 사용) |
 | `Stateless-Aggregator` | Deployment | 상태 없는 집계 |
 
-> ⚠️ **기본 role은 `Aggregator`** 입니다. Agent로 쓰려면 반드시 `role: Agent`를 명시해야 합니다.
+> ⚠️ **기본 role은** `Aggregator`이다. Agent로 쓰려면 반드시 `role: Agent`를 명시해야 한다.
 
-대규모는 **Agent + Aggregator** 2단, 소규모는 **Agent 직결**입니다.
+대규모는 **Agent + Aggregator** 2단, 소규모는 **Agent 직결**이다.
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
 
 ## 📦 폐쇄망 이미지 준비
 
-**Vector 이미지는 `timberio/vector` 하나**입니다. Docker Hub에서 받아 사내 레지스트리로 미러합니다.
+**Vector 이미지는 `timberio/vector` 하나**다. Docker Hub에서 받아 사내 레지스트리로 미러한다.
 
 ```bash
 docker pull docker.io/timberio/vector:0.5x.0-debian
@@ -43,13 +43,13 @@ docker tag docker.io/timberio/vector:0.5x.0-debian <사내레지스트리>/vecto
 docker push <사내레지스트리>/vector:0.5x.0-debian
 ```
 
-> ⚠️ `nightly` 태그는 금지하고 **안정 버전 태그를 고정**하세요(`-debian` 또는 `-distroless-libc` variant). 차트 tgz도 `helm pull`로 사내망에 반입합니다. Helm repo는 `helm repo add vector https://helm.vector.dev` 입니다.
+> ⚠️ `nightly` 태그는 금지하고 **안정 버전 태그를 고정**하자(`-debian` 또는 `-distroless-libc` variant). 차트 tgz도 `helm pull`로 사내망에 반입한다. Helm repo는 `helm repo add vector https://helm.vector.dev` 이다.
 
 ---
 
 ## ⚙️ Agent values.yaml (DaemonSet)
 
-**Agent는 `kubernetes_logs` source로 노드의 파드 로그를 수집해, `type: vector` sink로 Aggregator(6000)에 전달**합니다.
+**Agent는 `kubernetes_logs` source로 노드의 파드 로그를 수집해, `type: vector` sink로 Aggregator(6000)에 전달**한다.
 
 ```yaml
 # === vector-agent-values.yaml ===
@@ -94,13 +94,13 @@ customConfig:
         enabled: false
 ```
 
-> 💡 차트가 `kubernetes_logs`에 필요한 **RBAC(ClusterRole/Binding/ServiceAccount)** 를 기본 제공합니다. Vector가 `/api/v1/pods`에 접근해 메타데이터를 붙이려면 이 권한이 필요합니다. 읽기 위치는 `data_dir`의 체크포인트에 저장돼 재시작 시 중복 없이 이어 읽습니다.
+> 💡 차트가 `kubernetes_logs`에 필요한 **RBAC**(ClusterRole/Binding/ServiceAccount)를 기본 제공한다. Vector가 `/api/v1/pods`에 접근해 메타데이터를 붙이려면 이 권한이 필요하다. 읽기 위치는 `data_dir`의 체크포인트에 저장돼 재시작 시 중복 없이 이어 읽는다.
 
 ---
 
 ## ⚙️ Aggregator values.yaml (StatefulSet)
 
-**Aggregator는 Agent들이 보낸 로그를 `type: vector` source(6000)로 받아, VRL로 가공한 뒤 elasticsearch sink로 VictoriaLogs에 적재**합니다.
+**Aggregator는 Agent들이 보낸 로그를 `type: vector` source(6000)로 받아, VRL로 가공한 뒤 elasticsearch sink로 VictoriaLogs에 적재**한다.
 
 ```yaml
 # === vector-aggregator-values.yaml ===
@@ -167,27 +167,27 @@ customConfig:
           Authorization: "Bearer ${VL_TOKEN}"   # secrets.generic 주입값
 ```
 
-핵심은 **적재 sink**입니다. VictoriaLogs 전용 sink가 없으므로 **elasticsearch sink로 `/insert/elasticsearch/`** 에 보내고, 클러스터 모드는 **vmauth(8427)** 를 경유합니다.
+핵심은 **적재 sink**이다. VictoriaLogs 전용 sink가 없으므로 **elasticsearch sink로** `/insert/elasticsearch/`에 보내고, 클러스터 모드는 **vmauth**(8427)를 경유한다.
 
 ---
 
 ## ⚠️ 흔한 함정: Helm vs Vector 템플릿 충돌
 
-**Vector의 템플릿 문법 `{{ ... }}`이 Helm 템플릿과 겹쳐, `customConfig` 안에서 그대로 쓰면 Helm이 먼저 해석해 깨집니다.** 이게 Vector 차트에서 가장 자주 막히는 지점입니다.
+**Vector의 템플릿 문법 `{{ ... }}`이 Helm 템플릿과 겹쳐, `customConfig` 안에서 그대로 쓰면 Helm이 먼저 해석해 깨진다.** 이게 Vector 차트에서 가장 자주 막히는 지점이다.
 
-Vector 템플릿(동적 필드 참조)을 쓰려면 **이스케이프**해야 합니다.
+Vector 템플릿(동적 필드 참조)을 쓰려면 **이스케이프**해야 한다.
 
 ```yaml
 path: /var/log/k8s/{{ "{{" }} .folder {{ "}}" }}/{{ "{{" }} .filename {{ "}}" }}.log
 ```
 
-> 💡 `env = "prod"`처럼 **정적 값은 문제없지만**, 경로·필드명에 Vector 동적 참조(`{{ .field }}`)를 넣을 때는 반드시 위처럼 이스케이프하세요.
+> 💡 `env = "prod"`처럼 **정적 값은 문제없지만**, 경로·필드명에 Vector 동적 참조(`{{ .field }}`)를 넣을 때는 반드시 위처럼 이스케이프하자.
 
 ---
 
 ## 🚀 설치 (Aggregator 먼저)
 
-**Agent가 보낼 대상(6000)이 살아 있어야 하므로 Aggregator를 먼저 설치**합니다. OTel에서 Gateway를 먼저 띄우는 것과 같은 원리입니다.
+**Agent가 보낼 대상(6000)이 살아 있어야 하므로 Aggregator를 먼저 설치**한다. OTel에서 Gateway를 먼저 띄우는 것과 같은 원리다.
 
 ```bash
 kubectl create namespace logging
@@ -212,7 +212,7 @@ kubectl -n logging port-forward svc/vlc-victoria-logs-cluster-vmauth 8427
 # 브라우저: http://localhost:8427/select/vmui/  →  LogsQL: env:prod
 ```
 
-로그가 보이면 Agent → Aggregator → VictoriaLogs 파이프라인이 정상입니다.
+로그가 보이면 Agent → Aggregator → VictoriaLogs 파이프라인이 정상이다.
 
 ```logsql
 env:prod
@@ -222,7 +222,7 @@ env:prod
 
 ## 🧪 검증 / 트러블슈팅
 
-Vector 자체 도구로 설정·처리량을 점검합니다.
+Vector 자체 도구로 설정·처리량을 점검한다.
 
 ```bash
 # 설정 검증 (Vector 자체 도구)
@@ -243,13 +243,13 @@ helm template x ./vector-<차트버전>.tgz -f vector-agent-values.yaml | grep '
 | 조회 급격히 느려짐 | `_stream_fields` 미지정 | 스트림 필드 제한 |
 | 메타데이터 누락·권한 오류 | RBAC 부족 | `/api/v1/pods` 접근 권한 확인 |
 
-> 💡 **신뢰성**: `buffer.type: disk` + sink `acknowledgments`로 다운스트림 장애 시에도 at-least-once 전달을 보장합니다. 자체 메트릭은 `internal_metrics` source + `prometheus_exporter` sink로 노출하고, `podMonitor`로 Prometheus Operator와 연동합니다(핵심: `vector_component_sent_events_total`, `vector_component_errors_total`, `vector_buffer_byte_size`).
+> 💡 **신뢰성**: `buffer.type: disk` + sink `acknowledgments`로 다운스트림 장애 시에도 at-least-once 전달을 보장한다. 자체 메트릭은 `internal_metrics` source + `prometheus_exporter` sink로 노출하고, `podMonitor`로 Prometheus Operator와 연동한다(핵심: `vector_component_sent_events_total`, `vector_component_errors_total`, `vector_buffer_byte_size`).
 
 ---
 
 ## 📐 대규모 vs 소규모, 무엇이 다른가
 
-규모에 따라 달라지는 점만 한곳에 모으면 다음과 같습니다. 이 글의 기본 전제는 **대규모(Agent + Aggregator)** 입니다.
+규모에 따라 달라지는 점만 한곳에 모으면 다음과 같다. 이 글의 기본 전제는 **대규모(Agent + Aggregator) 구성**이다.
 
 | 구분 | 대규모(기본) | 소규모/개인 |
 |---|---|---|
@@ -258,7 +258,7 @@ helm template x ./vector-<차트버전>.tgz -f vector-agent-values.yaml | grep '
 | Aggregator | StatefulSet, PVC | 없음 |
 | VRL 가공 위치 | Aggregator | Agent |
 
-> 💡 **소규모라면 Aggregator를 만들지 말고**, Agent의 sink를 바로 elasticsearch(VictoriaLogs)로 두면 됩니다. transform(VRL)도 Agent에서 처리합니다.
+> 💡 **소규모라면 Aggregator를 만들지 말고**, Agent의 sink를 바로 elasticsearch(VictoriaLogs)로 두면 된다. transform(VRL)도 Agent에서 처리한다.
 
 ```yaml
 # 소규모 agent 직결 예 (sinks만 교체)
@@ -279,28 +279,28 @@ sinks:
 ## ❓ 자주 묻는 질문
 
 **Q. `role`을 안 정하면 어떻게 되나요?**
-기본값은 `Aggregator`입니다. Agent로 쓰려면 `role: Agent`를 명시해야 합니다.
+기본값은 `Aggregator`이다. Agent로 쓰려면 `role: Agent`를 명시해야 한다.
 
 **Q. `customConfig`를 일부만 써도 되나요?**
-안 됩니다. `customConfig`를 사용하면 sources/transforms/sinks 등 **전체를 명시**해야 합니다(부분 오버라이드가 아닙니다).
+안 된다. `customConfig`를 사용하면 sources/transforms/sinks 등 **전체를 명시**해야 한다(부분 오버라이드가 아니다).
 
 **Q. VictoriaLogs sink 타입이 뭔가요?**
-전용 sink가 없습니다. `elasticsearch`(`/insert/elasticsearch/`) 또는 `http`(jsonline) sink를 씁니다.
+전용 sink가 없다. `elasticsearch`(`/insert/elasticsearch/`) 또는 `http`(jsonline) sink를 쓴다.
 
-**Q. 경로에 `{{ }}`를 넣으니 깨집니다.**
-Helm 템플릿과 충돌해서입니다. `{{ "{{" }} .field {{ "}}" }}` 형태로 이스케이프하세요.
+**Q. 경로에 `{{ }}`를 넣으면 깨지는데 어떻게 하나요?**
+Helm 템플릿과 충돌해서다. `{{ "{{" }} .field {{ "}}" }}` 형태로 이스케이프하자.
 
 **Q. Agent와 Aggregator는 어떤 포트로 연결되나요?**
-`type: vector` 전용 프로토콜, 기본 **6000번** 포트입니다.
+`type: vector` 전용 프로토콜, 기본 **6000번** 포트다.
 
 **Q. 로그 유실을 막으려면?**
-`buffer.type: disk` + sink `healthcheck`/`acknowledgments`로 at-least-once 전달을 구성하세요.
+`buffer.type: disk` + sink `healthcheck`/`acknowledgments`로 at-least-once 전달을 구성하자.
 
 ---
 
 ## 🧭 시리즈: OTel + VictoriaLogs 로그 스택
 
-이 시리즈는 같은 백엔드(VictoriaLogs)에 로그를 보내는 두 수집기 트랙으로 구성됩니다.
+이 시리즈는 같은 백엔드(VictoriaLogs)에 로그를 보내는 두 수집기 트랙으로 구성된다.
 
 **OTel 트랙**
 
@@ -326,7 +326,7 @@ Helm 템플릿과 충돌해서입니다. `{{ "{{" }} .field {{ "}}" }}` 형태�
 - **3편** — [vmui로 LogsQL 탐색](/observability/victorialogs/victorialogs-vmui-logsql-live-tail/)
 - **4편** — [Perses로 코드형 대시보드](/observability/victorialogs/perses-victorialogs-dashboard-gitops/)
 
-이 편의 한 줄 요약: **"`role`이 워크로드를 정하고, `customConfig`는 전체를 명시한다."** Agent는 `kubernetes_logs`로 수집해 `type: vector`(6000)로 Aggregator에 보내고, Aggregator는 elasticsearch sink로 VictoriaLogs(vmauth 8427)에 적재합니다. Helm/Vector 템플릿 충돌 이스케이프와 `_stream_fields` 카디널리티 관리가 핵심 주의점입니다.
+이 편의 한 줄 요약: **"`role`이 워크로드를 정하고, `customConfig`는 전체를 명시한다."** Agent는 `kubernetes_logs`로 수집해 `type: vector`(6000)로 Aggregator에 보내고, Aggregator는 elasticsearch sink로 VictoriaLogs(vmauth 8427)에 적재한다. Helm/Vector 템플릿 충돌 이스케이프와 `_stream_fields` 카디널리티 관리가 핵심 주의점이다.
 
 ---
 

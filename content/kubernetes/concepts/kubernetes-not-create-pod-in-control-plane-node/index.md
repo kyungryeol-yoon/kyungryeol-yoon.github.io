@@ -2,7 +2,7 @@
 title: "[Kubernetes] Control-Plane Node에 Pod 띄우기"
 date: 2019-07-05
 tags: [kubernetes, control-plane, node, pod]
-description: "컨트롤 플레인 노드에 파드가 Pending되는 이유와 해결법. 마스터 노드의 taint를 toleration으로 허용해 파드를 배치하는 방법을 정리합니다."
+description: "컨트롤 플레인 노드에 파드가 Pending되는 이유와 해결법. 마스터 노드의 taint를 toleration으로 허용해 파드를 배치하는 방법을 정리한다."
 ---
 
 ## Control-Plane Node에 Pod를 올릴 경우
@@ -66,9 +66,9 @@ Events:
   Warning  FailedScheduling  43s (x17 over 22m)  default-scheduler  0/3 nodes are available: 3 node(s) had taints that the pod didn't tolerate.
 ```
 
-## 위처럼 Pending 상태로 안올라오는 이유는 Contrl-Plane Node에 Pod를 못 올리도록 설정되어 있기 때문
+## 위처럼 Pending 상태로 안 올라오는 이유는 Control-Plane Node에 Pod를 못 올리도록 설정되어 있기 때문
 
-### Contrl-Plane Node 확인 (아래 master는 Contrl-Plane Node Name)
+### Control-Plane Node 확인 (아래 master는 Control-Plane Node Name)
 
 ```bash
 kubectl describe node master | grep Taints

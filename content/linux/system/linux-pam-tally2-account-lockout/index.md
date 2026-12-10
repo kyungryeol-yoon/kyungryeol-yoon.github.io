@@ -2,20 +2,20 @@
 title: "[Linux] 🔐 pam_tally2로 로그인 실패 제한 및 계정 잠금 설정하기"
 date: 2023-12-26
 tags: [linux, pam, pam-tally2, pam-faillock, security, account-lock, authentication, centos, rhel]
-description: "리눅스 PAM pam_tally2 모듈로 로그인 실패 횟수를 제한하고 계정을 자동 잠금해 브루트포스를 막는 방법. RHEL 8+ 대체 모듈 안내도 포함합니다."
+description: "리눅스 PAM pam_tally2 모듈로 로그인 실패 횟수를 제한하고 계정을 자동 잠금해 브루트포스를 막는 방법. RHEL 8+ 대체 모듈 안내도 포함한다."
 ---
 
-리눅스 서버에서 비밀번호를 무한 반복 시도하는 브루트포스(Brute-force) 공격은 가장 기초적이면서도 빈번한 위협입니다.
-**PAM(Pluggable Authentication Modules)** 의 `pam_tally2` 모듈을 사용하면 로그인 실패 횟수를 추적하고, 임계값 초과 시 계정을 자동으로 잠글 수 있습니다.
+리눅스 서버에서 비밀번호를 무한 반복 시도하는 브루트포스(Brute-force) 공격은 가장 기초적이면서도 빈번한 위협이다.
+**PAM**(Pluggable Authentication Modules)의 `pam_tally2` 모듈을 사용하면 로그인 실패 횟수를 추적하고, 임계값 초과 시 계정을 자동으로 잠글 수 있다.
 
-> ⚠️ `pam_tally2`는 **Deprecated** 상태입니다. RHEL 8 / CentOS 8 이상 또는 최신 Ubuntu 환경에서는 `pam_faillock`을 사용하는 것이 권장됩니다. 이 포스트는 두 가지 모두 다룹니다.
+> ⚠️ `pam_tally2`는 **Deprecated** 상태다. RHEL 8 / CentOS 8 이상 또는 최신 Ubuntu 환경에서는 `pam_faillock`을 사용하는 것이 권장된다. 이 포스트는 두 가지 모두 다룬다.
 
 ---
 
 ## 🧩 PAM이란?
 
-PAM은 리눅스의 인증 프레임워크로, 애플리케이션이 인증 방식을 직접 구현하지 않아도 되도록 **모듈 방식으로 인증 기능을 제공**합니다.
-`/etc/pam.d/` 디렉토리 아래에 서비스별 설정 파일이 위치합니다.
+PAM은 리눅스의 인증 프레임워크로, 애플리케이션이 인증 방식을 직접 구현하지 않아도 되도록 **모듈 방식으로 인증 기능을 제공**한다.
+`/etc/pam.d/` 디렉토리 아래에 서비스별 설정 파일이 위치한다.
 
 ```text
 /etc/pam.d/
@@ -26,7 +26,7 @@ PAM은 리눅스의 인증 프레임워크로, 애플리케이션이 인증 방�
 ```
 
 PAM 설정은 4가지 타입(`auth`, `account`, `password`, `session`)으로 구성되며,
-`pam_tally2`는 주로 `auth`와 `account` 타입에 적용됩니다.
+`pam_tally2`는 주로 `auth`와 `account` 타입에 적용된다.
 
 ---
 
@@ -34,7 +34,7 @@ PAM 설정은 4가지 타입(`auth`, `account`, `password`, `session`)으로 구
 
 ### /etc/pam.d/password-auth 설정
 
-SSH 로그인 실패 제한을 적용하려면 아래와 같이 설정합니다.
+SSH 로그인 실패 제한을 적용하려면 아래와 같이 설정한다.
 
 ```text
 # /etc/pam.d/password-auth
@@ -52,7 +52,7 @@ account     sufficient    pam_localuser.so
 
 ### /etc/pam.d/system-auth 설정
 
-로컬 콘솔 로그인에도 동일하게 적용하려면 `system-auth` 파일에도 추가합니다.
+로컬 콘솔 로그인에도 동일하게 적용하려면 `system-auth` 파일에도 추가한다.
 
 ```text
 # /etc/pam.d/system-auth
@@ -62,7 +62,7 @@ auth        required      pam_env.so
 auth        sufficient    pam_unix.so nullok try_first_pass
 ```
 
-> **Tip**: `password-auth`는 SSH 등 원격 접속, `system-auth`는 로컬 콘솔 접속에 적용됩니다. 두 파일 모두 수정해야 완전한 적용이 됩니다.
+> **Tip**: `password-auth`는 SSH 등 원격 접속, `system-auth`는 로컬 콘솔 접속에 적용된다. 두 파일 모두 수정해야 완전한 적용이 된다.
 
 ---
 
@@ -107,7 +107,7 @@ pam_tally2 -u testuser -r
 # testuser            0
 ```
 
-`-r` (`--reset`) 옵션을 사용하면 실패 횟수가 0으로 초기화되어 즉시 잠금이 해제됩니다.
+`-r` (`--reset`) 옵션을 사용하면 실패 횟수가 0으로 초기화되어 즉시 잠금이 해제된다.
 
 ### 전체 계정 실패 현황 조회
 
@@ -115,13 +115,13 @@ pam_tally2 -u testuser -r
 pam_tally2
 ```
 
-옵션 없이 실행하면 로그인 실패 이력이 있는 모든 계정 목록을 출력합니다.
+옵션 없이 실행하면 로그인 실패 이력이 있는 모든 계정 목록을 출력한다.
 
 ---
 
 ## 🔎 설정 적용 확인
 
-계정이 실제로 잠겼는지 테스트하려면 아래 순서로 확인합니다.
+계정이 실제로 잠겼는지 테스트하려면 아래 순서로 확인한다.
 
 ```bash
 # 1. 테스트 계정 잠금 유발 (5회 틀린 패스워드 입력 후)
@@ -135,14 +135,14 @@ pam_tally2 -u testuser
 pam_tally2 -u testuser -r
 ```
 
-> ⚠️ root 계정으로 `pam_tally2 -r` 명령을 실행해야 합니다. 일반 계정으로 실행 시 권한 오류가 발생합니다.
+> ⚠️ root 계정으로 `pam_tally2 -r` 명령을 실행해야 한다. 일반 계정으로 실행 시 권한 오류가 발생한다.
 
 ---
 
 ## 🆕 최신 대안: pam_faillock (RHEL 8 / CentOS 8 이상)
 
-`pam_tally2`는 RHEL 8부터 공식 Deprecated 처리되었고, **`pam_faillock`** 이 대체 모듈입니다.
-사용법은 유사하지만 설정 방식이 다릅니다.
+`pam_tally2`는 RHEL 8부터 공식 Deprecated 처리되었고, `pam_faillock`이 대체 모듈이다.
+사용법은 유사하지만 설정 방식이 다르다.
 
 ### /etc/pam.d/sshd 설정
 
@@ -178,7 +178,7 @@ faillock --user [계정명] --reset
 
 ## ✅ 요약
 
-1. `pam_tally2`는 `/etc/pam.d/password-auth` 및 `system-auth`에 `auth required`와 `account required` 두 줄씩 추가합니다.
-2. `deny=5 unlock_time=1800 no_magic_root reset`이 가장 일반적인 설정입니다.
-3. 계정 잠금 해제는 `pam_tally2 -u [계정명] -r`로 수행합니다.
-4. RHEL 8 / CentOS 8 이상 환경에서는 `pam_faillock`과 `faillock` 명령어를 사용하세요.
+1. `pam_tally2`는 `/etc/pam.d/password-auth` 및 `system-auth`에 `auth required`와 `account required` 두 줄씩 추가한다.
+2. `deny=5 unlock_time=1800 no_magic_root reset`이 가장 일반적인 설정이다.
+3. 계정 잠금 해제는 `pam_tally2 -u [계정명] -r`로 수행한다.
+4. RHEL 8 / CentOS 8 이상 환경에서는 `pam_faillock`과 `faillock` 명령어를 사용하자.

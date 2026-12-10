@@ -2,12 +2,12 @@
 title: "[Kubernetes] kubeadm init 시 bridge-nf-call-iptables 에러 해결"
 date: 2020-08-19
 tags: [kubernetes, kubeadm, error, br-netfilter]
-description: "kubeadm init 시 bridge-nf-call-iptables 파일 부재 에러의 원인과 해결법. br_netfilter 모듈 로드와 sysctl 설정으로 Pod 네트워크 문제를 해결합니다."
+description: "kubeadm init 시 bridge-nf-call-iptables 파일 부재 에러의 원인과 해결법. br_netfilter 모듈 로드와 sysctl 설정으로 Pod 네트워크 문제를 해결한다."
 ---
 
 ## 🚨 1. 문제 상황 (The Error)
 
-`kubeadm init` 명령어를 실행하면 시스템의 사전 상태를 점검(Pre-flight check)하는데, 이때 아래와 같은 치명적인 에러(Fatal Error)를 마주하게 됩니다.
+`kubeadm init` 명령어를 실행하면 시스템의 사전 상태를 점검(Pre-flight check)하는데, 이때 아래와 같은 치명적인 에러(Fatal Error)를 마주하게 된다.
 
 ```bash
 [init] Using Kubernetes version: v1.2x.x
@@ -18,16 +18,16 @@ error execution phase preflight: [preflight] Some fatal errors occurred:
 
 ```
 
-직역하자면 `/proc/sys/net/bridge/bridge-nf-call-iptables`라는 파일이 존재하지 않는다는 뜻입니다. 이 파일이 없으면 쿠버네티스의 파드(Pod) 간 네트워크 트래픽을 iptables가 제어할 수 없게 됩니다. 🛑
+직역하자면 `/proc/sys/net/bridge/bridge-nf-call-iptables`라는 파일이 존재하지 않는다는 뜻이다. 이 파일이 없으면 쿠버네티스의 파드(Pod) 간 네트워크 트래픽을 iptables가 제어할 수 없게 된다. 🛑
 
 ---
 
 ## 💡 2. 원인 분석 (Root Cause)
 
-이 문제는 리눅스 커널의 **`br_netfilter`** 모듈이 활성화되지 않았기 때문에 발생합니다.
+이 문제는 리눅스 커널의 **`br_netfilter`** 모듈이 활성화되지 않았기 때문에 발생한다.
 
-* **br_netfilter**: 브리지 네트워크 인터페이스를 통과하는 패킷을 iptables(Netfilter)가 처리할 수 있게 해주는 커널 모듈입니다.
-* 이 모듈이 로드되지 않으면 `/proc/sys/net/bridge/` 경로 자체가 생성되지 않으므로, 아무리 설정값을 넣으려 해도 "No such file or directory" 에러가 뜨는 것입니다.
+* **br_netfilter**: 브리지 네트워크 인터페이스를 통과하는 패킷을 iptables(Netfilter)가 처리할 수 있게 해주는 커널 모듈이다.
+* 이 모듈이 로드되지 않으면 `/proc/sys/net/bridge/` 경로 자체가 생성되지 않으므로, 아무리 설정값을 넣으려 해도 "No such file or directory" 에러가 뜨는 것이다.
 
 ---
 
@@ -35,7 +35,7 @@ error execution phase preflight: [preflight] Some fatal errors occurred:
 
 ### Step 3.1: 커널 모듈 강제 로드
 
-먼저, `modprobe` 명령어를 사용하여 즉시 모듈을 활성화합니다.
+먼저, `modprobe` 명령어를 사용하여 즉시 모듈을 활성화한다.
 
 ```bash
 # br_netfilter 모듈 로드
@@ -48,7 +48,7 @@ lsmod | grep br_netfilter
 
 ### Step 3.2: 커널 파라미터 활성화
 
-이제 파일 경로가 생겼으니, 필요한 설정값을 1(True)로 변경해 줍니다.
+이제 파일 경로가 생겼으니, 필요한 설정값을 1(True)로 변경해 준다.
 
 ```bash
 # bridge-nf-call-iptables 활성화
@@ -63,7 +63,7 @@ sudo echo 1 | sudo tee /proc/sys/net/bridge/bridge-nf-call-ip6tables
 
 ## 🔄 4. 재부팅 시에도 자동 적용하기 (영구 설정)
 
-위의 과정만으로는 서버를 재부팅하면 다시 에러가 발생할 수 있습니다. 영구적으로 설정을 유지하려면 아래 작업을 꼭 추가해 주세요. 🌟
+위의 과정만으로는 서버를 재부팅하면 다시 에러가 발생할 수 있다. 영구적으로 설정을 유지하려면 아래 작업을 꼭 추가하자. 🌟
 
 ### 4.1 모듈 자동 로드 설정
 
@@ -92,7 +92,7 @@ sudo sysctl --system
 
 ## 🏁 5. 결과 확인
 
-모든 설정을 마친 후 다시 `kubeadm init`을 실행하면, 네트워크 관련 에러 없이 정상적으로 클러스터 초기화가 진행되는 것을 보실 수 있습니다! 🎉
+모든 설정을 마친 후 다시 `kubeadm init`을 실행하면, 네트워크 관련 에러 없이 정상적으로 클러스터 초기화가 진행되는 것을 볼 수 있다. 🎉
 
 ```bash
 sudo kubeadm init --pod-network-cidr=10.244.0.0/16

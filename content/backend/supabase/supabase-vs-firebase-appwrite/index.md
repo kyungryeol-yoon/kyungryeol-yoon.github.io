@@ -2,28 +2,28 @@
 title: "[Backend] 🚀 Supabase란? Firebase·Appwrite와 차이점 완벽 비교"
 date: 2025-11-01
 tags: [supabase, firebase, appwrite, baas, postgresql, backend, realtime, pgvector, auth]
-description: "Supabase는 PostgreSQL 기반의 오픈소스 BaaS 플랫폼입니다. Firebase, Appwrite와의 차이점, 핵심 기능(Auth·Realtime·pgvector), 요금제를 실무 관점에서 비교 정리합니다."
+description: "Supabase는 PostgreSQL 기반의 오픈소스 BaaS 플랫폼이다. Firebase, Appwrite와의 차이점, 핵심 기능(Auth·Realtime·pgvector), 요금제를 실무 관점에서 비교 정리한다."
 ---
 
-Supabase는 PostgreSQL 기반의 오픈소스 BaaS(Backend as a Service) 플랫폼으로, Firebase의 대안으로 설계되었습니다. 인증, 데이터베이스, 실시간 처리, 파일 스토리지, 서버리스 함수를 하나의 패키지로 제공하여 백엔드 인프라 구축 시간을 대폭 단축할 수 있습니다. 이 글에서는 Supabase의 핵심 개념과 Firebase, Appwrite와의 차이점을 실무 관점에서 비교합니다.
+Supabase는 PostgreSQL 기반의 오픈소스 BaaS(Backend as a Service) 플랫폼으로, Firebase의 대안으로 설계됐다. 인증, 데이터베이스, 실시간 처리, 파일 스토리지, 서버리스 함수를 하나의 패키지로 제공하여 백엔드 인프라 구축 시간을 대폭 단축할 수 있다. 이 글에서는 Supabase의 핵심 개념과 Firebase, Appwrite와의 차이점을 실무 관점에서 비교한다.
 
 ---
 
 ## 🧩 Supabase란?
 
-Supabase는 Google Firebase의 오픈소스 대안으로 2020년 등장한 BaaS(Backend as a Service) 플랫폼입니다. PostgreSQL을 핵심 데이터베이스로 사용하며, 인증·실시간 처리·파일 스토리지·서버리스 함수를 통합 제공합니다.
+Supabase는 Google Firebase의 오픈소스 대안으로 2020년 등장한 BaaS(Backend as a Service) 플랫폼이다. PostgreSQL을 핵심 데이터베이스로 사용하며, 인증·실시간 처리·파일 스토리지·서버리스 함수를 통합 제공한다.
 
-Firebase가 NoSQL(Firestore) 기반인 것과 달리, Supabase는 표준 SQL과 관계형 데이터 모델을 사용할 수 있다는 점이 가장 큰 차별점입니다. 오픈소스이기 때문에 클라우드 호스팅뿐만 아니라 자체 서버에서 셀프 호스팅도 가능합니다.
+Firebase가 NoSQL(Firestore) 기반인 것과 달리, Supabase는 표준 SQL과 관계형 데이터 모델을 사용할 수 있다는 점이 가장 큰 차별점이다. 오픈소스이기 때문에 클라우드 호스팅뿐만 아니라 자체 서버에서 셀프 호스팅도 가능하다.
 
 ---
 
 ## 🔍 BaaS(Backend as a Service)란?
 
-BaaS는 "인증, 데이터베이스, 파일 스토리지 등 공통 백엔드 기능을 서비스로 제공하는 플랫폼"입니다. 개발자가 직접 서버를 구축하거나 API를 개발할 필요 없이, 프론트엔드 코드만으로 전체 애플리케이션을 만들 수 있게 해줍니다.
+BaaS는 "인증, 데이터베이스, 파일 스토리지 등 공통 백엔드 기능을 서비스로 제공하는 플랫폼"이다. 개발자가 직접 서버를 구축하거나 API를 개발할 필요 없이, 프론트엔드 코드만으로 전체 애플리케이션을 만들 수 있게 해준다.
 
-> **Tip**: BaaS는 스타트업이나 소규모 팀이 빠른 시장 진입(MVP)이 필요할 때 특히 효과적입니다.
+> **Tip**: BaaS는 스타트업이나 소규모 팀이 빠른 시장 진입(MVP)이 필요할 때 특히 효과적이다.
 
-대표적인 BaaS 플랫폼으로는 Firebase, Supabase, Appwrite가 있으며, 각각 설계 철학이 다릅니다.
+대표적인 BaaS 플랫폼으로는 Firebase, Supabase, Appwrite가 있으며, 각각 설계 철학이 다르다.
 
 ---
 
@@ -42,7 +42,7 @@ BaaS는 "인증, 데이터베이스, 파일 스토리지 등 공통 백엔드 �
 
 ### Firebase가 적합한 경우
 
-Firebase는 "모바일 앱 개발과 초고속 MVP 구현"에 최적화된 플랫폼입니다. Google 생태계와의 긴밀한 통합, 실시간 데이터 동기화, Firebase Analytics 등 모바일에 특화된 서비스가 강점입니다.
+Firebase는 "모바일 앱 개발과 초고속 MVP 구현"에 최적화된 플랫폼이다. Google 생태계와의 긴밀한 통합, 실시간 데이터 동기화, Firebase Analytics 등 모바일에 특화된 서비스가 강점이다.
 
 - 모바일(iOS/Android) 앱 개발 중심
 - Google 생태계 전반 활용이 필요한 경우
@@ -50,7 +50,7 @@ Firebase는 "모바일 앱 개발과 초고속 MVP 구현"에 최적화된 플�
 
 ### Supabase가 적합한 경우
 
-Supabase는 "SQL에 익숙한 팀이 빠른 개발과 통제권을 동시에 원할 때" 최적입니다. 장기 운영을 고려하면서도 빠르게 제품을 출시해야 하는 팀에 어울립니다.
+Supabase는 "SQL에 익숙한 팀이 빠른 개발과 통제권을 동시에 원할 때" 최적이다. 장기 운영을 고려하면서도 빠르게 제품을 출시해야 하는 팀에 어울린다.
 
 - SQL 및 관계형 데이터베이스에 익숙한 팀
 - AI/ML 기능을 앱에 통합할 계획이 있는 경우
@@ -58,7 +58,7 @@ Supabase는 "SQL에 익숙한 팀이 빠른 개발과 통제권을 동시에 원
 
 ### Appwrite가 적합한 경우
 
-Appwrite는 "인프라를 직접 운영할 수 있는 팀이 완전한 데이터 주권을 원할 때" 적합합니다. 셀프 호스팅을 통해 데이터를 완전히 통제할 수 있습니다.
+Appwrite는 "인프라를 직접 운영할 수 있는 팀이 완전한 데이터 주권을 원할 때" 적합하다. 셀프 호스팅을 통해 데이터를 완전히 통제할 수 있다.
 
 - 데이터를 자체 서버에서 완전히 통제해야 하는 경우
 - 인프라 운영 역량이 있는 팀
@@ -70,7 +70,7 @@ Appwrite는 "인프라를 직접 운영할 수 있는 팀이 완전한 데이터
 
 ### 1️⃣ Database (PostgreSQL)
 
-Supabase의 데이터베이스는 완전한 PostgreSQL입니다. 복잡한 SQL 쿼리, 조인, 트랜잭션, 인덱스를 모두 활용할 수 있으며, Row Level Security(RLS)로 사용자별 데이터 접근 권한을 DB 레벨에서 제어합니다.
+Supabase의 데이터베이스는 완전한 PostgreSQL이다. 복잡한 SQL 쿼리, 조인, 트랜잭션, 인덱스를 모두 활용할 수 있으며, Row Level Security(RLS)로 사용자별 데이터 접근 권한을 DB 레벨에서 제어한다.
 
 ```sql
 -- RLS 정책 예시: 사용자가 자신의 데이터만 조회
@@ -80,11 +80,11 @@ FOR SELECT
 USING (auth.uid() = user_id);
 ```
 
-> **Tip**: RLS를 활성화하면 API에서 별도 권한 체크 없이 DB 자체에서 보안이 처리됩니다.
+> **Tip**: RLS를 활성화하면 API에서 별도 권한 체크 없이 DB 자체에서 보안이 처리된다.
 
 ### 2️⃣ Auth (인증)
 
-Supabase Auth는 이메일/패스워드, 소셜 로그인(Google, GitHub, Apple), OTP, 패스키를 대시보드에서 클릭 몇 번으로 설정할 수 있습니다. JWT 기반의 토큰과 세션 관리는 자동으로 처리됩니다.
+Supabase Auth는 이메일/패스워드, 소셜 로그인(Google, GitHub, Apple), OTP, 패스키를 대시보드에서 클릭 몇 번으로 설정할 수 있다. JWT 기반의 토큰과 세션 관리는 자동으로 처리된다.
 
 ```javascript
 import { createClient } from '@supabase/supabase-js'
@@ -105,7 +105,7 @@ const { data, error } = await supabase.auth.signInWithPassword({
 
 ### 3️⃣ Realtime (실시간 처리)
 
-Supabase Realtime은 PostgreSQL의 변경 사항을 웹소켓으로 클라이언트에 즉시 전달합니다. 별도 폴링 없이 채팅, 알림, 협업 도구를 구현할 수 있습니다.
+Supabase Realtime은 PostgreSQL의 변경 사항을 웹소켓으로 클라이언트에 즉시 전달한다. 별도 폴링 없이 채팅, 알림, 협업 도구를 구현할 수 있다.
 
 ```javascript
 // 실시간 메시지 구독
@@ -123,7 +123,7 @@ const channel = supabase
 
 ### 4️⃣ Storage (파일 관리)
 
-이미지·동영상 업로드 시 자동 썸네일 변환, CDN 연동, RLS 기반 접근 제어가 기본 내장되어 있습니다.
+이미지·동영상 업로드 시 자동 썸네일 변환, CDN 연동, RLS 기반 접근 제어가 기본 내장되어 있다.
 
 ```javascript
 // 파일 업로드
@@ -139,7 +139,7 @@ const { data } = supabase.storage
 
 ### 5️⃣ Edge Functions (서버리스)
 
-Deno 기반의 서버리스 함수로 인증 체크, 웹훅 처리, 외부 API 호출, AI 연동 등 서버 로직을 빠르게 배포할 수 있습니다.
+Deno 기반의 서버리스 함수로 인증 체크, 웹훅 처리, 외부 API 호출, AI 연동 등 서버 로직을 빠르게 배포할 수 있다.
 
 ```typescript
 // Edge Function 예시: OpenAI 연동
@@ -168,7 +168,7 @@ serve(async (req) => {
 
 ### 6️⃣ Vector DB (pgvector)
 
-Supabase는 pgvector 확장을 기본 지원하여 별도 벡터 데이터베이스 없이 PostgreSQL 안에서 AI 임베딩 저장과 유사도 검색을 처리할 수 있습니다.
+Supabase는 pgvector 확장을 기본 지원하여 별도 벡터 데이터베이스 없이 PostgreSQL 안에서 AI 임베딩 저장과 유사도 검색을 처리할 수 있다.
 
 ```sql
 -- pgvector 확장 활성화
@@ -188,7 +188,7 @@ ORDER BY embedding <=> query_embedding
 LIMIT 5;
 ```
 
-> **Tip**: Supabase + pgvector 조합은 RAG(Retrieval-Augmented Generation) 시스템 구축에 매우 효과적입니다.
+> **Tip**: Supabase + pgvector 조합은 RAG(Retrieval-Augmented Generation) 시스템 구축에 매우 효과적이다.
 
 ---
 
@@ -201,7 +201,7 @@ LIMIT 5;
 | **Team** | $599/월 | 커스텀 | 커스텀 | 무제한 | SOC2, HIPAA, SSO 지원 |
 | **Enterprise** | 문의 | 커스텀 | 커스텀 | 무제한 | 전용 서버, SLA 보장 |
 
-> ⚠️ Free 플랜은 7일 동안 활동이 없으면 프로젝트가 자동 일시정지됩니다. 개인 프로젝트나 테스트 환경에서 주의가 필요합니다.
+> ⚠️ Free 플랜은 7일 동안 활동이 없으면 프로젝트가 자동 일시정지된다. 개인 프로젝트나 테스트 환경에서 주의가 필요하다.
 
 ---
 
@@ -273,20 +273,20 @@ const { data: posts, error } = await supabase
 
 ### Q. Supabase와 Firebase 중 무엇을 선택해야 하나요?
 
-SQL과 관계형 데이터에 익숙하거나 AI 기능 통합이 필요하다면 Supabase를 권장합니다. 모바일 앱 개발이 주목적이고 Google 생태계를 적극 활용한다면 Firebase가 더 적합합니다.
+SQL과 관계형 데이터에 익숙하거나 AI 기능 통합이 필요하다면 Supabase를 권장한다. 모바일 앱 개발이 주목적이고 Google 생태계를 적극 활용한다면 Firebase가 더 적합하다.
 
 ### Q. Supabase는 셀프 호스팅이 가능한가요?
 
-네, 가능합니다. Supabase는 오픈소스이며 Docker Compose로 자체 서버에 배포할 수 있습니다. `supabase/supabase` GitHub 리포지토리에서 공식 셀프 호스팅 가이드를 확인할 수 있습니다.
+가능하다. Supabase는 오픈소스이며 Docker Compose로 자체 서버에 배포할 수 있다. `supabase/supabase` GitHub 리포지토리에서 공식 셀프 호스팅 가이드를 확인할 수 있다.
 
 ### Q. Free 플랜의 프로젝트 자동 중지를 방지할 수 있나요?
 
-무료 플랜에서는 7일 연속 미사용 시 자동 일시정지됩니다. 주기적으로 접속하거나, Pro 플랜($25/월)으로 업그레이드하면 이 제한이 사라집니다.
+무료 플랜에서는 7일 연속 미사용 시 자동 일시정지된다. 주기적으로 접속하거나, Pro 플랜($25/월)으로 업그레이드하면 이 제한이 사라진다.
 
 ### Q. pgvector를 활용한 AI 기능은 어떻게 사용하나요?
 
-Supabase 대시보드의 `Database > Extensions` 탭에서 `vector` 확장을 활성화합니다. 이후 VECTOR 타입 컬럼을 가진 테이블을 생성하고 OpenAI 등 임베딩 모델로 생성한 벡터를 저장하면 유사도 검색이 가능합니다.
+Supabase 대시보드의 `Database > Extensions` 탭에서 `vector` 확장을 활성화한다. 이후 VECTOR 타입 컬럼을 가진 테이블을 생성하고 OpenAI 등 임베딩 모델로 생성한 벡터를 저장하면 유사도 검색이 가능하다.
 
 ### Q. Free 플랜의 프로젝트 개수 제한은?
 
-Free 플랜에서는 최대 2개의 프로젝트를 생성할 수 있습니다. Pro 플랜부터는 제한이 없습니다.
+Free 플랜에서는 최대 2개의 프로젝트를 생성할 수 있다. Pro 플랜부터는 제한이 없다.

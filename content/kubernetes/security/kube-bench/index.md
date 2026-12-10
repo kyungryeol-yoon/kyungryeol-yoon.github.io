@@ -2,12 +2,12 @@
 title: "[Kubernetes] CIS Benchmark와 kube-bench 소개"
 date: 2025-04-09
 tags: [kubernetes, security, cis, kube-bench, audit, devsecops]
-description: "CIS Kubernetes Benchmark와 점검 도구 kube-bench 소개. CIS 보안 기준에 따라 클러스터 설정의 준수 여부를 자동 점검하는 방법을 정리합니다."
+description: "CIS Kubernetes Benchmark와 점검 도구 kube-bench 소개. CIS 보안 기준에 따라 클러스터 설정의 준수 여부를 자동 점검하는 방법을 정리한다."
 ---
 
 ## 🔒 CIS Kubernetes Benchmark와 kube-bench란?
 
-쿠버네티스 클러스터의 **보안 상태를 점검하고 규정을 준수**하기 위한 도구와 기준입니다.
+쿠버네티스 클러스터의 **보안 상태를 점검하고 규정을 준수**하기 위한 도구와 기준이다.
 
 ---
 

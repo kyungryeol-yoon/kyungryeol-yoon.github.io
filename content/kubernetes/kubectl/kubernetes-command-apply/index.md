@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubectl apply command"
 date: 2023-01-10
 tags: [kubernetes, kubectl, command, apply]
-description: "kubectl apply 명령어로 YAML/JSON 매니페스트를 선언적으로 적용해 리소스를 생성·갱신하는 방법. -f, --prune, --selector 등 핵심 옵션을 예제로 정리합니다."
+description: "kubectl apply 명령어로 YAML/JSON 매니페스트를 선언적으로 적용해 리소스를 생성·갱신하는 방법. -f, --prune, --selector 등 핵심 옵션을 예제로 정리한다."
 ---
 
 ## 기본 구조
@@ -18,7 +18,7 @@ kubectl apply -f deployment.yaml
 
 ### Option
 
-- `-f`, `--filename`: 배포할 YAML 또는 JSON 파일의 경로를 지정할 수 있으며, 파일 이름이나 directory 이름을 지정할 수 있다.
+- `-f`, `--filename`: 배포할 YAML 또는 JSON 파일의 경로를 지정. 파일 이름이나 directory 이름 지정 가능
     ```bash
     # deployment.yaml 파일에 정의된 리소스를 배포
     kubectl apply -f deployment.yaml
@@ -48,7 +48,7 @@ kubectl apply -f deployment.yaml
     kubectl apply --validate=false -f deployment.yaml
     ```
 
-- `--overwrite`: 기존 리소스를 덮어쓰기 한다. `--force`와 유사하지만, 롤링 업데이트 중에 리소스를 강제로 교체할 때 사용
+- `--overwrite`: 기존 리소스를 덮어씀. `--force`와 유사하지만, 롤링 업데이트 중에 리소스를 강제로 교체할 때 사용
     ```bash
     # nginx-deployment.yaml 파일을 사용하여 Deployment 오브젝트를 생성하거나 수정하되, 이미 존재하는 경우 덮어쓰기(overwrite)를 하라는 옵션
     kubectl apply --overwrite -f nginx-deployment.yaml
@@ -60,7 +60,7 @@ kubectl apply -f deployment.yaml
     kubectl apply --force -f deployment.yaml
     ```
 
-- `--force-conflicts`: 리소스 간의 충돌을 해결하기 위해 강제로 덮어쓰기 한다.
+- `--force-conflicts`: 리소스 간의 충돌을 해결하기 위해 강제로 덮어씀
     ```bash
     # deployment.yaml 파일에 정의된 리소스를 Cluster에 배포하면서, 리소스 간의 충돌이 발생하면 강제로 덮어쓴다.
     kubectl apply --force-conflicts -f deployment.yaml

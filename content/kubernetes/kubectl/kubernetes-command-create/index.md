@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubectl create command"
 date: 2023-03-30
 tags: [kubernetes, kubectl, command, create]
-description: "kubectl create 명령어로 리소스를 명령형으로 생성하는 방법. 자주 쓰는 하위 명령과 --dry-run, -o, --save-config 옵션을 예제로 정리합니다."
+description: "kubectl create 명령어로 리소스를 명령형으로 생성하는 방법. 자주 쓰는 하위 명령과 --dry-run, -o, --save-config 옵션을 예제로 정리한다."
 ---
 
 ## 기본 구조
@@ -57,7 +57,7 @@ kubectl create secret generic my-secret --from-literal=password=1234
     kubectl create deployment my-deployment --image=nginx --dry-run
     ```
 
-- `-o`, `--output`: 생성한 리소스의 정보를 출력 형식을 지정, json 또는 yaml 형식을 사용할 수 있다.
+- `-o`, `--output`: 생성한 리소스 정보의 출력 형식을 지정(json 또는 yaml)
     ```bash
     kubectl create deployment my-deployment --image=nginx -o json (JSON 형식으로 생성한 deployment 정보를 출력)
     ```
@@ -86,7 +86,7 @@ kubectl create secret generic my-secret --from-literal=password=1234
     kubectl create deployment my-deployment --image=nginx -n my-namespace
     ```
 
-- `--restart-policy`: 컨테이너의 재시작 정책을 지정, Always, OnFailure, Never 중 하나를 선택할 수 있다.
+- `--restart-policy`: 컨테이너의 재시작 정책을 지정(Always, OnFailure, Never 중 하나)
     ```bash
     # Nginx 이미지를 사용하는 my-pod 이름을 가진 Pod 리소스를 생성하면서, 컨테이너의 재시작 정책을 OnFailure로 지정
     kubectl create pod my-pod --image=nginx --restart-policy=OnFailure

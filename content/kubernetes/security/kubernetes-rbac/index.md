@@ -2,11 +2,11 @@
 title: "[Kubernetes] RBAC"
 date: 2020-02-01
 tags: [kubernetes, kubectl, rbac]
-description: "쿠버네티스 RBAC(역할 기반 접근 제어) 정리. Role·ClusterRole·Binding으로 리소스 접근 권한을 관리하는 rbac.authorization.k8s.io API 사용법을 설명합니다."
+description: "쿠버네티스 RBAC(역할 기반 접근 제어) 정리. Role·ClusterRole·Binding으로 리소스 접근 권한을 관리하는 rbac.authorization.k8s.io API 사용법을 설명한다."
 ---
 
-- RBAC (Role-based Access Control)는 쿠버네티스 환경에서 Node 또는 네트워크 리소스 등 여러가지 접근 권한에 대한 Role 관리하는 작업 요소 이다.
-- RBAC는 rbac.authorization.k8s.io API를 사용하며, K8s 1.8 이상부터 RBAC Mode가 Stable 한다.
+- RBAC (Role-based Access Control)는 쿠버네티스 환경에서 Node 또는 네트워크 리소스 등 여러가지 접근 권한에 대한 Role을 관리하는 작업 요소다.
+- RBAC는 rbac.authorization.k8s.io API를 사용하며, K8s 1.8 이상부터 RBAC Mode가 Stable이 되었다.
 - 또한, RBAC 활성화를 위한 --authorization-mode=RBAC 설정이 필요하다.
 
 ## Role & ClusterRle
@@ -25,9 +25,9 @@ rules:
    verbs: ["get", "watch", "list"]
 ```
 
-- ClusterRole : Cluster 의 Secret 정보에 대한 읽기 권한을 설정하고 secret-read 라고 정의함. (Node, Endpoint, Namespace, Service 등 모든 권한 설정)
+- ClusterRole : Cluster 의 Secret 정보에 대한 읽기 권한을 설정하고 secret-read 라고 정의한다. (Node, Endpoint, Namespace, Service 등 모든 권한 설정)
 
-- ClusterRole은 namespace 영역이 아니기 때문에 생략된다.
+- ClusterRole은 namespace 영역이 아니기 때문에 namespace를 생략한다.
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -108,7 +108,7 @@ roleRef:
 
 ## K8s API 호출 권한
 
-- K8s api 호출시 RBAC role 에 의한 접근 불가 오류 메세지 출력되면 K8s api 호출 error example - kryoon에서 pod에 대한 정보를 요청할 때 RBAC role에 막혔다
+- K8s API 호출 시 RBAC role 때문에 접근 불가 오류 메시지가 출력될 수 있다. 예를 들어 kryoon 네임스페이스에서 pod 정보를 요청하면 다음처럼 RBAC role에 막힌다.
 
 ```bash
 GET /api/v1/namespaces/{namespace}/pods/{name}/log

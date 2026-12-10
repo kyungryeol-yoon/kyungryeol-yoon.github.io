@@ -2,13 +2,13 @@
 title: "Tailscale이란? — WireGuard 위의 메시 VPN, 무료·유료 플랜과 주요 기능"
 date: 2026-08-26
 tags: [tailscale, vpn, wireguard, mesh-vpn, magicdns, home-server, remote-access, derp]
-description: "Tailscale은 기기마다 로그인만 하면 WireGuard로 서로 연결해 주는 메시 VPN입니다. 조정 서버·DERP 중계의 구조, 무료 플랜(6명·기기 무제한) 한도와 유료 플랜 차이, MagicDNS·SSH·Exit Node 같은 기능을 글 쓴 시점 기준으로 정리합니다."
+description: "Tailscale은 기기마다 로그인만 하면 WireGuard로 서로 연결해 주는 메시 VPN이다. 조정 서버·DERP 중계의 구조, 무료 플랜(6명·기기 무제한) 한도와 유료 플랜 차이, MagicDNS·SSH·Exit Node 같은 기능을 글 쓴 시점 기준으로 정리한다."
 series: "원격 연결 도구"
 ---
 
-Tailscale은 **WireGuard를 바탕으로, 기기마다 로그인만 하면 서로 자동으로 연결되는 메시(mesh) VPN 서비스**입니다. WireGuard에서 직접 하던 키 교환·주소 관리를 Tailscale의 조정 서버가 대신해 주고, 공유기 포트를 열지 않아도 대부분 기기끼리 바로 연결됩니다. 이 글에서는 Tailscale이 어떻게 동작하는지, 무료로 어디까지 되고 유료는 무엇이 다른지, 주요 기능과 고려할 점을 글 쓴 시점 기준으로 정리합니다.
+Tailscale은 **WireGuard를 바탕으로, 기기마다 로그인만 하면 서로 자동으로 연결되는 메시(mesh) VPN 서비스**다. WireGuard에서 직접 하던 키 교환·주소 관리를 Tailscale의 조정 서버가 대신해 주고, 공유기 포트를 열지 않아도 대부분 기기끼리 바로 연결된다. 이 글에서는 Tailscale이 어떻게 동작하는지, 무료로 어디까지 되고 유료는 무엇이 다른지, 주요 기능과 고려할 점을 글 쓴 시점 기준으로 정리한다.
 
-> 이 글은 「원격 연결 도구」 시리즈 2편입니다. 1편 [WireGuard란?](/networking/remote-access/wireguard-vpn-basics/)에서 이어지고, 3편 [Headscale — 조정 서버를 직접 운영](/networking/remote-access/headscale-self-hosted-tailscale/)으로 이어집니다.
+> 이 글은 「원격 연결 도구」 시리즈 2편이다. 1편 [WireGuard란?](/networking/remote-access/wireguard-vpn-basics/)에서 이어지고, 3편 [Headscale — 조정 서버를 직접 운영](/networking/remote-access/headscale-self-hosted-tailscale/)으로 이어진다.
 
 ---
 
@@ -18,7 +18,7 @@ Tailscale은 **WireGuard를 바탕으로, 기기마다 로그인만 하면 서�
 
 | | WireGuard (1편) | Tailscale |
 |---|---|---|
-| 비유 | 복도를 **하나씩 직접** 놓기 | 복도망 + **관리실(조정 서버)** 이 기기끼리 서로 찾아 연결해 줌 |
+| 비유 | 복도를 **하나씩 직접** 놓기 | 복도망 + **관리실**(조정 서버)이 기기끼리 서로 찾아 연결해 줌 |
 | 키 교환 | 기기마다 상대 공개키를 직접 적음 | 로그인하면 자동 |
 | 주소 관리 | 직접 정함(`10.8.0.x`) | 자동 배정 + 기기 이름으로 접속(MagicDNS) |
 | NAT 뒤 기기 | 한쪽은 포트포워드 필요 | 대부분 자동으로 뚫음, 안 되면 중계 |
@@ -26,7 +26,7 @@ Tailscale은 **WireGuard를 바탕으로, 기기마다 로그인만 하면 서�
 
 ### 어떻게 동작하나?
 
-Tailscale은 세 부분으로 이루어집니다.
+Tailscale은 세 부분으로 이루어진다.
 
 | 구성 요소 | 하는 일 |
 |---|---|
@@ -34,9 +34,9 @@ Tailscale은 세 부분으로 이루어집니다.
 | **조정 서버**(Tailscale 회사가 운영) | 기기들의 공개키·주소·접근 규칙을 나눠 주는 "공개키 보관함". 데이터는 거의 지나가지 않음 |
 | **DERP 중계 서버** | 기기끼리 직접 연결이 안 될 때 마지막 수단으로 중계 |
 
-- **데이터는 가능하면 기기끼리 직접** 오갑니다. NAT 뒤에 있어도 STUN·ICE 같은 표준 기법으로 구멍을 뚫어 연결합니다.
-- 직접 연결이 끝내 안 되면 **DERP 서버를 거쳐** HTTPS로 중계합니다. 그래서 대부분의 방화벽을 통과합니다.
-- 중계될 때도 데이터는 WireGuard로 암호화돼 있어서, **DERP 서버는 내용을 풀어 볼 수 없습니다**(공식 문서).
+- **데이터는 가능하면 기기끼리 직접** 오간다. NAT 뒤에 있어도 STUN·ICE 같은 표준 기법으로 구멍을 뚫어 연결한다.
+- 직접 연결이 끝내 안 되면 **DERP 서버를 거쳐** HTTPS로 중계한다. 그래서 대부분의 방화벽을 통과한다.
+- 중계될 때도 데이터는 WireGuard로 암호화돼 있어서, **DERP 서버는 내용을 풀어 볼 수 없다**(공식 문서).
 
 ### 어디까지 오픈소스인가?
 
@@ -47,7 +47,7 @@ Tailscale은 세 부분으로 이루어집니다.
 | macOS·Windows·iOS 등 화면 있는 앱 | ❌ 비공개 |
 | **조정 서버** | ❌ 비공개(Tailscale 회사 서비스) |
 
-조정 서버가 비공개라서, 이를 직접 운영하려는 오픈소스 구현이 나왔습니다. 그게 3편의 [Headscale](/networking/remote-access/headscale-self-hosted-tailscale/)입니다.
+조정 서버가 비공개라서, 이를 직접 운영하려는 오픈소스 구현이 나왔다. 그게 3편의 [Headscale](/networking/remote-access/headscale-self-hosted-tailscale/)이다.
 
 ---
 
@@ -64,7 +64,7 @@ Tailscale은 세 부분으로 이루어집니다.
 | Funnel | 내 서비스를 **인터넷에** 공개(443·8443·10000 포트만, 베타) | 모든 플랜 |
 | Taildrop | 내 기기끼리 파일 보내기(알파, 관리 화면에서 켜야 함) | 모든 플랜 |
 
-> **Tip**: tailnet은 내 계정에 묶인 Tailscale 네트워크(기기 모음)를 부르는 이름입니다.
+> **Tip**: tailnet은 내 계정에 묶인 Tailscale 네트워크(기기 모음)를 부르는 이름이다.
 
 ---
 
@@ -77,11 +77,11 @@ Tailscale은 세 부분으로 이루어집니다.
 | Premium | 사용자당 월 $18 | 고급 Tailscale SSH, 네트워크 흐름 로그·로그 스트리밍, 일시 접근 권한 |
 | Enterprise | 별도 견적 | 기기 한도·하위 도메인 조정, 청구서 결제 |
 
-- 설정 변경 기록(감사 로그)과 Webhook은 **모든 플랜**에서 됩니다.
-- 예전의 "Personal Plus" 플랜은 지금은 새로 가입할 수 없는 이전 플랜입니다.
-- 요금과 한도는 자주 바뀌니, 쓰기 전에 [공식 가격 페이지](https://tailscale.com/pricing)를 확인하세요.
+- 설정 변경 기록(감사 로그)과 Webhook은 **모든 플랜**에서 된다.
+- 예전의 "Personal Plus" 플랜은 지금은 새로 가입할 수 없는 이전 플랜이다.
+- 요금과 한도는 자주 바뀌니, 쓰기 전에 [공식 가격 페이지](https://tailscale.com/pricing)를 확인하자.
 
-**개인·가족의 집 서버 용도라면 무료 플랜으로 충분합니다.** 사용자 6명에 기기 수 제한이 없고, 위 주요 기능 대부분이 무료 플랜에 들어 있습니다.
+**개인·가족의 집 서버 용도라면 무료 플랜으로 충분하다.** 사용자 6명에 기기 수 제한이 없고, 위 주요 기능 대부분이 무료 플랜에 들어 있다.
 
 ---
 
@@ -96,7 +96,7 @@ Tailscale은 세 부분으로 이루어집니다.
 | 오픈소스 명령줄판 | 화면 없이 `tailscale`·`tailscaled`만. Homebrew로는 `brew install tailscale`. 맥을 Tailscale SSH 서버로 쓰려면 이 판이 필요 |
 
 - 요구 사항: macOS 13(Ventura) 이상
-- ⚠️ App Store판과 독립 실행판을 **한 맥에 같이 설치하지 마세요**(공식 안내).
+- ⚠️ App Store판과 독립 실행판을 **한 맥에 같이 설치하지 말자**(공식 안내).
 
 ### 리눅스
 
@@ -105,7 +105,7 @@ curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
 ```
 
-- `tailscale up`을 실행하면 로그인 주소가 나옵니다. 브라우저에서 로그인하면 이 기기가 tailnet에 들어갑니다.
+- `tailscale up`을 실행하면 로그인 주소가 나온다. 브라우저에서 로그인하면 이 기기가 tailnet에 들어간다.
 
 ### 확인
 
@@ -114,7 +114,7 @@ tailscale status          # tailnet의 기기 목록과 연결 상태
 tailscale ping home-server # 직접 연결인지 DERP 중계인지 확인
 ```
 
-- 기기 승인·이름 변경·접근 규칙은 웹 관리 화면(admin console)에서 합니다.
+- 기기 승인·이름 변경·접근 규칙은 웹 관리 화면(admin console)에서 한다.
 
 ---
 
@@ -129,8 +129,8 @@ tailscale ping home-server # 직접 연결인지 DERP 중계인지 확인
 
 ## ⚠️ 고려할 점
 
-- **조정 서버가 회사 서비스**입니다. 계정과 기기 목록, 접근 규칙이 Tailscale에 있습니다. 서비스 정책이나 요금이 바뀌면 영향을 받습니다.
-- **회사·학교 망**에서는 VPN 사용 자체가 정책상 허용되는지 먼저 확인하세요.
+- **조정 서버가 회사 서비스**다. 계정과 기기 목록, 접근 규칙이 Tailscale에 있다. 서비스 정책이나 요금이 바뀌면 영향을 받는다.
+- **회사·학교 망**에서는 VPN 사용 자체가 정책상 허용되는지 먼저 확인하자.
 - 조정 서버까지 **완전히 직접 운영**하고 싶다면 → 3편 [Headscale](/networking/remote-access/headscale-self-hosted-tailscale/)
 
 ---
@@ -139,23 +139,23 @@ tailscale ping home-server # 직접 연결인지 DERP 중계인지 확인
 
 ### 내 트래픽이 Tailscale 회사를 지나가나요?
 
-기기끼리 직접 연결되면 지나가지 않습니다. 직접 연결이 안 돼 DERP 중계를 거칠 때만 Tailscale의 중계 서버를 지나가는데, 이때도 WireGuard로 암호화된 채라 중계 서버는 내용을 풀어 볼 수 없습니다. 조정 서버에는 데이터가 아니라 공개키·기기 목록 같은 정보만 오갑니다.
+기기끼리 직접 연결되면 지나가지 않는다. 직접 연결이 안 돼 DERP 중계를 거칠 때만 Tailscale의 중계 서버를 지나가는데, 이때도 WireGuard로 암호화된 채라 중계 서버는 내용을 풀어 볼 수 없다. 조정 서버에는 데이터가 아니라 공개키·기기 목록 같은 정보만 오간다.
 
 ### 무료 플랜으로 충분한가요?
 
-개인·가족 용도라면 대부분 충분합니다. 무료 플랜은 사용자 6명까지, 기기 수 제한이 없고, MagicDNS·Tailscale SSH·Exit Node·Subnet Router 등 주요 기능이 들어 있습니다. 상업 용도나 사용자가 더 많으면 유료 플랜이 필요합니다.
+개인·가족 용도라면 대부분 충분하다. 무료 플랜은 사용자 6명까지, 기기 수 제한이 없고, MagicDNS·Tailscale SSH·Exit Node·Subnet Router 등 주요 기능이 들어 있다. 상업 용도나 사용자가 더 많으면 유료 플랜이 필요하다.
 
 ### 공유기 포트포워드가 필요한가요?
 
-대부분 필요 없습니다. NAT를 뚫어 기기끼리 직접 연결하고, 안 되면 DERP 중계로 연결합니다. 다만 직접 연결이 더 빠르니, 속도가 중요하면 `tailscale ping`으로 연결 방식을 확인해 보세요.
+대부분 필요 없다. NAT를 뚫어 기기끼리 직접 연결하고, 안 되면 DERP 중계로 연결한다. 다만 직접 연결이 더 빠르니, 속도가 중요하면 `tailscale ping`으로 연결 방식을 확인해 보자.
 
 ### WireGuard와 같이 쓸 수 있나요?
 
-같은 기기에서 둘 다 쓸 수는 있지만, 주소 범위가 겹치지 않게 주의해야 합니다. 보통은 Tailscale로 옮기면 따로 WireGuard를 둘 이유가 줄어듭니다.
+같은 기기에서 둘 다 쓸 수는 있지만, 주소 범위가 겹치지 않게 주의해야 한다. 보통은 Tailscale로 옮기면 따로 WireGuard를 둘 이유가 줄어든다.
 
 ### 어떤 macOS판을 깔아야 하나요?
 
-대부분은 공식 권장인 **독립 실행판**이면 됩니다. 이 맥을 Tailscale SSH 서버로 쓰거나 화면 없이 관리하려면 오픈소스 명령줄판(`brew install tailscale`)을 고려하세요.
+대부분은 공식 권장인 **독립 실행판**이면 된다. 이 맥을 Tailscale SSH 서버로 쓰거나 화면 없이 관리하려면 오픈소스 명령줄판(`brew install tailscale`)을 고려하자.
 
 ---
 

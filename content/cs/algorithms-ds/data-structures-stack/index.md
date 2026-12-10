@@ -1,14 +1,14 @@
 ---
 title: "[Data Structures | C++] Stack : 스택"
 date: 2016-01-29
-description: "스택(Stack) 자료구조 정리. 후입선출(LIFO) 구조와 TOP·BOTTOM 개념, push·pop 입출력 동작 원리를 C++ 예제로 설명합니다."
+description: "스택(Stack) 자료구조 정리. 후입선출(LIFO) 구조와 TOP·BOTTOM 개념, push·pop 입출력 동작 원리를 C++ 예제로 설명한다."
 tags: [data-structures, cpp, stack]
 ---
 
 ## 스택(Stack)
 
 - 스택은 마지막에 저장한 데이터를 가장 먼저 꺼내는 후입선출(LIFO:Last In First Out) 구조로 되어 있다.
-- 입출력이 모두 한 방향에서 이루어지는 데이터 구조이다.
+- 입출력이 모두 한 방향에서 이루어지는 데이터 구조다.
 - 입출력이 가능한 쪽을 TOP, 바닥을 BOTTOM이라고 한다.
 - TOP은 출력 우선순위가 가장 높은 요소를 가리키고 있다.
 - 입출력을 할 위치를 표시하기 위해서 TOP(포인터 사용)이 필요하다.
@@ -20,7 +20,7 @@ tags: [data-structures, cpp, stack]
 
 ### 스택(Stack)의 연산
 
-스택(Stack)는 **LIFO(Last In First Out)** 를 따른다. 즉, 가장 최근에 스택에 추가한 항목이 가장 먼저 제거될 항목이다.
+스택(Stack)은 **LIFO**(Last In First Out)를 따른다. 즉, 가장 최근에 스택에 추가한 항목이 가장 먼저 제거될 항목이다.
 * pop() : 스택에서 가장 위에 있는 항목을 제거한다.
 * push(item) : item 하나를 스택의 가장 윗 부분에 추가한다.
 * peek() : 스택의 가장 위에 있는 항목을 반환한다.

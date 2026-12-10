@@ -2,13 +2,13 @@
 title: "[Kubernetes] Install Promtail(v2.9.4) Using Helm Chart"
 date: 2024-04-02
 tags: [kubernetes, grafana, promtail, install]
-description: "Helm으로 쿠버네티스에 Promtail(v2.9.4)을 설치하는 방법. DaemonSet으로 노드별 /var/log/pods 로그를 수집해 Loki로 전달하는 구성을 정리합니다."
+description: "Helm으로 쿠버네티스에 Promtail(v2.9.4)을 설치하는 방법. DaemonSet으로 노드별 /var/log/pods 로그를 수집해 Loki로 전달하는 구성을 정리한다."
 ---
 
 ## Promtail
 
 - Loki가 로그를 저장하는 역할을 하면 Promtail은 application에서 로그를 전달하는 agent의 역할을 한다.
-- Promtail 이외에도 Bit, Fluentd, LogStash 등을 사용할 수 있다.
+- Promtail 이외에도 Fluent Bit, Fluentd, LogStash 등을 사용할 수 있다.
 - kubernetes는 node 별로 `/var/log/pods` 아래에 모든 Pod의 로그가 기록된다.
 - daemonset으로 설정하고 node별로 로그를 수집하도록 처리를 하면 된다.
 

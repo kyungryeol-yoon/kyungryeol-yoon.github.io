@@ -2,13 +2,13 @@
 title: "[Docker] stdout/stderr 관리와 실무 활용 가이드"
 date: 2020-12-02
 tags: [docker, logs, stdout, stderr, monitoring, docker-logs, container]
-description: "Docker 컨테이너 로그(stdout·stderr) 관리 실무 가이드. 표준 출력/에러 개념, 로그 드라이버, 중앙화 로그 시스템 연결까지 실무 중심으로 다룹니다."
+description: "Docker 컨테이너 로그(stdout·stderr) 관리 실무 가이드. 표준 출력/에러 개념, 로그 드라이버, 중앙화 로그 시스템 연결까지 실무 중심으로 다룬다."
 ---
 
 ## 🐳 Docker 로그 관리: stdout과 stderr 완벽 가이드
 
-Docker에서 컨테이너 로그는 **stdout** (표준 출력)과 **stderr** (표준 에러)를 통해 수집됩니다.  
-이 글에서는 Docker 로그 개념부터 실무 활용, 중앙화 로그 시스템 연결까지 **실무 중심 가이드**를 제공합니다.
+Docker에서 컨테이너 로그는 **stdout** (표준 출력)과 **stderr** (표준 에러)를 통해 수집된다.  
+이 글에서는 Docker 로그 개념부터 실무 활용, 중앙화 로그 시스템 연결까지 **실무 중심 가이드**를 제공한다.
 
 ---
 
@@ -19,7 +19,7 @@ Docker에서 컨테이너 로그는 **stdout** (표준 출력)과 **stderr** (�
 | 🟢 stdout | 정상적인 프로그램 출력 | `"Server started on port 8080"` |
 | 🔴 stderr | 에러 및 경고 메시지 | `"Failed to connect to DB"` |
 
-> 💡 Docker는 컨테이너가 출력하는 stdout/stderr를 로그로 수집하며, 이를 통해 **애플리케이션 상태와 장애**를 모니터링할 수 있습니다.
+> 💡 Docker는 컨테이너가 출력하는 stdout/stderr를 로그로 수집하며, 이를 통해 **애플리케이션 상태와 장애**를 모니터링할 수 있다.
 
 ---
 
@@ -69,7 +69,7 @@ docker logs -t <컨테이너 이름>
 
 ## 3️⃣ Docker 로그 드라이버 이해
 
-Docker는 로그 저장과 전송을 **로그 드라이버**(Log Driver)로 관리합니다.
+Docker는 로그 저장과 전송을 **로그 드라이버**(Log Driver)로 관리한다.
 
 | 드라이버        | 설명              | 사용 사례         |
 | ----------- | --------------- | ------------- |
@@ -78,7 +78,7 @@ Docker는 로그 저장과 전송을 **로그 드라이버**(Log Driver)로 관�
 | fluentd     | 외부 수집           | 로그 분석, 모니터링   |
 | gelf / Loki | ELK, Grafana 연동 | 중앙화 로그 & 모니터링 |
 
-> 💡 실무에서는 중앙화된 로그 시스템으로 stdout/stderr를 수집하면 **모니터링, 알람, 장애 대응**이 편리합니다.
+> 💡 실무에서는 중앙화된 로그 시스템으로 stdout/stderr를 수집하면 **모니터링, 알람, 장애 대응**이 편리하다.
 
 ---
 
@@ -134,7 +134,7 @@ docker logs <컨테이너 이름> 2>&1 | grep "ERROR"
 [외부 로깅 시스템 / 터미널]
 ```
 
-> 📝 핵심: stdout/stderr는 **표준화된 로그 채널**이며, 어디든 연결할 수 있는 유연한 통로입니다.
+> 📝 핵심: stdout/stderr는 **표준화된 로그 채널**이며, 어디든 연결할 수 있는 유연한 통로다.
 
 ---
 
@@ -146,7 +146,7 @@ docker logs <컨테이너 이름> 2>&1 | grep "ERROR"
 * stderr = 장애 대응, stdout = 정상 상태 모니터링
 * 중앙화 로그 시스템 연동 → 실무 운영 효율 극대화
 
-> 💡 **실무 TIP**: 로그를 잘 관리하면 개발, 배포, 모니터링, 장애 대응 모두 빠르고 안전해집니다.
+> 💡 **실무 TIP**: 로그를 잘 관리하면 개발, 배포, 모니터링, 장애 대응 모두 빠르고 안전해진다.
 
 ---
 

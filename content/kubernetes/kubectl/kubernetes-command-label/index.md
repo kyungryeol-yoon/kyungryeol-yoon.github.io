@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubectl label command"
 date: 2023-11-11
 tags: [kubernetes, kubectl, command, label]
-description: "kubectl label 명령어로 리소스에 레이블을 추가·수정하는 방법. --overwrite, --namespace, --selector 옵션과 사용 예제를 정리합니다."
+description: "kubectl label 명령어로 리소스에 레이블을 추가·수정하는 방법. --overwrite, --namespace, --selector 옵션과 사용 예제를 정리한다."
 ---
 
 ## 기본 구조
@@ -18,7 +18,7 @@ kubectl label pods my-pod app=my-app
 
 ### Option
 
-- `--overwrite`: 이미 존재하는 Label 값을 덮어쓰기 한다.
+- `--overwrite`: 이미 존재하는 Label 값을 덮어씀
     ```bash
     # my-pod 이름의 Pod에 이미 존재하는 app Label 값을 my-new-app으로 덮어쓴다.
     kubectl label pods my-pod app=my-new-app --overwrite

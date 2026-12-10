@@ -2,15 +2,15 @@
 title: "[Netty] Netty in Action 요약 및 실무 활용"
 date: 2019-09-02
 tags: [netty, java, network, nio, asynchronous, reactor, tcp, udp]
-description: "Netty in Action 핵심 요약과 실무 활용. 비동기 이벤트 기반 네트워크 프레임워크 Netty의 Channel·Pipeline·Handler 모델과 아키텍처를 정리합니다."
+description: "Netty in Action 핵심 요약과 실무 활용. 비동기 이벤트 기반 네트워크 프레임워크 Netty의 Channel·Pipeline·Handler 모델과 아키텍처를 정리한다."
 ---
 
 ## ⚡ Netty in Action 요약과 실무 활용
 
-**Netty**는 Java 기반의 **비동기 이벤트 기반 네트워크 애플리케이션 프레임워크**입니다.  
-책 *Netty in Action*은 Netty의 핵심 개념과 실무 적용법을 자세히 설명합니다.
+**Netty**는 Java 기반의 **비동기 이벤트 기반 네트워크 애플리케이션 프레임워크**다.  
+책 *Netty in Action*은 Netty의 핵심 개념과 실무 적용법을 자세히 설명한다.
 
-이 글에서는 다음 내용을 다룹니다:
+이 글에서는 다음 내용을 다룬다:
 
 - Netty 핵심 개념
 - 아키텍처 및 이벤트 처리 모델
@@ -32,7 +32,7 @@ description: "Netty in Action 핵심 요약과 실무 활용. 비동기 이벤�
 
 ## 2️⃣ 아키텍처 개요
 
-Netty의 아키텍처는 **Channel → Pipeline → Handler** 구조를 중심으로 이해합니다.
+Netty의 아키텍처는 **Channel → Pipeline → Handler** 구조를 중심으로 이해한다.
 
 ```
 
@@ -133,4 +133,4 @@ b.bind(9999).sync().channel().closeFuture().await();
 * 실무에서는 **Handler 설계, Pipeline 구조, 이벤트 흐름** 이해가 핵심
 
 > 💡 결론: Netty는 단순 I/O 라이브러리가 아니라,
-> **고성능 네트워크 애플리케이션을 구조적으로 설계할 수 있는 프레임워크**입니다.
+> **고성능 네트워크 애플리케이션을 구조적으로 설계할 수 있는 프레임워크**다.

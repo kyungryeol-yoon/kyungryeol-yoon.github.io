@@ -2,13 +2,13 @@
 title: "[Python] pip install Package"
 date: 2021-06-05
 tags: [python, pip, package]
-description: "pip로 패키지를 일괄 설치하는 방법. requirements.txt 작성법과 -r 옵션 사용법, 버전 명시 규칙을 예제로 정리합니다."
+description: "pip로 패키지를 일괄 설치하는 방법. requirements.txt 작성법과 -r 옵션 사용법, 버전 명시 규칙을 예제로 정리한다."
 ---
 
 ## pip의 일괄 설치 옵션 : -r requirements.txt
 
-- 아래의 Command로 설정 파일 requirements.txt에 작성된 내용에 따라 패키지를 일괄 설치된다.
-- 설정 파일명은 임의로 어떠한 이름으로해도 상관없지만, requirements.txt이라는 이름으로 하는 것이 일반적이다.
+- 아래의 Command로 설정 파일 requirements.txt에 작성된 내용에 따라 패키지가 일괄 설치된다.
+- 설정 파일명은 임의로 어떠한 이름으로 해도 상관없지만, requirements.txt라는 이름으로 하는 것이 일반적이다.
 
 ```bash
 pip install -r requirements.txt
@@ -40,9 +40,9 @@ typing_extensions==4.12.2
 uvicorn==0.30.6
 ```
 
-- Python 코드와 동일하게 `#`는 Command 주석 처리한다.
+- Python 코드와 동일하게 `#` 뒤는 주석으로 처리된다.
 - `==`, `>`, `>=`, `<`, `<=`등으로 패키지를 지정할 수 있다.
-- 버전 지정을 생략한 겅우에는 자동으로 그 패키지의 최신버전이 설치된다.
+- 버전 지정을 생략한 경우에는 자동으로 그 패키지의 최신버전이 설치된다.
 - ,(Comma)로 구분하면 2개의 조건을 AND로 지정할 수 있다.
 
 - 아래의 예는 1.0이상이면서 2.0이하의 버전을 인스톨하도록 지정한 것이다.
@@ -53,7 +53,7 @@ package >= 1.0, <=2.0
 
 ## 현재 환경의 설정 파일을 출력하는 pip freeze
 
-- `pip freeze Command`로 현재 환경에 설치되어 있는 패키지와 버전이 `pip install -r`로 사용할 수 있는 설정 파일 형식을 출력해준다.
+- `pip freeze Command`로 현재 환경에 설치되어 있는 패키지와 버전을 `pip install -r`로 사용할 수 있는 설정 파일 형식으로 출력해 준다.
 
 ```bash
 pip freeze > requirements.txt

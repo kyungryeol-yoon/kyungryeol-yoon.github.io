@@ -2,14 +2,14 @@
 title: "[Flutter] SDK"
 date: 2024-08-24
 tags: [flutter, sdk]
-description: "Google의 크로스 플랫폼 프레임워크 Flutter SDK 소개와 설치. 모바일·웹·데스크톱 앱을 한 코드베이스로 개발하는 SDK 구성과 설치를 정리합니다."
+description: "Google의 크로스 플랫폼 프레임워크 Flutter SDK 소개와 설치. 모바일·웹·데스크톱 앱을 한 코드베이스로 개발하는 SDK 구성과 설치를 정리한다."
 ---
 
 **Google에서 개발한 오픈 소스 프레임워크로, 모바일 앱뿐만 아니라 웹 및 데스크톱 앱까지 다양한 플랫폼에서 동작하는 크로스 플랫폼 앱을 개발하는 도구**
 
 ## SDK (Software Development Kit) : 소프트웨어 개발 키트
 
-- 특정한 소프트웨어를 개발하기 위해 필요한 도구, 라이브러리, 문서, 샘플 코드 등이 포함된 패키지이다.
+- 특정한 소프트웨어를 개발하기 위해 필요한 도구, 라이브러리, 문서, 샘플 코드 등이 포함된 패키지다.
 
 ## Flutter SDK 특징
 
@@ -78,16 +78,16 @@ description: "Google의 크로스 플랫폼 프레임워크 Flutter SDK 소개�
 ## **❌ 표시로 나오는 부분은 추가로 설치할 항목이 필요하거나 설정이 필요한 내용**
 
 - **❌ cmdline-tools component is missing.**
-  - **➡️cmdline-tools 라는 플러그인 설치가 필요합니다.**
-- **❌ Anroid license status unknown.**
-  - **➡️안드로이드 관련 라이센스 동의가 필요합니다.**
+  - **➡️cmdline-tools 라는 플러그인 설치가 필요하다.**
+- **❌ Android license status unknown.**
+  - **➡️안드로이드 관련 라이센스 동의가 필요하다.**
     > 💡 명령어를 입력하여 라이센스 동의를 하라고 알려주고 있는데, 먼저 명령어를 사용하기 위해서는 cmdline-tools 라는 플러그인이 설치되어야 명령어를 사용할 수 있다.
 
 - **❌ Visual Studio not installed: this is necessary to develop Windows apps**
   - **➡️**Visual Studio 개발 앱이 설치되어 있지 않다. (Visual Studio를 사용하지 않는다면, 무시해도 좋다. cf. VS Code 와 다르다.)
 
 
-### **Andriod 라이센스 승인**
+### **Android 라이센스 승인**
 
 ```bash
 flutter doctor --andriod-licenses
@@ -99,8 +99,8 @@ flutter doctor --andriod-licenses
 
 > 💡 [SDK Manager 설치 참고](/frontend/android/install-android-sdk-manager/)
 
-1. **Andriod Studio 실행**
-2. **More Actions  SDK Manager**
+1. **Android Studio 실행**
+2. **More Actions ➡️ SDK Manager**
 3. **SDK Tools**
   1. **Android SDK Command-line Tools**
 

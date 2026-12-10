@@ -2,7 +2,7 @@
 title: "[Python] Background Tasks"
 date: 2023-11-05
 tags: [python, backgroundtasks]
-description: "FastAPI에서 Starlette BackgroundTasks로 오래 걸리는 작업을 백그라운드에서 처리하는 방법. 응답을 먼저 반환하고 후속 작업을 수행하는 구조를 설명합니다."
+description: "FastAPI에서 Starlette BackgroundTasks로 오래 걸리는 작업을 백그라운드에서 처리하는 방법. 응답을 먼저 반환하고 후속 작업을 수행하는 구조를 설명한다."
 ---
 
 - 서버에서 요청을 처리할 때, 작업이 오래 걸리는 요청에 대해서는 응답을 먼저 보내주고 Background에서 나머지 작업을 수행하도록 한다.
@@ -43,7 +43,7 @@ async def send_notification(email: str, background_tasks: BackgroundTasks):
 
 ### task function
 
-- BackgroundTasks에 추가되는 task function은 parameter를 입력받아 실행되는 일반적인 형태의 함수이다.
+- BackgroundTasks에 추가되는 task function은 parameter를 입력받아 실행되는 일반적인 형태의 함수다.
 - BackgroundTasks에서 실행시에 함수의 타입을 확인하기 때문에 async와 sync 모두 가능하다.
 
 ```py
@@ -137,10 +137,10 @@ if dependant.background_tasks_param_name:
 ```
 
 - 위의 코드는 FastAPI에서 함수의 인자로 BackgroundTasks 객체를 생성하여 입력해주는 코드의 일부를 가져온 것이다.
-- 이 코드에서 values가 path operation function, 즉 request handler 함수의 keyword arguments로 입력되는 dict 변수이다.
+- 이 코드에서 values가 path operation function, 즉 request handler 함수의 keyword arguments로 입력되는 dict 변수다.
 
 - dependant는 request handler 함수를 분석하여 해당 함수의 parameter 등에 대한 정보를 가지고 있다.
-- 만약 parameter 중에 BackgroundTasks 타입으로 선언된 parameter가 있다면 해당 parameter의 이름을 background_tasks_param_name으로 가지고 있는다.
+- 만약 parameter 중에 BackgroundTasks 타입으로 선언된 parameter가 있다면 해당 parameter의 이름을 background_tasks_param_name으로 가진다.
 
 - 이러한 정보를 바탕으로 코드를 해석하면, request handler 함수의 parameter 중에 BackgroundTasks 타입으로 선언된 parameter가 있다면, BackgroundTasks 객체를 해당 함수의 인자로 추가해준다는 것으로 이해할 수 있다.
 
@@ -155,7 +155,7 @@ if dependant.background_tasks_param_name:
 - FastAPI의 BackgroundTasks는 FastAPI application의 프로세스 내부에서 실행되기 때문에 무거운 작업의 경우 application이 다른 request를 처리할 때 부하가 발생하여 성능적인 문제를 야기할 수 있다.
 - 반면에 Celery는 message queue로 통신하여 아예 다른 worker process에서 작업을 수행하기 때문에 성능적으로 더 안정적으로 application을 운영할 수 있다.
 
-- 하지만 Celery는 message queu와 여러 설정들을 추가로 해주어야 하고, 다른 프로세스에서 실행되는 만큼 변수와 메모리 등을 공유할 수 없기 때문에 상황에 잘맞는 방식으로 Background 구조를 선택해야 한다.
+- 하지만 Celery는 message queue와 여러 설정들을 추가로 해주어야 하고, 다른 프로세스에서 실행되는 만큼 변수와 메모리 등을 공유할 수 없기 때문에 상황에 잘 맞는 방식으로 Background 구조를 선택해야 한다.
 
 > FastAPI Background Tasks 참고
 - <https://fastapi.tiangolo.com/tutorial/background-tasks/>

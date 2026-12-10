@@ -2,12 +2,12 @@
 title: "[Kubernetes] Network Security 완벽 정리 (NetworkPolicy, Pod Network)"
 date: 2020-01-05
 tags: [kubernetes, network, security, networkpolicy, cni, devops]
-description: "Kubernetes 네트워크 보안과 NetworkPolicy 동작 방식, Pod 간 통신 제어 방법을 정리합니다."
+description: "Kubernetes 네트워크 보안과 NetworkPolicy 동작 방식, Pod 간 통신 제어 방법을 정리한다."
 ---
 
 ## ☸️ Kubernetes Network Security
 
-Kubernetes 클러스터에서는 기본적으로 **모든 Pod가 서로 통신할 수 있습니다.**
+Kubernetes 클러스터에서는 기본적으로 **모든 Pod가 서로 통신할 수 있다.**
 
 즉 아무 설정이 없다면
 
@@ -19,9 +19,9 @@ Pod ↔ Node
 
 ```
 
-모든 네트워크가 허용됩니다.
+모든 네트워크가 허용된다.
 
-하지만 실제 운영 환경에서는 **보안 문제**가 발생할 수 있습니다.
+하지만 실제 운영 환경에서는 **보안 문제**가 발생할 수 있다.
 
 예
 
@@ -29,13 +29,13 @@ Pod ↔ Node
 - 특정 Namespace 통신 차단
 - 데이터베이스 접근 제한
 
-이 문제를 해결하기 위해 **NetworkPolicy**를 사용합니다.
+이 문제를 해결하기 위해 **NetworkPolicy**를 사용한다.
 
 ---
 
 ## Kubernetes 네트워크 구조
 
-Kubernetes는 기본적으로 **Flat Network 구조**를 사용합니다.
+Kubernetes는 기본적으로 **Flat Network 구조**를 사용한다.
 
 ```mermaid
 graph TD
@@ -64,7 +64,7 @@ C --> D
 
 ## NetworkPolicy란?
 
-NetworkPolicy는 **Pod 간 네트워크 통신을 제어하는 정책**입니다.
+NetworkPolicy는 **Pod 간 네트워크 통신을 제어하는 정책**이다.
 
 주요 기능
 
@@ -97,7 +97,7 @@ A --> B
 
 ## Ingress Policy
 
-Ingress Policy는 **Pod로 들어오는 트래픽**을 제어합니다.
+Ingress Policy는 **Pod로 들어오는 트래픽**을 제어한다.
 
 ```mermaid
 graph TD
@@ -147,7 +147,7 @@ spec:
 
 ## Egress Policy
 
-Egress Policy는 **Pod에서 나가는 트래픽**을 제어합니다.
+Egress Policy는 **Pod에서 나가는 트래픽**을 제어한다.
 
 ```mermaid
 graph TD
@@ -187,7 +187,7 @@ spec:
 
 ## Namespace 기반 접근 제어
 
-NetworkPolicy는 **Namespace 단위 제어**도 가능합니다.
+NetworkPolicy는 **Namespace 단위 제어**도 가능하다.
 
 ```mermaid
 graph TD
@@ -211,7 +211,7 @@ C -. blocked .-> B
 
 ## Label 기반 접근 제어
 
-Kubernetes는 **Label 기반 정책**을 사용합니다.
+Kubernetes는 **Label 기반 정책**을 사용한다.
 
 ```mermaid
 graph TD
@@ -272,7 +272,7 @@ A -. blocked .-> C
 
 ## CNI 플러그인
 
-NetworkPolicy는 **CNI 플러그인**이 지원해야 동작합니다.
+NetworkPolicy는 **CNI 플러그인**이 지원해야 동작한다.
 
 대표적인 CNI
 

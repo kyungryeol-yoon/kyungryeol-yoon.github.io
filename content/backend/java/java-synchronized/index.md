@@ -2,7 +2,7 @@
 title: "[Java] Synchronized"
 date: 2017-05-13
 tags: [java, synchronized]
-description: "자바 synchronized 키워드 정리. 멀티스레드 환경에서 공유 자원에 lock을 걸어 동시 접근을 막고 동기화를 보장하는 원리와 사용법을 설명합니다."
+description: "자바 synchronized 키워드 정리. 멀티스레드 환경에서 공유 자원에 lock을 걸어 동시 접근을 막고 동기화를 보장하는 원리와 사용법을 설명한다."
 ---
 
 - Java에서 프로그래밍을 한다면 Multi-Thread로 인하여 동기화를 제어해야하는 경우가 생긴다.
@@ -79,7 +79,7 @@ No.1 balance : 100
 No.2 balance : -100
 ```
 
-- 잔액이 -100이 되 버렸다.
+- 잔액이 -100이 돼 버렸다.
 - 한 쓰레드가 if문의 조건식을 통과하고 출금하기 바로 직전에 다른 쓰레드가 끼어들어서 출금을 먼저 했기 때문이다.
 - 위의 예제에서는 상황 설명을 위해 if문을 실행하고 다른 스레드에게 제어권을 넘겨주기 위해 Thread.sleep(1000)을 주었다.
 - 하지만 Thread.sleep을 사용하지 않더라도 위와 같은 상황은 충분히 발생할 수 있다.
@@ -123,8 +123,8 @@ public synchronized void withDraw(int money) {
 ## **블록에 synchronized**
 
 - 아래 synchronized 키워드 괄호 사이에 락(Lock)이라 부르는 객체를 볼 수 있다.
-- 위에서 설명했듯이 동기화과 공유 자원에 대한 접근을 허락한다고 정의한 바 있다.
-- 즉 synchronized 키워드는 공유 자원에 대한 범위를 지정하는 기능을 하며 synchronized() 괄호 안에 있는락 객체는 다른 스레드의 접근을 차단하거나 접근을 허용하는 일종의 자물쇠 역할을 한다.
+- 위에서 설명했듯이 동기화는 공유 자원에 대한 접근을 제어하는 것이다.
+- 즉 synchronized 키워드는 공유 자원에 대한 범위를 지정하는 기능을 하며 synchronized() 괄호 안에 있는 락 객체는 다른 스레드의 접근을 차단하거나 접근을 허용하는 일종의 자물쇠 역할을 한다.
 
 ```java
 synchronized([락(Lock) 객체]) {

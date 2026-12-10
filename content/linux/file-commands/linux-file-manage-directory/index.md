@@ -2,13 +2,13 @@
 title: "[Linux] 파일 관리 - pwd, cd"
 date: 2018-01-09
 tags: [linux, file, cd, pwd, directory]
-description: "리눅스 pwd와 cd 명령어 사용법. 현재 절대경로 조회(pwd)와 디렉터리 이동(cd), 홈·상위 이동 등 예제를 정리합니다."
+description: "리눅스 pwd와 cd 명령어 사용법. 현재 절대경로 조회(pwd)와 디렉터리 이동(cd), 홈·상위 이동 등 예제를 정리한다."
 ---
 
 ## pwd 명령어
 
 - 현재 위치의 절대경로를 조회한다.
-- pwd는 print working directory의 약자이다.
+- pwd는 print working directory의 약자다.
 
 ### 사용법
 
@@ -27,7 +27,7 @@ pwd
 ## cd 명령어
 
 - 다른 Directory로 이동한다.
-- cd는 change directory의 약자이다.
+- cd는 change directory의 약자다.
 
 ### 사용법
 

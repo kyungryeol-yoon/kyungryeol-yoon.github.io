@@ -2,20 +2,20 @@
 title: "Authelia 재시작하면 모두 로그아웃될 때 — Valkey AOF로 세션 유지하기"
 date: 2026-10-21
 tags: [authelia, valkey, redis, session, aof, home-server, kubernetes, remember-me]
-description: "Authelia를 재시작할 때마다 가족 모두 로그아웃되던 문제를 Valkey(Redis 호환) 세션 저장소와 AOF 디스크 기록으로 해결한 과정과, 「날 기억해」가 실제로 무엇을 어디에 저장하는지 Authelia 소스 기준으로 쉽게 정리합니다. 옵션별 설명과 확인 방법도 함께 다룹니다."
+description: "Authelia를 재시작할 때마다 가족 모두 로그아웃되던 문제를 Valkey(Redis 호환) 세션 저장소와 AOF 디스크 기록으로 해결한 과정과, 「날 기억해」가 실제로 무엇을 어디에 저장하는지 Authelia 소스 기준으로 쉽게 정리한다. 옵션별 설명과 확인 방법도 함께 다룬다."
 series: "집 서버 로그인"
 ---
 
-이 글에서는 Authelia를 재시작할 때마다 **가족 모두가 로그아웃되던 문제**를, 세션 저장소로 **Valkey**(Redis 호환)를 두고 **AOF**로 디스크에 기록해 해결한 과정을 정리합니다. 이어서 로그인 화면의 「날 기억해」가 실제로 무엇을 어디에 저장하는지도 Authelia 소스 기준으로 풀어 봅니다.
+이 글에서는 Authelia를 재시작할 때마다 **가족 모두가 로그아웃되던 문제**를, 세션 저장소로 **Valkey**(Redis 호환)를 두고 **AOF**로 디스크에 기록해 해결한 과정을 정리한다. 이어서 로그인 화면의 「날 기억해」가 실제로 무엇을 어디에 저장하는지도 Authelia 소스 기준으로 풀어 본다.
 
-> 이 글은 「집 서버 로그인」 시리즈 2편입니다. 1편 [Caddy forward_auth와 Authelia 통합 로그인](/networking/home-server/home-server-authelia-caddy-sso/)에서 이어지고, 3편 [헤더 인증과 NetworkPolicy](/networking/home-server/home-server-header-auth-networkpolicy/)로 이어집니다. RDB·AOF 개념 자체는 [Redis 영속화와 백업 전략 — RDB & AOF](/database/redis/redis-persistence-rdb-aof-backup/)에 정리해 두었고, 이 글은 실제 적용기입니다.
+> 이 글은 「집 서버 로그인」 시리즈 2편이다. 1편 [Caddy forward_auth와 Authelia 통합 로그인](/networking/home-server/home-server-authelia-caddy-sso/)에서 이어지고, 3편 [헤더 인증과 NetworkPolicy](/networking/home-server/home-server-header-auth-networkpolicy/)로 이어진다. RDB·AOF 개념 자체는 [Redis 영속화와 백업 전략 — RDB & AOF](/database/redis/redis-persistence-rdb-aof-backup/)에 정리해 두었고, 이 글은 실제 적용기다.
 
 ---
 
 ## 😵 증상 — 재시작할 때마다 모두 로그아웃
 
-- Authelia 설정을 바꿔서 재시작할 때마다 **가족 모두 로그아웃**됩니다.
-- 특히 거실 **사진 액자 기기**(슬라이드쇼)가 문제였습니다. 화면은 그대로 떠 있는데 다음 사진부터 401이 나서, 사진 자리에 물음표 상자가 뜹니다. 누군가 가서 다시 로그인해야 했습니다.
+- Authelia 설정을 바꿔서 재시작할 때마다 **가족 모두 로그아웃**된다.
+- 특히 거실 **사진 액자 기기**(슬라이드쇼)가 문제였다. 화면은 그대로 떠 있는데 다음 사진부터 401이 나서, 사진 자리에 물음표 상자가 뜬다. 누군가 가서 다시 로그인해야 했다.
 
 ---
 
@@ -23,11 +23,11 @@ series: "집 서버 로그인"
 
 ### 세션이란?
 
-세션은 **안내데스크(Authelia)가 들고 있는 출입자 명단**입니다. 로그인하면 브라우저는 번호표(세션 쿠키)를 받고, Authelia는 명단에 "이 번호는 alice, 비밀번호 확인 완료"라고 적어 둡니다. 다음 요청부터는 번호표만 보여 주면 명단에서 찾아 통과시킵니다.
+세션은 **안내데스크(Authelia)가 들고 있는 출입자 명단**이다. 로그인하면 브라우저는 번호표(세션 쿠키)를 받고, Authelia는 명단에 "이 번호는 alice, 비밀번호 확인 완료"라고 적어 둔다. 다음 요청부터는 번호표만 보여 주면 명단에서 찾아 통과시킨다.
 
 ### 왜 재시작하면 사라지나?
 
-Authelia는 세션 저장소(`session.redis`)를 따로 지정하지 않으면 **자기 메모리**에 세션을 둡니다(기본값). 명단을 머릿속에만 둔 셈이라, 교대(pod 재시작)하면 명단이 비어 있습니다.
+Authelia는 세션 저장소(`session.redis`)를 따로 지정하지 않으면 **자기 메모리**에 세션을 둔다(기본값). 명단을 머릿속에만 둔 셈이라, 교대(pod 재시작)하면 명단이 비어 있다.
 
 | | 브라우저 | Authelia |
 |---|---|---|
@@ -40,9 +40,9 @@ Authelia는 세션 저장소(`session.redis`)를 따로 지정하지 않으면 *
 
 ### Valkey란?
 
-Valkey는 **Redis와 명령·프로토콜이 같은 오픈소스 키-값 저장소**입니다. Redis가 라이선스를 바꾼 뒤 리눅스 재단에서 이어 가는 갈래라, Authelia 설정에서는 그대로 `redis`라고 적으면 됩니다.
+Valkey는 **Redis와 명령·프로토콜이 같은 오픈소스 키-값 저장소**다. Redis가 라이선스를 바꾼 뒤 리눅스 재단에서 이어 가는 갈래라, Authelia 설정에서는 그대로 `redis`라고 적으면 된다.
 
-다만 Valkey도 기본은 **메모리**입니다. 그대로 두면 Valkey를 재시작할 때 똑같이 명단이 사라집니다. 그래서 **AOF**(append-only file)를 켭니다. 바뀐 내용을 파일 끝에 계속 덧붙여 두고, 다시 뜰 때 그 파일을 읽어 명단을 복구하는 방식입니다. 머릿속 명단을 **1초마다 공책(디스크)에 적어 두는 것**과 같습니다.
+다만 Valkey도 기본은 **메모리**다. 그대로 두면 Valkey를 재시작할 때 똑같이 명단이 사라진다. 그래서 **AOF**(append-only file)를 켠다. 바뀐 내용을 파일 끝에 계속 덧붙여 두고, 다시 뜰 때 그 파일을 읽어 명단을 복구하는 방식이다. 머릿속 명단을 **1초마다 공책(디스크)에 적어 두는 것**과 같다.
 
 ![로그인하면 무엇이 어디에 저장되나 — 브라우저·Valkey·SQLite·users.yml](session-storage.svg)
 
@@ -97,7 +97,7 @@ spec:
 | `--maxmemory-policy noeviction` | 꽉 차도 **세션을 몰래 지우지 않음**. 지우면 누군가 이유 없이 로그아웃되니, 차라리 쓰기 오류로 드러나게 함 |
 | `--requirepass` | 접속 비밀번호. 값은 쿠버네티스 Secret에서 환경변수로 받음 |
 
-> **Tip**: 이 데이터는 외장 디스크가 아니라 **맥 내장 디스크**(hostPath)에 둡니다. 외장 SSD가 잠깐 끊겨도 로그인은 유지됩니다.
+> **Tip**: 이 데이터는 외장 디스크가 아니라 **맥 내장 디스크**(hostPath)에 둔다. 외장 SSD가 잠깐 끊겨도 로그인은 유지된다.
 
 ### Authelia 쪽 설정
 
@@ -108,7 +108,7 @@ session:
     port: 6379
 ```
 
-비밀번호는 설정 파일에 적지 않고, Secret을 파일로 마운트한 뒤 환경변수로 경로를 알려 줍니다.
+비밀번호는 설정 파일에 적지 않고, Secret을 파일로 마운트한 뒤 환경변수로 경로를 알려 준다.
 
 ```yaml
 env:
@@ -141,7 +141,7 @@ ls -la /Users/me/homeserver/authelia/data/redis/appendonlydir/
 
 ### 체크하면 Valkey에 저장되는 건가?
 
-**아니요. 체크와 상관없이 로그인하면 세션은 항상 Valkey에 저장됩니다.** 「날 기억해」는 저장 여부가 아니라 **얼마나 오래 유지할지**만 바꿉니다.
+**아니다. 체크와 상관없이 로그인하면 세션은 항상 Valkey에 저장된다.** 「날 기억해」는 저장 여부가 아니라 **얼마나 오래 유지할지**만 바꾼다.
 
 | | 체크 안 함 | 체크함 |
 |---|---|---|
@@ -149,7 +149,7 @@ ls -la /Users/me/homeserver/authelia/data/redis/appendonlydir/
 | 로그인 유지 | 2시간 안 쓰면 끝, 길어도 12시간 | 1년 |
 | Valkey 세션 | 있음 | 있음(더 오래) |
 
-위 시간은 이 집 서버 설정값입니다(`inactivity: 2h`, `expiration: 12h`, `remember_me: 1y`). Authelia 기본값은 각각 5분·1시간·1개월이라, 가족이 너무 자주 다시 로그인하지 않게 늘려 두었습니다.
+위 시간은 이 집 서버 설정값이다(`inactivity: 2h`, `expiration: 12h`, `remember_me: 1y`). Authelia 기본값은 각각 5분·1시간·1개월이라, 가족이 너무 자주 다시 로그인하지 않게 늘려 뒀다.
 
 ### 무엇이 어디에 저장되나?
 
@@ -160,11 +160,11 @@ ls -la /Users/me/homeserver/authelia/data/redis/appendonlydir/
 | `users.yml` | 계정, 표시 이름, 이메일, 그룹, **비밀번호 해시** | 직원 명부 |
 | SQLite(`db.sqlite3`) | 로그인 시도 기록(시각·성공/실패·사용자·IP), 2단계 인증 등록 정보 | 출입 기록부 |
 
-- Authelia 소스(`UserSession`)를 보면 세션에는 **표시 이름·이메일·그룹이 들어 있지 않습니다**. 이 값들은 계정 백엔드(`users.yml`)에서 읽어 옵니다. 그래서 `users.yml`에서 그룹을 바꿔도 세션을 지울 필요가 없고, Authelia가 계정 정보를 다시 읽는 주기(`authentication_backend.refresh_interval`)에 따라 반영됩니다.
-- 접속 IP는 기본 설정에서는 세션에 넣지 않습니다(쿠키를 IP에 묶는 옵션을 켰을 때만 저장). 브라우저 종류(user agent)는 저장하지 않습니다.
-- OrbStack(맥 위 쿠버네티스)을 거치면 모든 접속이 같은 내부 주소에서 온 것처럼 보여서, 로그인 기록의 IP로는 기기를 구분할 수 없습니다.
+- Authelia 소스(`UserSession`)를 보면 세션에는 **표시 이름·이메일·그룹이 들어 있지 않다**. 이 값들은 계정 백엔드(`users.yml`)에서 읽어 온다. 그래서 `users.yml`에서 그룹을 바꿔도 세션을 지울 필요가 없고, Authelia가 계정 정보를 다시 읽는 주기(`authentication_backend.refresh_interval`)에 따라 반영된다.
+- 접속 IP는 기본 설정에서는 세션에 넣지 않는다(쿠키를 IP에 묶는 옵션을 켰을 때만 저장). 브라우저 종류(user agent)는 저장하지 않는다.
+- OrbStack(맥 위 쿠버네티스)을 거치면 모든 접속이 같은 내부 주소에서 온 것처럼 보여서, 로그인 기록의 IP로는 기기를 구분할 수 없다.
 
-> **Tip**: 사람이 직접 로그인하기 어려운 **사진 액자 같은 기기만** 「날 기억해」를 켜고, 휴대폰·PC는 체크하지 않아도 2~12시간이면 충분합니다.
+> **Tip**: 사람이 직접 로그인하기 어려운 **사진 액자 같은 기기만** 「날 기억해」를 켜고, 휴대폰·PC는 체크하지 않아도 2~12시간이면 충분하다.
 
 ---
 
@@ -172,23 +172,23 @@ ls -la /Users/me/homeserver/authelia/data/redis/appendonlydir/
 
 ### Redis(Valkey)는 메모리에서만 도는 것 아닌가요?
 
-기본은 메모리입니다. 하지만 AOF나 RDB로 디스크에 적어 두면, 재시작할 때 그 파일을 다시 읽어 와서 데이터를 복구합니다. 이 글에서는 AOF만 켰습니다.
+기본은 메모리다. 하지만 AOF나 RDB로 디스크에 적어 두면, 재시작할 때 그 파일을 다시 읽어 와서 데이터를 복구한다. 이 글에서는 AOF만 켰다.
 
 ### 1초치를 잃으면 어떻게 되나요?
 
-그 1초 사이에 로그인한 사람 한 명이 다시 로그인하면 끝입니다. 세션은 돈이나 문서처럼 잃으면 안 되는 데이터가 아니라서, 1초마다 기록(`everysec`)으로 충분합니다.
+그 1초 사이에 로그인한 사람 한 명이 다시 로그인하면 끝이다. 세션은 돈이나 문서처럼 잃으면 안 되는 데이터가 아니라서, 1초마다 기록(`everysec`)으로 충분하다.
 
 ### 메모리는 얼마나 필요한가요?
 
-요청 16Mi, 한도 128Mi로 넉넉합니다. 세션 하나가 작아서 가족 규모면 몇 MB도 쓰지 않습니다.
+요청 16Mi, 한도 128Mi로 넉넉하다. 세션 하나가 작아서 가족 규모면 몇 MB도 쓰지 않는다.
 
 ### 왜 Redis 대신 Valkey인가요?
 
-Redis는 라이선스를 바꿨고, Valkey는 그 이전 오픈소스 라이선스(BSD)를 이어 갑니다. 명령이 같아서 Authelia 설정은 `session.redis` 그대로 쓰면 됩니다.
+Redis는 라이선스를 바꿨고, Valkey는 그 이전 오픈소스 라이선스(BSD)를 이어 간다. 명령이 같아서 Authelia 설정은 `session.redis` 그대로 쓰면 된다.
 
 ### Deployment를 Recreate로 둔 이유는?
 
-기본 RollingUpdate는 새 pod를 먼저 띄우고 옛 pod를 내립니다. 그 사이 두 Valkey가 같은 AOF 파일을 동시에 쓰면 파일이 꼬일 수 있어서, 옛 pod를 먼저 내리는 Recreate를 씁니다. 재시작하는 몇 초 동안은 로그인 확인이 잠깐 멈추지만 세션은 보존됩니다.
+기본 RollingUpdate는 새 pod를 먼저 띄우고 옛 pod를 내린다. 그 사이 두 Valkey가 같은 AOF 파일을 동시에 쓰면 파일이 꼬일 수 있어서, 옛 pod를 먼저 내리는 Recreate를 쓴다. 재시작하는 몇 초 동안은 로그인 확인이 잠깐 멈추지만 세션은 보존된다.
 
 ---
 

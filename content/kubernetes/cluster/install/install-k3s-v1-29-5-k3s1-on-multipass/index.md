@@ -2,7 +2,7 @@
 title: "[Kubernetes] Install K3S(v1.29.5+k3s1) on Multipass"
 date: 2024-05-20
 tags: [kubernetes, k3s, multipass, ubuntu, linux, install]
-description: "Multipass VM에 경량 쿠버네티스 K3s(v1.29.5+k3s1)를 마스터·워커 노드로 설치하는 방법. swapoff, 노드 구성, 클러스터 조인 과정을 단계별로 정리합니다."
+description: "Multipass VM에 경량 쿠버네티스 K3s(v1.29.5+k3s1)를 마스터·워커 노드로 설치하는 방법. swapoff, 노드 구성, 클러스터 조인 과정을 단계별로 정리한다."
 ---
 
 ## VM deployments used multipass on mac
@@ -110,7 +110,7 @@ multipass exec k3s-worker1 -- /bin/bash -c "curl -sfL https://get.k3s.io | K3S_T
 multipass exec k3s-worker2 -- /bin/bash -c "curl -sfL https://get.k3s.io | K3S_TOKEN=${K3S_TOKEN} K3S_URL=${K3S_NODEIP_MASTER} sh -"
 ```
 
-## k3s 노드 정보를 확인 한다.
+## k3s 노드 정보 확인
 
 ```bash
 multipass exec k3s-master kubectl get nodes
@@ -119,7 +119,7 @@ multipass exec k3s-master kubectl get nodes
 ## Copy multipass vm kubectl config locally
 
 - 계속 multipass cli를 사용하기는 귀찮으므로 k3s master node에서 k3s.yaml 파일을 로컬 Mac으로 가져온다.
-- kubectl은 미리 Mac에 설치 되어 있었고, 없다면 설치 해야 한다.
+- kubectl은 미리 Mac에 설치되어 있었고, 없다면 설치해야 한다.
 
 ```bash
 multipass copy-files k3s-master:/etc/rancher/k3s/k3s.yaml ${HOME}/.kube/k3s.yaml

@@ -2,11 +2,11 @@
 title: "[Kubernetes] Containerd 기반 쿠버네티스 고가용성(HA) 클러스터 완벽 구축 가이드"
 date: 2025-08-06
 tags: [kubernetes, containerd, kubeadm, highavailability, haproxy, keepalived, cloudnative]
-description: "Containerd 런타임 기반으로 마스터 3대 고가용성(HA) 쿠버네티스 클러스터를 구축하는 가이드. HAProxy+Keepalived VIP와 노드 구성을 단계별로 정리합니다."
+description: "Containerd 런타임 기반으로 마스터 3대 고가용성(HA) 쿠버네티스 클러스터를 구축하는 가이드. HAProxy+Keepalived VIP와 노드 구성을 단계별로 정리한다."
 ---
 
 ## 1. 🏗️ 클러스터 아키텍처 및 환경
-고가용성 클러스터는 마스터 노드(Control Plane)를 여러 대 두어, 특정 노드에 장애가 발생해도 서비스가 중단되지 않도록 설계합니다.
+고가용성 클러스터는 마스터 노드(Control Plane)를 여러 대 두어, 특정 노드에 장애가 발생해도 서비스가 중단되지 않도록 설계한다.
 
 * **Container Runtime**: Containerd (Docker 대체 표준)
 * **Load Balancer**: HAProxy + Keepalived (Virtual IP 사용)
@@ -16,10 +16,10 @@ description: "Containerd 런타임 기반으로 마스터 3대 고가용성(HA) 
 
 ## 2. ⚙️ 사전 준비 (모든 노드 공통)
 
-가장 먼저 모든 노드에서 쿠버네티스가 구동될 수 있는 기초 공사를 진행합니다.
+가장 먼저 모든 노드에서 쿠버네티스가 구동될 수 있는 기초 공사를 진행한다.
 
 ### 2.1 Swap 비활성화 및 네트워크 설정
-쿠버네티스는 메모리 관리를 위해 **Swap 비활성화**가 필수입니다. 🛑
+쿠버네티스는 메모리 관리를 위해 **Swap 비활성화**가 필수다. 🛑
 
 ```bash
 # 1. Swap 끄기
@@ -49,7 +49,7 @@ sudo sysctl --system
 
 ## 3. 📦 Containerd 설치 및 최적화
 
-도커 없이 가볍고 빠른 **Containerd**를 직접 설치합니다.
+도커 없이 가볍고 빠른 **Containerd**를 직접 설치한다.
 
 ```bash
 sudo apt-get update && sudo apt-get install -y containerd
@@ -66,7 +66,7 @@ sudo systemctl restart containerd
 
 ## 4. ⚖️ Load Balancer 구성 (LB 노드)
 
-마스터 노드들을 하나로 묶어줄 대표 주소인 **VIP**(Virtual IP)를 설정합니다. (예: `192.168.0.100`)
+마스터 노드들을 하나로 묶어줄 대표 주소인 **VIP**(Virtual IP)를 설정한다. (예: `192.168.0.100`)
 
 **HAProxy 설정 예시 (`/etc/haproxy/haproxy.cfg`):**
 
@@ -90,9 +90,9 @@ backend k8s-api-nodes
 
 ### ⚠️ [필독] VIP 설정을 빠뜨리면 안 되는 이유!
 
-`kubeadm init` 실행 시 `--control-plane-endpoint` 옵션을 **빠뜨리는(빼는)** 실수를 가장 많이 합니다.
+`kubeadm init` 실행 시 `--control-plane-endpoint` 옵션을 **빠뜨리는(빼는)** 실수를 가장 많이 한다.
 
-* **만약 빠뜨린다면?** 😱 클러스터가 로드밸런서가 아닌 '**첫 번째 마스터의 IP**'를 대표 주소로 기억합니다. 나중에 마스터를 추가해도, 첫 번째 노드가 죽으면 클러스터 전체가 먹통이 되어 HA 구성의 의미가 사라집니다.
+* **만약 빠뜨린다면?** 😱 클러스터가 로드밸런서가 아닌 '**첫 번째 마스터의 IP**'를 대표 주소로 기억한다. 나중에 마스터를 추가해도, 첫 번째 노드가 죽으면 클러스터 전체가 먹통이 되어 HA 구성의 의미가 사라진다.
 
 ```bash
 # 로드밸런서 VIP를 엔드포인트로 지정하여 시작!
@@ -107,7 +107,7 @@ sudo kubeadm init \
 
 ## 6. 🤝 노드 조인 (Join)
 
-초기화 완료 후 출력되는 토큰을 사용하여 나머지 노드들을 연결합니다.
+초기화 완료 후 출력되는 토큰을 사용하여 나머지 노드들을 연결한다.
 
 ### 6.1 추가 마스터 노드 (Master 2, 3) 조인
 
@@ -128,13 +128,13 @@ sudo kubeadm join 192.168.0.100:6443 --token <TOKEN> \
 
 ## 7. ✅ 설치 확인 및 마무리
 
-모든 노드가 정상적으로 연결되었는지 확인해 볼까요?
+모든 노드가 정상적으로 연결되었는지 확인해 볼까?
 
 ```bash
 kubectl get nodes
 ```
 
-**STATUS**가 모두 `Ready`라면 축하드립니다! 🎉 이제 어떤 마스터 노드 하나가 장애가 나더라도 끄떡없는 견고한 쿠버네티스 클러스터가 완성되었습니다.
+**STATUS**가 모두 `Ready`라면 성공이다! 🎉 이제 어떤 마스터 노드 하나가 장애가 나더라도 끄떡없는 견고한 쿠버네티스 클러스터가 완성됐다.
 
 ### 💡 요약하자면:
 

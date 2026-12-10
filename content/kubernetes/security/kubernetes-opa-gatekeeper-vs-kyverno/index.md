@@ -2,18 +2,18 @@
 title: "[Kubernetes] 🛡️ OPA Gatekeeper vs Kyverno: 쿠버네티스 정책 관리 완전 가이드"
 date: 2025-09-26
 tags: [kubernetes, opa, gatekeeper, kyverno, policy, admission-controller, security, rego]
-description: "OPA Gatekeeper와 Kyverno 비교 가이드. 쿠버네티스 정책을 클러스터 레벨에서 강제하는 두 정책 엔진의 구조·문법·장단점을 정리합니다."
+description: "OPA Gatekeeper와 Kyverno 비교 가이드. 쿠버네티스 정책을 클러스터 레벨에서 강제하는 두 정책 엔진의 구조·문법·장단점을 정리한다."
 ---
 
-쿠버네티스 클러스터를 운영하다 보면 "모든 Pod에 리소스 제한을 설정해야 한다", "승인된 레지스트리의 이미지만 사용해야 한다"처럼 조직 차원의 정책을 강제해야 하는 상황이 생깁니다.
-이를 코드 리뷰에만 의존하면 누락이 발생하기 쉽습니다.
-**OPA Gatekeeper**와 **Kyverno**는 이런 정책을 클러스터 레벨에서 자동으로 강제하는 대표적인 도구입니다.
+쿠버네티스 클러스터를 운영하다 보면 "모든 Pod에 리소스 제한을 설정해야 한다", "승인된 레지스트리의 이미지만 사용해야 한다"처럼 조직 차원의 정책을 강제해야 하는 상황이 생긴다.
+이를 코드 리뷰에만 의존하면 누락이 발생하기 쉽다.
+**OPA Gatekeeper**와 **Kyverno**는 이런 정책을 클러스터 레벨에서 자동으로 강제하는 대표적인 도구다.
 
 ---
 
 ## 🔑 Kubernetes 정책 관리란?
 
-쿠버네티스는 리소스 생성·수정·삭제 요청이 API 서버에 도달했을 때 이를 검사하는 **Admission Controller** 플러그인을 제공합니다.
+쿠버네티스는 리소스 생성·수정·삭제 요청이 API 서버에 도달했을 때 이를 검사하는 **Admission Controller** 플러그인을 제공한다.
 
 ```text
 kubectl apply
@@ -26,9 +26,9 @@ Authentication → Authorization → Admission Control → etcd 저장
                           (Gatekeeper / Kyverno 가 여기서 동작)
 ```
 
-두 도구 모두 Webhook 형태로 동작하며 요청을 가로채 정책 준수 여부를 검사합니다.
+두 도구 모두 Webhook 형태로 동작하며 요청을 가로채 정책 준수 여부를 검사한다.
 
-> **Tip**: 쿠버네티스 1.25에서 Pod Security Policy(PSP)가 제거된 이후 OPA Gatekeeper와 Kyverno가 PSP의 실질적인 대안으로 자리잡았습니다.
+> **Tip**: 쿠버네티스 1.25에서 Pod Security Policy(PSP)가 제거된 이후 OPA Gatekeeper와 Kyverno가 PSP의 실질적인 대안으로 자리잡았다.
 
 ---
 
@@ -36,8 +36,8 @@ Authentication → Authorization → Admission Control → etcd 저장
 
 ### 개념 및 아키텍처
 
-**OPA(Open Policy Agent)** 는 CNCF에서 관리하는 범용 정책 엔진입니다.
-**Gatekeeper**는 OPA를 쿠버네티스 Admission Webhook과 연결하는 브리지 역할을 합니다.
+**OPA**(Open Policy Agent)는 CNCF에서 관리하는 범용 정책 엔진이다.
+**Gatekeeper**는 OPA를 쿠버네티스 Admission Webhook과 연결하는 브리지 역할을 한다.
 
 ```text
 API Server
@@ -52,12 +52,12 @@ OPA (정책 평가 엔진)
 API Server (요청 허용 or 거부)
 ```
 
-Gatekeeper v3.0부터는 **OPA Constraint Framework**를 기반으로 CRD(Custom Resource Definition)를 통해 정책을 선언적으로 관리합니다.
+Gatekeeper v3.0부터는 **OPA Constraint Framework**를 기반으로 CRD(Custom Resource Definition)를 통해 정책을 선언적으로 관리한다.
 
 ### ConstraintTemplate — 정책 템플릿 정의
 
-`ConstraintTemplate`은 정책의 로직(Rego)과 파라미터 스키마를 정의하는 청사진입니다.
-한 번 정의하면 여러 클러스터, 여러 네임스페이스에 재사용할 수 있습니다.
+`ConstraintTemplate`은 정책의 로직(Rego)과 파라미터 스키마를 정의하는 청사진이다.
+한 번 정의하면 여러 클러스터, 여러 네임스페이스에 재사용할 수 있다.
 
 ```yaml
 apiVersion: templates.gatekeeper.sh/v1beta1
@@ -92,8 +92,8 @@ spec:
 
 ### Constraint — 정책 인스턴스 생성
 
-`ConstraintTemplate`으로 만들어진 CRD를 인스턴스화하여 실제 정책을 적용합니다.
-`match` 필드로 적용 대상을 세밀하게 지정할 수 있습니다.
+`ConstraintTemplate`으로 만들어진 CRD를 인스턴스화하여 실제 정책을 적용한다.
+`match` 필드로 적용 대상을 세밀하게 지정할 수 있다.
 
 ```yaml
 apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -109,7 +109,7 @@ spec:
     labels: ["owner", "env"]
 ```
 
-위 정책 적용 후 `owner`, `env` 레이블 없이 네임스페이스를 생성하면 아래처럼 거부됩니다.
+위 정책 적용 후 `owner`, `env` 레이블 없이 네임스페이스를 생성하면 아래처럼 거부된다.
 
 ```text
 Error from server ([ns-must-have-owner] 필수 레이블이 누락되었습니다: {"env", "owner"})
@@ -131,7 +131,7 @@ helm install gatekeeper/gatekeeper \
 kubectl apply -f https://raw.githubusercontent.com/open-policy-agent/gatekeeper/master/deploy/gatekeeper.yaml
 ```
 
-설치 후 `gatekeeper-system` 네임스페이스에 컨트롤러 파드가 생성됩니다.
+설치 후 `gatekeeper-system` 네임스페이스에 컨트롤러 파드가 생성된다.
 
 ```bash
 kubectl get pods -n gatekeeper-system
@@ -142,8 +142,8 @@ kubectl get pods -n gatekeeper-system
 
 ### Audit 기능
 
-Gatekeeper는 **Audit** 기능을 통해 이미 배포된 리소스도 정책 위반 여부를 감사합니다.
-정책 적용 시점 이전에 생성된 리소스까지 소급 검사할 수 있습니다.
+Gatekeeper는 **Audit** 기능을 통해 이미 배포된 리소스도 정책 위반 여부를 감사한다.
+정책 적용 시점 이전에 생성된 리소스까지 소급 검사할 수 있다.
 
 ```bash
 # 정책 위반 리소스 확인
@@ -151,7 +151,7 @@ kubectl get k8srequiredlabels ns-must-have-owner -o yaml
 # status.violations 필드에 위반 리소스 목록이 표시됩니다
 ```
 
-또한 클러스터 내 리소스를 Gatekeeper에 복제하여 정책 간 데이터 참조가 가능합니다.
+또한 클러스터 내 리소스를 Gatekeeper에 복제하여 정책 간 데이터 참조가 가능하다.
 
 ```yaml
 apiVersion: config.gatekeeper.sh/v1alpha1
@@ -173,8 +173,8 @@ spec:
 
 ### 개념 및 아키텍처
 
-Kyverno는 **Kubernetes Native** 정책 엔진입니다.
-정책을 Rego 같은 별도 언어 없이 순수 YAML(CR)로 표현할 수 있어 학습 곡선이 낮습니다.
+Kyverno는 **Kubernetes Native** 정책 엔진이다.
+정책을 Rego 같은 별도 언어 없이 순수 YAML(CR)로 표현할 수 있어 학습 곡선이 낮다.
 
 ```text
 API Server
@@ -187,7 +187,7 @@ Kyverno Webhook
     └── Generate → 새 리소스 자동 생성
 ```
 
-Kyverno는 4개의 컨트롤러로 구성됩니다.
+Kyverno는 4개의 컨트롤러로 구성된다.
 
 | 컨트롤러 | 역할 |
 |----------|------|
@@ -212,11 +212,11 @@ helm install kyverno kyverno/kyverno \
 kubectl create -f https://raw.githubusercontent.com/kyverno/kyverno/main/config/install.yaml
 ```
 
-> ⚠️ Kyverno는 Kubernetes 1.14 이상이 필요합니다. 고가용성 환경에서는 `replicaCount=3`으로 설정을 권장합니다.
+> ⚠️ Kyverno는 Kubernetes 1.14 이상이 필요하다. 고가용성 환경에서는 `replicaCount=3`으로 설정을 권장한다.
 
 ### 정책 유형
 
-Kyverno 정책은 `ClusterPolicy`(클러스터 전체) 또는 `Policy`(네임스페이스 범위) 두 가지 스코프로 생성합니다.
+Kyverno 정책은 `ClusterPolicy`(클러스터 전체) 또는 `Policy`(네임스페이스 범위) 두 가지 스코프로 생성한다.
 
 | 유형 | 설명 | 실행 시점 |
 |------|------|----------|
@@ -249,7 +249,7 @@ spec:
               app.kubernetes.io/name: "?*"
 ```
 
-정책 위반 시 아래 메시지와 함께 거부됩니다.
+정책 위반 시 아래 메시지와 함께 거부된다.
 
 ```text
 Error from server: admission webhook "validate.kyverno.svc-fail" denied the request:
@@ -258,7 +258,7 @@ resource Pod was blocked due to the following policies: require-app-label
 
 ### Mutate 예제: 리소스 제한 자동 주입
 
-레이블이나 리소스 제한이 없는 Pod에 기본값을 자동으로 삽입합니다.
+레이블이나 리소스 제한이 없는 Pod에 기본값을 자동으로 삽입한다.
 
 ```yaml
 apiVersion: kyverno.io/v1
@@ -284,11 +284,11 @@ spec:
                     +(cpu): "500m"
 ```
 
-> **Tip**: `+()` 표기는 해당 필드가 없을 때만 값을 추가합니다. 기존 설정을 덮어쓰지 않습니다.
+> **Tip**: `+()` 표기는 해당 필드가 없을 때만 값을 추가한다. 기존 설정을 덮어쓰지 않는다.
 
 ### Generate 예제: 네임스페이스 생성 시 NetworkPolicy 자동 생성
 
-새 네임스페이스가 생성될 때 기본 NetworkPolicy를 자동으로 생성합니다.
+새 네임스페이스가 생성될 때 기본 NetworkPolicy를 자동으로 생성한다.
 
 ```yaml
 apiVersion: kyverno.io/v1
@@ -350,4 +350,4 @@ spec:
 - Mutate, Generate 등 다양한 정책 유형이 필요한 경우
 - GitOps 환경에서 YAML 기반으로 정책을 관리하고 싶은 경우
 
-> **Tip**: 두 도구를 함께 사용하는 것도 가능합니다. 예를 들어 복잡한 검증 정책은 OPA Gatekeeper로, 리소스 자동 변형·생성은 Kyverno로 역할을 분담할 수 있습니다.
+> **Tip**: 두 도구를 함께 사용하는 것도 가능하다. 예를 들어 복잡한 검증 정책은 OPA Gatekeeper로, 리소스 자동 변형·생성은 Kyverno로 역할을 분담할 수 있다.

@@ -2,7 +2,7 @@
 title: "[Docker-Compose] Docker-Compose Command"
 date: 2022-05-25
 tags: [docker, command, docker-compose]
-description: "Docker Compose 주요 명령어 정리. up/ps/restart/down 등으로 컨테이너를 생성·실행·제어하는 방법과 -d, --build, --rmi 등 옵션을 예제로 다룹니다."
+description: "Docker Compose 주요 명령어 정리. up/ps/restart/down 등으로 컨테이너를 생성·실행·제어하는 방법과 -d, --build, --rmi 등 옵션을 예제로 다룬다."
 ---
 
 ## Version 확인
@@ -36,9 +36,9 @@ docker-compose ps
 docker-compose logs
 ```
 
-## `docker-compose up` 명령어를 이용해 생성 및 실행된 Container에서 임의의 명령을 실행하기 위해 사용
+## docker-compose run — 실행된 Container에서 명령 실행
 
-- Container들을 모두 삭제할 경우 `docker-compose start`가 아닌, `docker-compose up`으로 다시 Container들을 생성 해주어야 한다.
+- `docker-compose up` 명령어로 생성 및 실행된 Container에서 임의의 명령을 실행할 때 사용한다.
 
 ```bash
 docker-compose run
@@ -74,7 +74,7 @@ docker-compose unpause
 docker-compose restart
 ```
 
-> 각각의 설정 뒤에 서비스명을 붙이면 특정 서비스만 제어할 수 있다.
+> 각 명령 뒤에 서비스명을 붙이면 특정 서비스만 제어할 수 있다.
 ```bash
 docker-compose restart [서비스명]
 ```
@@ -86,6 +86,8 @@ docker-compose rm
 ```
 
 > 💡 삭제 전, 관련 Container들을 종료 시켜두어야 한다.
+
+- Container들을 모두 삭제한 경우 `docker-compose start`가 아닌, `docker-compose up`으로 다시 Container들을 생성 해주어야 한다.
 
 ## 실행중인 Container를 강제로 정지
 

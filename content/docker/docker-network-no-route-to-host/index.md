@@ -2,7 +2,7 @@
 title: "[Docker] Network - no route to host 오류 원인과 해결 방법"
 date: 2020-03-02
 tags: [docker, network, error, no-route-to-host, troubleshooting]
-description: "Docker 컨테이너의 'no route to host' 오류 원인과 해결 방법. L3/L4 네트워크 경로 문제로 보고 방화벽·라우팅·네트워크 설정을 점검하는 법을 정리합니다."
+description: "Docker 컨테이너의 'no route to host' 오류 원인과 해결 방법. L3/L4 네트워크 경로 문제로 보고 방화벽·라우팅·네트워크 설정을 점검하는 법을 정리한다."
 ---
 
 ## Docker Container "No Route to Host" 오류 원인과 해결 방법
@@ -15,7 +15,7 @@ no route to host
 
 ```
 
-이 오류는 애플리케이션 문제가 아니라 **네트워크 레벨(L3/L4) 문제**이다.  
+이 오류는 애플리케이션 문제가 아니라 **네트워크 레벨(L3/L4) 문제**다.  
 즉, **컨테이너에서 대상 서버까지 네트워크 경로를 찾을 수 없을 때** 발생한다.
 
 ---

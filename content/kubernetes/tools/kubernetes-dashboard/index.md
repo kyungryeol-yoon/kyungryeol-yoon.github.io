@@ -2,12 +2,12 @@
 title: "[Kubernetes] Dashboard 설치"
 date: 2024-11-21
 tags: [kubernetes, dashboard]
-description: "쿠버네티스 Dashboard 설치와 사용법. 클러스터 리소스를 웹 UI로 시각화·관리하고 RBAC 기반 인증 토큰으로 접속하는 과정을 정리합니다."
+description: "쿠버네티스 Dashboard 설치와 사용법. 클러스터 리소스를 웹 UI로 시각화·관리하고 RBAC 기반 인증 토큰으로 접속하는 과정을 정리한다."
 ---
 
 ## 📌 1. Kubernetes Dashboard란?
 
-Kubernetes Dashboard는 클러스터 리소스를 **웹 UI로 시각화하고 관리할 수 있는 공식 웹 인터페이스**입니다.
+Kubernetes Dashboard는 클러스터 리소스를 **웹 UI로 시각화하고 관리할 수 있는 공식 웹 인터페이스**다.
 
 주요 기능:
 
@@ -21,7 +21,7 @@ Kubernetes Dashboard는 클러스터 리소스를 **웹 UI로 시각화하고 �
 
 ## 📦 2. Dashboard 설치
 
-공식 manifest를 이용해 설치합니다.
+공식 manifest를 이용해 설치한다.
 
 ```bash
 kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
@@ -46,7 +46,7 @@ kubectl get all -n kubernetes-dashboard
 
 ## 🌐 3. Dashboard 외부 접속 (NodePort 방식)
 
-기본적으로 Service 타입은 `ClusterIP`이므로 외부에서 접근할 수 없습니다.
+기본적으로 Service 타입은 `ClusterIP`이므로 외부에서 접근할 수 없다.
 
 ### 1️⃣ Service 타입 변경
 
@@ -54,7 +54,7 @@ kubectl get all -n kubernetes-dashboard
 kubectl edit svc kubernetes-dashboard -n kubernetes-dashboard
 ```
 
-아래 부분을 수정합니다.
+아래 부분을 수정한다.
 
 ```yaml
 spec:
@@ -85,13 +85,13 @@ kubernetes-dashboard   NodePort   10.97.112.43   443:31000/TCP
 https://<NodeIP>:31000
 ```
 
-⚠️ Self-signed 인증서이므로 브라우저에서 보안 경고가 발생할 수 있습니다.
+⚠️ Self-signed 인증서이므로 브라우저에서 보안 경고가 발생할 수 있다.
 
 ---
 
 ## 🔐 4. 관리자 계정 및 토큰 생성
 
-Dashboard는 기본적으로 **Token 인증 방식**을 사용합니다.
+Dashboard는 기본적으로 **Token 인증 방식**을 사용한다.
 
 ### 1️⃣ ServiceAccount 생성
 
@@ -138,7 +138,7 @@ kubectl apply -f cluster-role-binding.yaml
 kubectl -n kubernetes-dashboard create token admin-user
 ```
 
-출력된 토큰을 복사하여 Dashboard 로그인 화면에 붙여넣습니다.
+출력된 토큰을 복사하여 Dashboard 로그인 화면에 붙여넣는다.
 
 ---
 
@@ -186,9 +186,9 @@ Kubernetes Dashboard는:
 
 * 빠르게 클러스터를 시각적으로 확인할 수 있고
 * 리소스 디버깅에 매우 유용하지만
-* 보안 설정 없이 운영 환경에 노출하는 것은 위험합니다.
+* 보안 설정 없이 운영 환경에 노출하는 것은 위험하다.
 
 Dev/Test 환경에서는 빠른 실습용으로,
-운영 환경에서는 보안 구성을 충분히 고려하여 사용하세요.
+운영 환경에서는 보안 구성을 충분히 고려하여 사용하자.
 
 ---

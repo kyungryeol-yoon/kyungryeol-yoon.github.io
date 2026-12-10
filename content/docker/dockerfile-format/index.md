@@ -2,7 +2,7 @@
 title: "[Docker] Dockerfile 작성 및 명령어"
 date: 2021-01-17
 tags: [docker, dockerfile]
-description: "Dockerfile 작성법과 주요 명령어 정리. FROM, RUN, CMD, ENTRYPOINT, COPY, LABEL 등 인스트럭션의 의미와 레이어 캐시 동작을 설명합니다."
+description: "Dockerfile 작성법과 주요 명령어 정리. FROM, RUN, CMD, ENTRYPOINT, COPY, LABEL 등 인스트럭션의 의미와 레이어 캐시 동작을 설명한다."
 ---
 
 - **FROM** : Base Image
@@ -11,8 +11,8 @@ description: "Dockerfile 작성법과 주요 명령어 정리. FROM, RUN, CMD, E
 - **LABEL** : Image에 메타데이터를 추가 (key-value 형태)
 - **RUN** : 새로운 Layer에서 명령어를 실행하고, 새로운 Image를 생성한다.
   - RUN 명령을 실행할 때 마다 Layer가 생성되고 캐시된다.
-  - 따라서 RUN 명령을 따로 실행하면 apt-get update는 다시 실행되지 않아서 최신 패키지를 설치할 수 없다.
-  - 위 처럼 RUN 명령 하나에 apt-get update와 install을 함께 실행
+  - 따라서 apt-get update와 apt-get install을 RUN 명령 두 개로 따로 실행하면, 캐시 때문에 apt-get update가 다시 실행되지 않아 최신 패키지를 설치할 수 없다.
+  - 그러므로 RUN 명령 하나에 apt-get update와 install을 함께 실행
 - **WORKDIR** : 작업 Directory를 지정한다. 해당 Directory가 없으면 새로 생성한다.
   - 작업 Directory를 지정하면 그 이후 명령어는 해당 Directory를 기준으로 동작한다.
   - cd 명령어와 동일하다.
@@ -30,10 +30,10 @@ description: "Dockerfile 작성법과 주요 명령어 정리. FROM, RUN, CMD, E
 - **CMD / ENTRYPOINT** : Container를 생성 및 실행 할 때 실행할 명령어
   - 보통 Container 내부에서 항상 돌아가야하는 서버를 띄울 때 사용한다.
   - **CMD**
-    - Container를 생성할 때만 실행됩니다. (`docker run`)
+    - Container를 생성할 때만 실행된다. (`docker run`)
     - Container 생성 시, 추가적인 명령어에 따라 설정한 명령어를 수정할 수 있다.
   - **ENTRYPOINT**
-    - Container를 시작할 때마다 실행됩니다. (`docker start`)
+    - Container를 시작할 때마다 실행된다. (`docker start`)
     - Container 시작 시, 추가적인 명령어 존재 여부와 상관 없이 무조건 실행된다.
   - **명령어 형식**
     - `CMD ["<Command>", "<Parameter1>", "<Parameter2>"]`

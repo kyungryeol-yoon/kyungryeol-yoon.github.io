@@ -2,7 +2,7 @@
 title: "[Spring] JPA (Hibernate) - Error (creating bean with name 'entityManagerFactory')"
 date: 2019-02-22
 tags: [spring, java, jpa, error]
-description: "OpenJDK 11 전환 후 발생하는 JPA(Hibernate) entityManagerFactory 빈 생성 오류의 원인과 해결법. BCI 방식 클래스 로딩과 관련한 문제를 분석합니다."
+description: "OpenJDK 11 전환 후 발생하는 JPA(Hibernate) entityManagerFactory 빈 생성 오류의 원인과 해결법. BCI 방식 클래스 로딩과 관련한 문제를 분석한다."
 ---
 
 ## JDK를 openjdk11로 변경했더니 startup할 때 오류가 발생
@@ -83,8 +83,8 @@ at org.hibernate.tuple.entity.PojoEntityTuplizer.<init>(PojoEntityTuplizer.java:
 
 ## 원인
 
-- JPA(Hibernate)라는 것은 결국 BCI방식으로 class load시점에 entity와 JPA Interface를 이용하여 SQL문을 자동 생성하여 삽입시켜주는 역할
-- 로그를 보면 org.hibernate.persister.entity.SingleTableEntityPersister의 생성자에서 그 역할을 하는듯 하다. 
+- JPA(Hibernate)라는 것은 결국 BCI방식으로 class load시점에 entity와 JPA Interface를 이용하여 SQL문을 자동 생성하여 삽입시켜 주는 역할을 한다.
+- 로그를 보면 org.hibernate.persister.entity.SingleTableEntityPersister의 생성자에서 그 역할을 하는 듯하다. 
 - 그런데 openjdk11에서는 javaassist가 removed 되었는지 entityManagerFactory 빈을 생성할 때 
   - `at javassist.util.proxy.SecurityActions.setAccessible(SecurityActions.java:103)`에서 NullPointerException이 발생한다. 
 

@@ -2,23 +2,23 @@
 title: "[Kubernetes] Pod Security Policy 완벽 가이드 (PSP, 보안 정책 관리)"
 date: 2020-01-11
 tags: [kubernetes, security, psp, pod-security-policy, devops]
-description: "Kubernetes Pod Security Policy(PSP)의 개념과 Security Context와의 차이, RBAC을 통한 적용 방법을 정리합니다."
+description: "Kubernetes Pod Security Policy(PSP)의 개념과 Security Context와의 차이, RBAC을 통한 적용 방법을 정리한다."
 ---
 
 ## ☸️ Kubernetes Pod Security Policy (PSP)
 
-Kubernetes에서 컨테이너 보안을 강화하려면 **Pod의 실행 방식 자체를 제한**할 필요가 있습니다.
+Kubernetes에서 컨테이너 보안을 강화하려면 **Pod의 실행 방식 자체를 제한**할 필요가 있다.
 
-예를 들어 다음과 같은 정책이 필요할 수 있습니다.
+예를 들어 다음과 같은 정책이 필요할 수 있다.
 
 - 컨테이너는 **root 권한 사용 금지**
 - **privileged 컨테이너 실행 금지**
 - **host network 사용 금지**
 
-이러한 **Pod 보안 정책을 정의하는 기능**이 바로 **Pod Security Policy (PSP)** 입니다. 
+이러한 **Pod 보안 정책을 정의하는 기능**이 바로 **Pod Security Policy**(PSP)다.
 
 Security Context가 **Pod 내부 설정**이라면  
-PSP는 **클러스터 수준에서 강제하는 보안 정책**이라고 이해하면 됩니다.
+PSP는 **클러스터 수준에서 강제하는 보안 정책**이라고 이해하면 된다.
 
 ---
 
@@ -87,7 +87,7 @@ Pod 생성 시
 
 ## PSP에서 제어 가능한 보안 항목
 
-Pod Security Policy는 다양한 보안 항목을 제어할 수 있습니다.
+Pod Security Policy는 다양한 보안 항목을 제어할 수 있다.
 
 대표적인 정책
 
@@ -106,7 +106,7 @@ Pod Security Policy는 다양한 보안 항목을 제어할 수 있습니다.
 
 ## Pod Security Policy 예제
 
-root 사용자 실행을 금지하는 PSP 예제입니다.
+root 사용자 실행을 금지하는 PSP 예제다.
 
 ```yaml
 apiVersion: policy/v1beta1
@@ -141,13 +141,13 @@ runAsUser: MustRunAsNonRoot
 
 즉
 
-**컨테이너가 root로 실행되는 것을 금지합니다.**
+**컨테이너가 root로 실행되는 것을 금지한다.**
 
 ---
 
 ## PSP 적용 구조
 
-PSP는 **RBAC을 통해 사용자에게 연결해야 합니다.**
+PSP는 **RBAC을 통해 사용자에게 연결해야 한다.**
 
 ```mermaid
 graph TD
@@ -187,7 +187,7 @@ metadata:
 
 ## ClusterRole 생성
 
-PSP를 사용할 수 있는 권한을 정의합니다.
+PSP를 사용할 수 있는 권한을 정의한다.
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -211,7 +211,7 @@ rules:
 
 ## ClusterRoleBinding 생성
 
-서비스 계정과 ClusterRole을 연결합니다.
+서비스 계정과 ClusterRole을 연결한다.
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -235,7 +235,7 @@ roleRef:
 
 ## Deployment 적용 예제
 
-이제 PSP 정책을 사용하는 Deployment를 생성합니다.
+이제 PSP 정책을 사용하는 Deployment를 생성한다.
 
 ```yaml
 apiVersion: apps/v1
@@ -276,7 +276,7 @@ spec:
 runAsUser: 1001
 ```
 
-PSP 정책에서 요구한 **non-root 실행 조건**을 만족합니다.
+PSP 정책에서 요구한 **non-root 실행 조건**을 만족한다.
 
 ---
 
@@ -290,21 +290,21 @@ containers:
   image: example/app:v1
 ```
 
-Pod 생성 시 다음과 같은 결과가 발생합니다.
+Pod 생성 시 다음과 같은 결과가 발생한다.
 
 ```
 Pod 생성 실패
 PSP 정책 위반
 ```
 
-즉 **보안 정책이 강제로 적용됩니다.**
+즉 **보안 정책이 강제로 적용된다.**
 
 ---
 
 ## PSP 활성화
 
 PSP는 기본적으로 비활성화되어 있으며
-**Admission Controller**를 통해 활성화해야 합니다.
+**Admission Controller**를 통해 활성화해야 한다.
 
 예: Minikube
 
@@ -317,7 +317,7 @@ minikube start \
 
 ## 운영 환경 Best Practice
 
-실무에서는 다음과 같은 정책을 많이 사용합니다.
+실무에서는 다음과 같은 정책을 많이 사용한다.
 
 ### 1️⃣ Root 실행 금지
 
@@ -367,7 +367,7 @@ PSP --> Pod
 Pod --> Container
 ```
 
-PSP는 **클러스터 레벨 보안 게이트 역할**을 합니다.
+PSP는 **클러스터 레벨 보안 게이트 역할**을 한다.
 
 ---
 

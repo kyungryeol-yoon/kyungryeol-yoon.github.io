@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubectl edit command"
 date: 2023-10-19
 tags: [kubernetes, kubectl, command, edit]
-description: "kubectl edit 명령어로 리소스를 에디터로 즉시 수정해 API 서버에 반영하는 방법. --namespace, --filename, --output 옵션을 예제로 정리합니다."
+description: "kubectl edit 명령어로 리소스를 에디터로 즉시 수정해 API 서버에 반영하는 방법. --namespace, --filename, --output 옵션을 예제로 정리한다."
 ---
 
 ## 기본 구조
@@ -26,7 +26,7 @@ kubectl edit deployment my-deployment
     kubectl edit deployment my-deployment --namespace my-namespace
     ```
 
-- `--filename`: 파일에서 YAML 구성을 읽어온다.
+- `--filename`: 파일에서 YAML 구성을 읽어옴
     ```bash
     # my-deployment.yaml 파일에서 deployment 리소스의 YAML 구성을 읽어와 수정할 수 있다.
     kubectl edit --filename=my-deployment.yaml

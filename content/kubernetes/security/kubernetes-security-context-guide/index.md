@@ -2,22 +2,22 @@
 title: "[Kubernetes] Security Context 완벽 가이드 (runAsUser, privileged, capabilities)"
 date: 2020-01-08
 tags: [kubernetes, security, security-context, devops, container]
-description: "Kubernetes Security Context 개념과 runAsUser, fsGroup, privileged, Linux capabilities 설정 방법을 정리합니다."
+description: "Kubernetes Security Context 개념과 runAsUser, fsGroup, privileged, Linux capabilities 설정 방법을 정리한다."
 ---
 
 ## ☸️ Kubernetes Security Context
 
-Kubernetes에서 컨테이너는 기본적으로 **root 권한으로 실행됩니다.**
+Kubernetes에서 컨테이너는 기본적으로 **root 권한으로 실행된다.**
 
-이 경우 다음과 같은 보안 문제가 발생할 수 있습니다.
+이 경우 다음과 같은 보안 문제가 발생할 수 있다.
 
 - 컨테이너 취약점 발생 시 시스템 장악 가능
 - 호스트 커널 접근 위험
 - 파일 권한 문제
 
-이를 제어하기 위한 기능이 **Security Context** 입니다.
+이를 제어하기 위한 기능이 **Security Context**다.
 
-Security Context는 **Pod 또는 Container 수준에서 보안 설정을 정의**할 수 있습니다.
+Security Context는 **Pod 또는 Container 수준에서 보안 설정을 정의**할 수 있다.
 
 ---
 
@@ -41,7 +41,7 @@ C --> D
 C --> E
 ```
 
-Security Context는 다음을 제어합니다.
+Security Context는 다음을 제어한다.
 
 * 사용자 UID / GID
 * 파일 권한
@@ -52,7 +52,7 @@ Security Context는 다음을 제어합니다.
 
 ## 컨테이너 기본 권한 문제
 
-기본적으로 컨테이너는 **root 권한으로 실행됩니다.**
+기본적으로 컨테이너는 **root 권한으로 실행된다.**
 
 ```mermaid
 graph TD
@@ -67,13 +67,13 @@ RootProcess --> SystemAccess
 * 네트워크 설정 변경
 * 커널 기능 접근
 
-등이 가능해집니다.
+등이 가능해진다.
 
 ---
 
 ## runAsUser
 
-`runAsUser`는 **컨테이너 프로세스의 UID를 지정**합니다.
+`runAsUser`는 **컨테이너 프로세스의 UID를 지정**한다.
 
 예
 
@@ -103,7 +103,7 @@ spec:
 
 ## Security Context 적용 범위
 
-Security Context는 두 가지 범위에서 적용할 수 있습니다.
+Security Context는 두 가지 범위에서 적용할 수 있다.
 
 | 적용 위치     | 설명          |
 | --------- | ----------- |
@@ -121,7 +121,7 @@ spec:
     fsGroup: 1000
 ```
 
-Pod 전체에 적용됩니다.
+Pod 전체에 적용된다.
 
 ---
 
@@ -136,13 +136,13 @@ containers:
     runAsUser: 1000
 ```
 
-특정 컨테이너에만 적용됩니다.
+특정 컨테이너에만 적용된다.
 
 ---
 
 ## fsGroup
 
-`fsGroup`은 **Volume 파일 권한 그룹을 지정**합니다.
+`fsGroup`은 **Volume 파일 권한 그룹을 지정**한다.
 
 ```mermaid
 graph TD
@@ -159,13 +159,13 @@ securityContext:
   fsGroup: 1000
 ```
 
-Volume에 생성되는 파일은 해당 그룹으로 설정됩니다.
+Volume에 생성되는 파일은 해당 그룹으로 설정된다.
 
 ---
 
 ## Privileged Mode
 
-일부 애플리케이션은 **호스트 커널 기능 접근이 필요합니다.**
+일부 애플리케이션은 **호스트 커널 기능 접근이 필요하다.**
 
 예
 
@@ -173,7 +173,7 @@ Volume에 생성되는 파일은 해당 그룹으로 설정됩니다.
 * Network monitoring
 * Device access
 
-이 경우 **Privileged Mode**를 사용할 수 있습니다.
+이 경우 **Privileged Mode**를 사용할 수 있다.
 
 ```yaml
 securityContext:
@@ -189,17 +189,17 @@ KernelAccess --> HostSystem
 
 하지만 privileged 모드는
 
-⚠️ **보안 위험이 매우 큽니다**
+⚠️ **보안 위험이 매우 크다**
 
-가능하면 사용하지 않는 것이 좋습니다.
+가능하면 사용하지 않는 것이 좋다.
 
 ---
 
 ## Linux Capabilities
 
-Privileged 모드 대신 **Linux Capability**를 사용할 수 있습니다.
+Privileged 모드 대신 **Linux Capability**를 사용할 수 있다.
 
-Linux Capability는 **필요한 권한만 선택적으로 부여**합니다.
+Linux Capability는 **필요한 권한만 선택적으로 부여**한다.
 
 예
 
@@ -232,7 +232,7 @@ Capability --> SYS_TIME
 
 ## Security Context 실무 구조
 
-실제 운영 환경에서는 다음과 같이 설정합니다.
+실제 운영 환경에서는 다음과 같이 설정한다.
 
 ```mermaid
 graph TD
@@ -288,7 +288,7 @@ securityContext:
 
 ## 정리
 
-Security Context는 Kubernetes 컨테이너 보안을 위한 핵심 기능입니다.
+Security Context는 Kubernetes 컨테이너 보안을 위한 핵심 기능이다.
 
 주요 기능
 
@@ -303,4 +303,4 @@ Security Context는 Kubernetes 컨테이너 보안을 위한 핵심 기능입니
 ✔ privileged 최소화
 ✔ capability 최소화
 
-전략이 중요합니다.
+전략이 중요하다.

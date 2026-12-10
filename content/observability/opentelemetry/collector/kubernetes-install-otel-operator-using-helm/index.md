@@ -2,7 +2,7 @@
 title: "[Kubernetes] Install OTel(OpenTelemetry) Operator Using Helm Chart"
 date: 2024-06-09
 tags: [kubernetes, opentelemetry, operator, cert-manager, install, helm]
-description: "Helm 차트로 쿠버네티스에 OpenTelemetry Operator를 설치하는 방법. cert-manager 의존성과 OTel 수집 흐름, 설치 구성을 정리합니다."
+description: "Helm 차트로 쿠버네티스에 OpenTelemetry Operator를 설치하는 방법. cert-manager 의존성과 OTel 수집 흐름, 설치 구성을 정리한다."
 ---
 
 > 💡 [Helm 설치 및 설명 참고](/kubernetes/tools/kubernetes-helm/)
@@ -41,7 +41,7 @@ kubectl apply -f https://github.com/cert-manager/cert-manager/releases/latest/do
 - 사용 편의성 향상
   Cert-manager를 사용하면 수동으로 인증서를 발급하고 관리하는 번거로움 없이 OpenTelemetry Collector를 안전하게 배포하고 운영할 수 있다.
 
-> ⚠️ OTel(OpenTelemetry) 설치 시 반드시 Cert-manager가 필요한 것은 아니지만, HTTPS를 사용하여 보안을 강화하려는 경우 필수. Cert-manager는 Kubernetes 환경에서만 사용 가능.
+> ⚠️ OTel(OpenTelemetry) 설치 시 반드시 Cert-manager가 필요한 것은 아니지만, HTTPS를 사용하여 보안을 강화하려는 경우에는 필수다. Cert-manager는 Kubernetes 환경에서만 쓸 수 있다.
 
 ## Install OpenTelemetry Operator
 
@@ -70,7 +70,10 @@ kubectl apply -f https://github.com/cert-manager/cert-manager/releases/latest/do
 
 프로젝트가 다수일 경우 매번 Opentelemetry Collector와 auto-instrumentation agent를 같이 띄울 필요 없이 Operator를 활용하여, 프로젝트별로 Collector를 설치할 수 있고 각 서버마다 agent를 명세할 필요 없이 annotation을 통하여 Operator가 해당 Pod에 sidecar 형태로 추가해준다.
 
-## OpenTelemetry Operator 사용하여 OpenTelemetry Collector 배포 할 수 있다.
+## OpenTelemetry Operator로 OpenTelemetry Collector 배포하기
+
+> 이 Collector들로 로그를 모으는 구조(기존 수집 도구와 섞는 Plan A, OTel 단독 Plan B)와 syslog·컨테이너 로그 설정은 [OTel Collector로 로그 수집하기](/observability/opentelemetry/collector/kubernetes-otel-collector-logging/)에 정리했다.
+
 ### OpenTelemetry Collector
 - collector에 대한 배포판은 3가지
   - **opentelemetry-collector** : 핵심 기능을 제공
@@ -82,7 +85,7 @@ kubectl apply -f https://github.com/cert-manager/cert-manager/releases/latest/do
 - Host metrics
 - Kubelet state metrics
 
-- 공식 문서에서 DaemonSet을 권장하는 receiver가 모인 collector이다.
+- 공식 문서에서 DaemonSet을 권장하는 receiver가 모인 collector다.
 
 #### Log | Filelog
 수집 대상은 stdout/stderr로 생성된 Kubernetes, app log으로,\\
@@ -94,14 +97,14 @@ kubectl apply -f https://github.com/cert-manager/cert-manager/releases/latest/do
 
 #### Metric | Kubelet Stats
 node, pod, container, volume, filesystem network I/O and error metrics 등 CPU, memory 등 infra resource에 관한 metric을 다루어,\\
-각 노드의 kubelet이 노출하는 API에서 추출한다. 사실 상 cAdvisor의 대체이다.
+각 노드의 kubelet이 노출하는 API에서 추출한다. 사실상 cAdvisor의 대체다.
 
 - Receiver: [Kubelet Stats Receiver](https://opentelemetry.io/docs/kubernetes/collector/components/#kubeletstats-receiver)
 - Exporter: OTLP/HTTP Exporter
 
 #### Metric | Host Metrics
 수집 대상은 node (cpu, disk, CPU load, filesystem, memory, network, paging, process..)의 metric으로,\\
-사실 상 Prometheus Node Exporter를 대체한다.\\
+사실상 Prometheus Node Exporter를 대체한다.\\
 Kubelet Stats Receiver와 일부 항목이 겹치므로 동시 운용 시 중복 처리가 필요하다.
 
 - Receiver: [Host Metrics Receiver](https://opentelemetry.io/docs/kubernetes/collector/components/#host-metrics-receiver)
@@ -251,9 +254,9 @@ spec:
 - k8s events(log)
 - k8s objects(metrics)
 
-단일 replica 사용 권장인 receivers 대상으로,\\
-이들 receiver는 2개 이상의 instance 사용 시 중복이 발생 가능하기 때문이라고 공식 문서에서 논한다.\\
-두 receiver 모두 cluster 관점에서 추출하기 때문이라고. 이에 따라 deployment type에 1개의 replica로 설정한다.
+단일 replica 사용을 권장하는 receiver들이 대상이다.\\
+공식 문서에 따르면 이들 receiver는 2개 이상의 instance를 쓰면 중복이 발생할 수 있는데,\\
+두 receiver 모두 cluster 관점에서 추출하기 때문이다. 이에 따라 deployment type에 1개의 replica로 설정한다.
 
 #### Log | Kubernetes Objects
 
@@ -264,7 +267,7 @@ spec:
 
 #### Metric | Kubernetes Cluster
 
-사실 상 Kube State Metrics의 대체로 Kubernetes API server에서 cluster level의 metric과 entity events를 추출한다.
+사실상 Kube State Metrics의 대체로 Kubernetes API server에서 cluster level의 metric과 entity events를 추출한다.
 
 - Receiver: [Kubernetes Cluster Receiver](https://opentelemetry.io/docs/kubernetes/collector/components/#kubernetes-cluster-receiver)
 - Exporter: OTLP/HTTP Exporter
@@ -500,13 +503,13 @@ spec:
 - Exporter: [OTLP Exporter (gRPC)](https://github.com/open-telemetry/opentelemetry-collector/tree/main/exporter/otlpexporter)
 
 #### Metric | Generic OTEL metric
-앞서 논한 metric 이외의 app level metrics 등의 여타 metric 수집을 위한 endpoint이다.
+앞서 논한 metric 이외의 app level metrics 등의 여타 metric 수집을 위한 endpoint다.
 
 - Receiver: [OTLP Receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver/otlpreceiver)
 - Exporter: OTLP/HTTP Exporter
 
 #### Log | Generic OTEL log
-Istio의 OTel access log를 포함한 여타 log 수집을 위한 endpoint이다.
+Istio의 OTel access log를 포함한 여타 log 수집을 위한 endpoint다.
 
 - Receiver: [OTLP Receiver](https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver/otlpreceiver)
 - Exporter: [Loki exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/lokiexporter)

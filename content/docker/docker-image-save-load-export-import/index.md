@@ -2,14 +2,14 @@
 title: "[Docker] Docker Image Save & Load, Export & Import"
 date: 2021-05-02
 tags: [docker, image, save, load, export, import]
-description: "Docker 이미지를 tar로 저장·복원하는 save/load와 export/import 명령어 차이. 각 명령의 용도와 -o 옵션 사용법을 예제로 정리합니다."
+description: "Docker 이미지를 tar로 저장·복원하는 save/load와 export/import 명령어 차이. 각 명령의 용도와 -o 옵션 사용법을 예제로 정리한다."
 ---
 
 - Docker를 tar 파일로 저장하는 데는 save, export 두 가지 명령어가 있다.
 - 추출한 tar 파일을 Docker Image로 저장하는 데는 load, import 두 가지 명령어가 있다.
 - save로 저장한 tar 파일은 load를 사용하고, export로 저장한 tar 파일은 import를 사용한다.
 
-## Docker save (docer image → tar file)
+## Docker save (docker image → tar file)
 
 - 저장할 파일명을 지정하는 옵션은 -o 를 사용한다
 
@@ -58,7 +58,7 @@ description: "Docker 이미지를 tar로 저장·복원하는 save/load와 expor
 
 ## Docker import (tar file → docker image)
 
-- export Command를 통해 만들어진 tar 파일을 다시 docker image로 생성하는 명령어이다.
+- export Command를 통해 만들어진 tar 파일을 다시 docker image로 생성하는 명령어다.
 
   ```bash
   docker import <파일 or URL> - [image name[:tag name]]

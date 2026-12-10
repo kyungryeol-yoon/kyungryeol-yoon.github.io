@@ -2,7 +2,7 @@
 title: "[Python] 가상환경 venv, virtualenv"
 date: 2021-06-22
 tags: [python, venv, virtualenv, programming]
-description: "파이썬 가상환경 venv와 virtualenv의 차이 정리. 표준 라이브러리 venv와 외부 virtualenv의 특징, 생성·활성화 방법을 비교합니다."
+description: "파이썬 가상환경 venv와 virtualenv의 차이 정리. 표준 라이브러리 venv와 외부 virtualenv의 특징, 생성·활성화 방법을 비교한다."
 ---
 
 ## virtualenv와 venv의 차이?
@@ -10,12 +10,12 @@ description: "파이썬 가상환경 venv와 virtualenv의 차이 정리. 표준
 - 기본적으로 둘 다 가상 환경을 만드는 라이브러리지만, 약간의 차이가 있다.
 
 - **venv** : Python 3.3 버전 이후부터 기본 라이브러리로 포함되어 별도의 설치 과정이 필요없다.
-- **virtualenv** : Python 2 버전부터 쓰던 라이브러리로, Python 3에서도 사용 가능하고 별도의 설치 과정 필요
+- **virtualenv** : Python 2 버전부터 쓰던 라이브러리로, Python 3에서도 사용 가능하고 별도의 설치 과정이 필요하다.
 
-- 더 정확하게 venv 모듈은 virtualenv의 경량화된 모듈로, 속도와 확장성 측면에서 virtualenv이 더 우수하다고 한다.
-- 대신 venv는 기본 내장 라이브러리이기 때문에 pip install의 설치 과정이 필요없어서 간단한다.
+- 더 정확하게 venv 모듈은 virtualenv의 경량화된 모듈로, 속도와 확장성 측면에서 virtualenv가 더 우수하다고 한다.
+- 대신 venv는 기본 내장 라이브러리이기 때문에 pip install의 설치 과정이 필요없어서 간단하다.
 
-## venv으로 가상환경 만들기
+## venv로 가상환경 만들기
 
 ```bash
 # 버전 지정 없이 설치

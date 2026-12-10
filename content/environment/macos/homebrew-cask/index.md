@@ -2,12 +2,12 @@
 title: "[Mac OS] Homebrew and Cask"
 date: 2022-07-30
 tags: [homebrew, cask, macos]
-description: "macOS·Linux 패키지 관리 도구 Homebrew와 Cask 정리. CLI 소프트웨어 설치(Homebrew)와 GUI 앱 설치(Cask)의 차이와 사용법을 설명합니다."
+description: "macOS·Linux 패키지 관리 도구 Homebrew와 Cask 정리. CLI 소프트웨어 설치(Homebrew)와 GUI 앱 설치(Cask)의 차이와 사용법을 설명한다."
 ---
 
 ## Homebrew와 Cask에 대한 설명
 
-- Homebrew와 Cask는 macOS 및 Linux에서 소프트웨어를 설치하고 관리하는 데 사용되는 패키지 관리 도구이다.
+- Homebrew와 Cask는 macOS 및 Linux에서 소프트웨어를 설치하고 관리하는 데 사용되는 패키지 관리 도구다.
 - Homebrew는 주로 명령어 기반으로 소프트웨어를 설치하는 데 사용되며, Cask는 그래픽 인터페이스가 필요한 앱들을 설치하는 데 특화되어 있다.
 
 ### Homebrew
@@ -19,7 +19,7 @@ description: "macOS·Linux 패키지 관리 도구 Homebrew와 Cask 정리. CLI 
 
 - **명령줄 도구**를 설치하는 데 주로 사용된다.
   - 예: `git`, `node.js`, `python`, `htop` 등.
-- macOS 시스템에 **특화된** 설치 관리 도구이다.
+- macOS 시스템에 **특화된** 설치 관리 도구다.
 - **스크립트**나 명령어로 설치를 자동화할 수 있다.
 - 의존성 관리가 뛰어나며, 필요한 Library나 도구를 함께 설치해준다.
 - 설치된 패키지를 손쉽게 업그레이드하거나 삭제할 수 있다.

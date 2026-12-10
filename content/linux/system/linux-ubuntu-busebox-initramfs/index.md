@@ -2,10 +2,10 @@
 title: "[Error] BusyBox initramfs 발생할 때"
 date: 2024-03-05
 tags: [virtual-box, ubuntu, busybox, initramfs]
-description: "Ubuntu 부팅 시 BusyBox initramfs 화면에 진입하는 문제 해결법. 비정상 종료로 손상된 파일시스템을 fsck로 검사·복구하는 절차를 정리합니다."
+description: "Ubuntu 부팅 시 BusyBox initramfs 화면에 진입하는 문제 해결법. 비정상 종료로 손상된 파일시스템을 fsck로 검사·복구하는 절차를 정리한다."
 ---
 
-- VirtualBox의 Ubuntu 제대로 종료되지 않아 올바른 파티션을 찾지 못해 BusyBox 진입했다.
+- VirtualBox의 Ubuntu가 제대로 종료되지 않아 올바른 파티션을 찾지 못해 BusyBox에 진입했다.
 
 ## 파일 시스템 복원(fsck)
 
@@ -49,7 +49,7 @@ reboot or exit
 
 #### 방법 3.
 
-- 명령어 쳤지만 부팅이 안될 때 `fsck -y /dev/sda1` 명령어를 치고 나면 재부팅이 되어야 하는데 다시 initramfs가 나올 수 있다.
+- `fsck -y /dev/sda1` 명령어를 치고 나면 재부팅이 되어야 하는데, 부팅이 안 되고 다시 initramfs가 나올 수 있다.
 - 이 때는 바로 `fsck [대상경로]`의 명령어로 실행시키면 된다.
 
 ```bash
@@ -69,6 +69,6 @@ Enter 'help' for a list of built-in commands.
 fsck /dev/sda3
 ```
 
-> 💡 대상경로는 사용자마다 다를 수 있으니 본인의 실행시켜야하는 대상경로를 확인해야 한다.
+> 💡 대상경로는 사용자마다 다를 수 있으니 본인이 실행해야 하는 대상경로를 확인해야 한다.
 
 > 💡 대상경로확인은 exit 치면 나온다.

@@ -2,7 +2,7 @@
 title: "[Kubernetes] Install Kubernetes(v1.29.x) using Kubekey(v3.1.1) Artifact on Multipass"
 date: 2025-04-28
 tags: [kubernetes, kubekey, artifact, install]
-description: "KubeKey(v3.1.1) artifact를 이용해 Multipass에서 쿠버네티스 v1.29.x를 오프라인 설치하는 방법. image-list, components.json 등 버전 호환과 절차를 정리합니다."
+description: "KubeKey(v3.1.1) artifact를 이용해 Multipass에서 쿠버네티스 v1.29.x를 오프라인 설치하는 방법. image-list, components.json 등 버전 호환과 절차를 정리한다."
 ---
 
 > offline 설치 위한 artifact 참고
@@ -12,7 +12,7 @@ description: "KubeKey(v3.1.1) artifact를 이용해 Multipass에서 쿠버네티
       - kubekey/version/components.json
       - kubekey/cmd/kk/pkg/version/kubesphere/version_enum.go
       - kubekey/cmd/kk/pkg/version/kubernetes/version_enum.go
-  - default 버전에 대한 설정은 kubekey/cmd/kk/apis/kubekey/v1alpha2/default.go 파일에 있다
+  - default 버전에 대한 설정은 kubekey/cmd/kk/apis/kubekey/v1alpha2/default.go 파일에 있음
 - <https://github.com/kubesphere/kubekey/blob/v3.1.1/docs/manifest_and_artifact.md>
 - <https://github.com/kubesphere/ks-installer/releases/download/v3.4.1/images-list.txt>
 - <https://kubesphere.io/docs/v3.4/installing-on-linux/introduction/air-gapped-installation>
@@ -58,7 +58,7 @@ ssh-keygen -t rsa -b 2048 -f ~/.ssh/id_rsa_multipass
 
 ### cloud-init의 ssh_authorized_keys 설정을 하지 않았을 시
 
-- 각 Node의 `~/.ssh` 경로의 있는 `authorized_keys`에 `id_rsa_multipass.pub` 내용 붙여넣기
+- 각 Node의 `~/.ssh` 경로에 있는 `authorized_keys`에 `id_rsa_multipass.pub` 내용 붙여넣기
 
   ```bash
   cat $HOME/.ssh/id_rsa_multipass.pub
@@ -897,12 +897,12 @@ sudo ./kk create cluster -f config-v1.29.3.yaml -a artifact-3.1.1.tar.gz --with-
 sudo ./kk artifact image push -f config-v1.29.3.yaml -a artifact-3.1.1.tar.gz
 ```
 
-> `--skip-push-images`를 추가하면 harbor에 image를 push하는 과정으로 생략할 수 있다.
+> `--skip-push-images`를 추가하면 harbor에 image를 push하는 과정을 생략할 수 있다.
 ```bash
 sudo ./kk create cluster -f config-v1.29.3.yaml -a artifact-3.1.1.tar.gz --skip-push-images
 ```
 
-> [ERROR] Harbor에 image push 할 때 Unauthorized 에러 발생 때
+> [ERROR] Harbor에 image push 할 때 Unauthorized 에러가 발생할 때
 - 다시 로그인
 ```bash
 docker login [your.host.com]:port -u username -p password
@@ -926,7 +926,7 @@ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-> 만약 일반 계정에서 아래와 sudo 명령어 없이 kubectl 명령어 사용시 아래와 같은 오류가 발생하면
+> 만약 일반 계정에서 sudo 없이 kubectl 명령어를 사용할 때 아래와 같은 오류가 발생하면
 - [ERROR]  error loading config file `/etc/kubernetes/admin.conf`: open /etc/kubernetes/admin.conf: permission denied
   - 아래 명령어를 입력하면 sudo 없이 사용 가능하다.
     ```bash

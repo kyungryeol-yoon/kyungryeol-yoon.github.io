@@ -2,15 +2,15 @@
 title: "[Docker-Compose] Install Harbor(v2.12.1)"
 date: 2021-09-19
 tags: [docker, install, harbor, docker-compose]
-description: "Docker Compose로 컨테이너 레지스트리 Harbor(v2.12.1)를 설치하는 방법. RBAC 기반 접근 제어 등 특징과 설치·구성 과정을 정리합니다."
+description: "Docker Compose로 컨테이너 레지스트리 Harbor(v2.12.1)를 설치하는 방법. RBAC 기반 접근 제어 등 특징과 설치·구성 과정을 정리한다."
 ---
 
 > 💡 [Docker-Compose 설치 참고](/docker/install-docker-compose-1-27-4/)
 
 ## Harbor
 
-- 기존 docker-registry와는 달리 policy와 role 기반으로 access를 제어(RBAC)하는 것이 가능하다는 점이 가장 큰 특징
-- 또한 Harbor가 보관하고 있는 이미지의 취약성 등을 체크하여 해당 이미지가 신뢰할 수 있는 것인지 증빙해주는 역할도 수행
+- 기존 docker-registry와는 달리 policy와 role 기반으로 access를 제어(RBAC)하는 것이 가능하다는 점이 가장 큰 특징이다.
+- 또한 Harbor가 보관하고 있는 이미지의 취약성 등을 체크하여 해당 이미지가 신뢰할 수 있는 것인지 증빙해주는 역할도 수행한다.
 - 그리고 Container Image만 보관할 수 있는 것이 아니라, Helm Package와 Cloud Native Application Bundle이라 하는 CNAB 패키지도 보관할 수 있다.
 - 또한 자체 WEB UI도 제공하여 관리가 편리하다는 장점이 있다.
   - 물론 기존에도 docker-registry 용 UI container를 구성하여 이용하고는 있었지만, 특정 이미지가 Registry에 보관되어 있는지 등을 확인하는 정도로만 사용할 수 있어서 그 활용도가 굉장히 제한적이었다.
@@ -35,7 +35,7 @@ description: "Docker Compose로 컨테이너 레지스트리 Harbor(v2.12.1)를 
 
 - 서버의 인증서를 생성한다.
 - Root CA의 비밀키와 공개키를 만들 때와 마찬가지로 서버의 비밀키를 생성하고, 생성한 비밀키를 넣어 CSR 파일을 생성한다.
-- CSR 파일은 Certificate Signing Request 파일로, 인증서를 발급하기 위해 필요한 정보를 담고 있는 데이터이다.
+- CSR 파일은 Certificate Signing Request 파일로, 인증서를 발급하기 위해 필요한 정보를 담고 있는 데이터다.
 - CSR 파일은 SSL 발급을 신청하기 위해 해당 파일 내용을 Root CA에 제출하는 용도로 사용하게 된다.
 
 - Server Key 생성
@@ -288,11 +288,11 @@ Login Succeeded
   ```
 
 - config.toml 파일 확인
-- containerd 설정 파일을 확인 해줍니다.
+- containerd 설정 파일을 확인 해준다.
 
 - `/etc/containerd/config.toml` 에 주로 있지만, 혹시 파일이 없다면
 
-- `containerd config default > /etc/containerd/config.toml` 명령어를 통해 생성해줍니다.
+- `containerd config default > /etc/containerd/config.toml` 명령어를 통해 생성해준다.
 
 - private registry 주소 등록
 - `[plugins."io.containerd.grpc.v1.cri".registry.mirrors]` 아래에 registry 주소 추가
@@ -305,9 +305,9 @@ ex)
 ```
 
 - tls 설정 제외
-- 원래라면 https 인증이 필요하지만 cert가 없어도 이미지를 받을 수 있게 설정해보도록 하겠습니다.
+- 원래라면 https 인증이 필요하지만 cert가 없어도 이미지를 받을 수 있게 설정해 보자.
 
-- `[plugins."io.containerd.grpc.v1.cri".registry.configs]` 아래에 harbor 레지스트리의 ID, PW 정보와 verify skip 설정을 넣도록 하겠습니다.
+- `[plugins."io.containerd.grpc.v1.cri".registry.configs]` 아래에 harbor 레지스트리의 ID, PW 정보와 verify skip 설정을 넣는다.
 
 ```
 ex) 
@@ -359,8 +359,6 @@ sudo crictl pull harbor.kryoon.io/mgmt-system/gitlab/gitlab-ce:17.6.2-ce.0
 ![](/images/kubernetes/docker/harbor/docker-harbor-5.png)
 
 ### 인증서 설치
-
-#### Windows
 
 #### Mac
 

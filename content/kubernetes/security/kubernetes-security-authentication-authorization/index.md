@@ -2,26 +2,26 @@
 title: "[Kubernetes] 보안 가이드 (Authentication & Authorization, RBAC)"
 date: 2020-01-02
 tags: [kubernetes, security, authentication, authorization, rbac, serviceaccount]
-description: "Kubernetes 보안 기초인 Authentication, Authorization 그리고 RBAC(Role Based Access Control)을 정리합니다."
+description: "Kubernetes 보안 기초인 Authentication, Authorization 그리고 RBAC(Role Based Access Control)을 정리한다."
 ---
 
 ## ☸️ Kubernetes 보안 개요
 
-Kubernetes는 **클러스터 기반 인프라**이기 때문에 보안이 매우 중요합니다.  
-특히 다음 영역이 핵심입니다.
+Kubernetes는 **클러스터 기반 인프라**이기 때문에 보안이 매우 중요하다.  
+특히 다음 영역이 핵심이다.
 
 - 사용자 인증 (Authentication)
 - 권한 인가 (Authorization)
 - 네트워크 보안
 - Secret 관리
 
-이 글에서는 그 중에서도 **사용자 인증과 권한 인가**를 중심으로 정리합니다.
+이 글에서는 그 중에서도 **사용자 인증과 권한 인가**를 중심으로 정리한다.
 
 ---
 
 ## Authentication vs Authorization
 
-보안 시스템에서 가장 먼저 이해해야 하는 개념은 **인증(Authentication)** 과 **인가(Authorization)** 입니다.
+보안 시스템에서 가장 먼저 이해해야 하는 개념은 **인증**(Authentication)과 **인가**(Authorization)다.
 
 | 개념 | 설명 |
 |---|---|
@@ -71,7 +71,7 @@ D --> E
 
 ## Kubernetes 계정 종류
 
-Kubernetes에서는 두 가지 계정을 사용합니다.
+Kubernetes에서는 두 가지 계정을 사용한다.
 
 | 계정              | 설명                   |
 | --------------- | -------------------- |
@@ -82,7 +82,7 @@ Kubernetes에서는 두 가지 계정을 사용합니다.
 
 ### User Account
 
-일반적인 사용자 계정입니다.
+일반적인 사용자 계정이다.
 
 특징
 
@@ -100,7 +100,7 @@ Kubernetes에서는 두 가지 계정을 사용합니다.
 
 ### Service Account
 
-Service Account는 **Pod나 애플리케이션이 Kubernetes API를 사용할 때 사용하는 계정**입니다.
+Service Account는 **Pod나 애플리케이션이 Kubernetes API를 사용할 때 사용하는 계정**이다.
 
 예를 들어
 
@@ -136,13 +136,13 @@ B --> C
 C --> D
 ```
 
-ServiceAccount는 **API 인증을 위한 Token을 Secret에 저장합니다.**
+ServiceAccount는 **API 인증을 위한 Token을 Secret에 저장한다.**
 
 ---
 
 ## Kubernetes 인증 방식
 
-Kubernetes는 다양한 인증 방식을 지원합니다.
+Kubernetes는 다양한 인증 방식을 지원한다.
 
 | 인증 방식              | 설명              |
 | ------------------ | --------------- |
@@ -155,13 +155,13 @@ Kubernetes는 다양한 인증 방식을 지원합니다.
 
 ### Bearer Token 인증
 
-가장 많이 사용하는 방식입니다.
+가장 많이 사용하는 방식이다.
 
 ```
 Authorization: Bearer {TOKEN}
 ```
 
-ServiceAccount Token을 이용하여 API 호출이 가능합니다.
+ServiceAccount Token을 이용하여 API 호출이 가능하다.
 
 ---
 
@@ -191,7 +191,7 @@ curl https://APISERVER/api \
 
 ## kubectl proxy를 이용한 인증
 
-직접 Token을 사용하는 대신 **kubectl proxy**를 사용할 수도 있습니다.
+직접 Token을 사용하는 대신 **kubectl proxy**를 사용할 수도 있다.
 
 ```bash
 kubectl proxy --port=8080
@@ -203,15 +203,15 @@ kubectl proxy --port=8080
 curl localhost:8080/api
 ```
 
-proxy가 자동으로 인증 정보를 추가합니다.
+proxy가 자동으로 인증 정보를 추가한다.
 
 ---
 
 ## Authorization (권한 관리)
 
-인증 이후에는 **권한 검사**가 진행됩니다.
+인증 이후에는 **권한 검사**가 진행된다.
 
-Kubernetes는 기본적으로 **RBAC(Role Based Access Control)** 을 사용합니다.
+Kubernetes는 기본적으로 **RBAC**(Role Based Access Control)을 사용한다.
 
 ---
 
@@ -251,7 +251,7 @@ D --> F
 
 ## Role
 
-Role은 **특정 리소스에 대한 권한 정의**입니다.
+Role은 **특정 리소스에 대한 권한 정의**다.
 
 예
 
@@ -279,7 +279,7 @@ rules:
 
 ## RoleBinding
 
-Role을 사용자 또는 서비스 계정에 연결합니다.
+Role을 사용자 또는 서비스 계정에 연결한다.
 
 ```mermaid
 graph LR
@@ -323,7 +323,7 @@ roleRef:
 | Role        | 특정 Namespace |
 | ClusterRole | Cluster 전체   |
 
-ClusterRole은 다음과 같은 리소스에 사용됩니다.
+ClusterRole은 다음과 같은 리소스에 사용된다.
 
 * Node
 * PersistentVolume
@@ -333,7 +333,7 @@ ClusterRole은 다음과 같은 리소스에 사용됩니다.
 
 ## 기본 제공 Role
 
-Kubernetes는 기본 Role을 제공합니다.
+Kubernetes는 기본 Role을 제공한다.
 
 | Role          | 설명         |
 | ------------- | ---------- |
@@ -429,7 +429,7 @@ spec:
     image: gcr.io/terrycho-sandbox/pod-reader:v1
 ```
 
-이렇게 하면 Pod 내부에서 Kubernetes API를 호출할 수 있습니다.
+이렇게 하면 Pod 내부에서 Kubernetes API를 호출할 수 있다.
 
 ---
 

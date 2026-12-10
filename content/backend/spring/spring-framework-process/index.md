@@ -2,15 +2,15 @@
 title: "Spring framework home.jsp 구동 과정과 web.xml, servlet-context.xml은 무엇인가?"
 date: 2016-10-16
 tags: [spring, framework, java, process]
-description: "스프링 프레임워크에서 home.jsp가 구동되는 과정 정리. DispatcherServlet의 요청 처리 흐름과 web.xml, servlet-context.xml의 역할을 단계별로 설명합니다."
+description: "스프링 프레임워크에서 home.jsp가 구동되는 과정 정리. DispatcherServlet의 요청 처리 흐름과 web.xml, servlet-context.xml의 역할을 단계별로 설명한다."
 ---
 
 Spring project를 생성하고 바로 실행하면 browser에 home.jsp가 실행된다.\\
 여기서 home.jsp가 구동되는 과정은 아래와 같다.
 ![](/images/spring/spring-process.png)
 
-1. 클라이어트 요청(/, root 페이지 요청)
-2. web.xml에서 dispatcherServlet가 클라이언트 요청을 핸들링
+1. 클라이언트 요청(/, root 페이지 요청)
+2. web.xml에서 dispatcherServlet이 클라이언트 요청을 핸들링
 3. servlet-context.xml에서 해당 클래스의 웹요청을 처리하는 컨트롤러를 사용(HandlerMapping으로 Controller를 검색)
 4. 해당 Controller가 요청을 처리 후, home을 리턴
 5. View에 출력
@@ -75,7 +75,7 @@ Spring project를 생성하고 바로 실행하면 browser에 home.jsp가 실행
 
 #### Spring의 환경 설정 파일
 
-* 현재는 별다른 내용을 작성하지 않았기 때문에 web.xml에서는 root-context.xml을 건너 뛰게 된다.
+* 현재는 별다른 내용을 작성하지 않았기 때문에 web.xml에서는 root-context.xml을 건너뛰게 된다.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"

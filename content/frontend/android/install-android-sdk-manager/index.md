@@ -2,7 +2,7 @@
 title: "[Android] SDK Manager"
 date: 2024-09-07
 tags: [android, sdk]
-description: "안드로이드 SDK Manager 소개와 사용법. SDK 플랫폼·빌드 도구·시스템 이미지를 설치·관리하는 도구의 주요 기능을 정리합니다."
+description: "안드로이드 SDK Manager 소개와 사용법. SDK 플랫폼·빌드 도구·시스템 이미지를 설치·관리하는 도구의 주요 기능을 정리한다."
 ---
 
 ## SDK Manager
@@ -26,17 +26,17 @@ description: "안드로이드 SDK Manager 소개와 사용법. SDK 플랫폼·�
 
 ## Android SDK 설치
 
-1. **Andriod Studio 실행**
+1. **Android Studio 실행**
 2. **More Actions ➡️ SDK Manager**
 3. **Edit**
 4. **SDK Components Setup**
-  1. Andriod SDK
+  1. Android SDK
   2. Android SDK Platform
   3. Android API 34(Version)
 
 ## cmdline tools 설치
 
-1. **Andriod Studio 실행**
+1. **Android Studio 실행**
 2. **More Actions ➡️ SDK Manager**
 3. **SDK Tools**
   1. **Android SDK Command-line Tools**

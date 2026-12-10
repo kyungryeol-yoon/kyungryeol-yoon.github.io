@@ -2,7 +2,7 @@
 title: "[Kubernetes] Install Loki(v3.1.1) Distributed Using Helm Chart"
 date: 2024-06-19
 tags: [kubernetes, promtail, loki, grafana, install, helm]
-description: "Helm 차트로 쿠버네티스에 Loki(v3.1.1) Distributed 모드를 설치하는 방법. 마이크로서비스형 분산 로그 스토리지 배포와 설정을 정리합니다."
+description: "Helm 차트로 쿠버네티스에 Loki(v3.1.1) Distributed 모드를 설치하는 방법. 마이크로서비스형 분산 로그 스토리지 배포와 설정을 정리한다."
 ---
 
 > 💡 [Helm 설치 및 설명 참고](/kubernetes/tools/kubernetes-helm/)
@@ -39,12 +39,12 @@ helm install loki-distributed grafana/loki-distributed --namespace [NAMESPACE NA
     - 레이블은 클라이언트에서 설정한 다음에 Loki에게 Push하면 된다.
   - chunk_target_size를 사용하라고 한다.
     - 기본 1.5MB 사이즈로 모든 청크 크기를 채우도록 하는게 좋다고 한다.
-  - chunk_encoding은 기본값이 gzip인데 snappy를 권고한다고 한다.
+  - chunk_encoding은 기본값이 gzip인데 snappy를 권고한다.
     - 이게 훨씬 더 압축을 푸는데도 빠르고 쿼리 속도도 더 빠르다고 한다.
-  - max_chunk_age는 2h을 권고한다고 한다.
-  - chunk_idle_period은 1h ~ 2h을 권고한다고 한다.
+  - max_chunk_age는 2h를 권고한다.
+  - chunk_idle_period는 1h ~ 2h를 권고한다.
   - RF(Replication factor)를 항상 설정할 것을 권고한다.
-    - 데이티의 손실 가능성을 완화하기 위해 Ingester의 복제 요소를 일반적으로 3개로 설정할 것을 권고하고 있다.
+    - 데이터의 손실 가능성을 완화하기 위해 Ingester의 복제 요소를 일반적으로 3개로 설정할 것을 권고하고 있다.
     - 복제 요소가 데이터 손실을 방지하는 유일한 요소는 아니며, 주요 목적은 롤아웃 및 재시작 중에 쓰기가 중단되지 않도록 하는 것이다.
 
 > 참고
@@ -52,8 +52,8 @@ helm install loki-distributed grafana/loki-distributed --namespace [NAMESPACE NA
 - <https://grafana.com/blog/2021/02/16/the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki/>
 
 - Request Validation, Rate-Limit 에러
-  - 아래의 값으로 설정하면 필히 쓰로틀링이 걸리게 된다. 하여 적절한 값으로 조정이 필요하다.
   - ingestion_rate_mb는 기본값 4이며 ingestion_burst_size_mb는 기본값 6이다.
+  - 기본값 그대로 두면 쓰로틀링이 걸리기 쉬우므로, 아래처럼 적절한 값으로 올려 조정한다.
     - ingestion_rate_mb: 20
     - ingestion_burst_size_mb: 40
 

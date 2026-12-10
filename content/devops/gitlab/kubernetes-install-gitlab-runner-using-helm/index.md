@@ -2,7 +2,7 @@
 title: "[Kubernetes] Install Gitlab Runner Using Helm Chart"
 date: 2021-09-11
 tags: [kubernetes, gitlab, runner]
-description: "Helm 차트로 쿠버네티스에 GitLab Runner를 설치하는 방법. Helm 리포지토리 추가, values 설정, 러너 등록 과정을 정리합니다."
+description: "Helm 차트로 쿠버네티스에 GitLab Runner를 설치하는 방법. Helm 리포지토리 추가, values 설정, 러너 등록 과정을 정리한다."
 ---
 
 > 💡 [Helm 설치 및 설명 참고](/kubernetes/tools/kubernetes-helm/)
@@ -25,7 +25,7 @@ description: "Helm 차트로 쿠버네티스에 GitLab Runner를 설치하는 �
   ```
 
 - `<NAMESPACE>`는 GitLab Runner를 설치하기 원하는 Kubernetes Namespace
-- `<CONFIG_VALUES_FILE>`은 커스텀 설정이 포함된 파일의 경로. Helm Chart를 사용
+- `<CONFIG_VALUES_FILE>`은 커스텀 설정이 포함된 파일의 경로. Helm Chart를 사용하여 GitLab Runner 설정하기를 참고
 
 ## Values 작성
 
@@ -123,7 +123,7 @@ helm install --namespace hello-world gitlab-runner -f values.yaml gitlab/gitlab-
 
 ## Helm Chart를 사용하여 GitLab Runner 업그레이드
 
-- GitLab Runner를 업그레이드하기 전에, GitLab에 Runner를 중지시키고 모든 Job이 끝났는지 확인
+- GitLab Runner를 업그레이드하기 전에, GitLab에서 Runner를 중지시키고 모든 Job이 끝났는지 확인
 - Runner를 중지시키는 것은 완료 시 권한부여 오류 같이 Job에서 발생하는 문제를 방지할 수 있다.
 
 ```bash

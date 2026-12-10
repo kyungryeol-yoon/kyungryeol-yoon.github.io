@@ -2,12 +2,12 @@
 title: "[Kubernetes] kubeadm으로 마스터 노드 고가용성(HA) 클러스터 구축하기(Docker)"
 date: 2021-03-06
 tags: [kubernetes, docker, kubeadm, highavailability, haproxy, keepalived, cluster]
-description: "kubeadm과 Stacked etcd 방식으로 마스터 노드 고가용성(HA) 클러스터를 구축하는 방법. HAProxy+Keepalived VIP 구성과 사전 준비를 정리합니다."
+description: "kubeadm과 Stacked etcd 방식으로 마스터 노드 고가용성(HA) 클러스터를 구축하는 방법. HAProxy+Keepalived VIP 구성과 사전 준비를 정리한다."
 ---
 
 ## 🏗️ 1. 클러스터 구성 및 아키텍처
 
-본 가이드는 마스터 노드 안에 etcd를 함께 배포하는 **Stacked etcd** 방식을 사용합니다.
+본 가이드는 마스터 노드 안에 etcd를 함께 배포하는 **Stacked etcd** 방식을 사용한다.
 
 * **Load Balancer (VIP)**: HAProxy + Keepalived (대표 IP: `192.168.0.100`)
 * **Master Nodes**: 최소 3대 권장 (홀수 구성)
@@ -17,7 +17,7 @@ description: "kubeadm과 Stacked etcd 방식으로 마스터 노드 고가용성
 
 ## ⚙️ 2. 사전 준비 (모든 노드 공통)
 
-모든 노드(마스터, 워커, 로드밸런서)에서 기본적인 시스템 설정을 진행합니다.
+모든 노드(마스터, 워커, 로드밸런서)에서 기본적인 시스템 설정을 진행한다.
 
 ### 2.1 Swap 및 방화벽 설정 🛑
 ```bash
@@ -51,7 +51,7 @@ sudo sysctl --system
 
 ## 📦 3. Docker 설치 및 Cgroup Driver 설정
 
-쿠버네티스와 Docker의 자원 관리 방식(Cgroup)을 일치시키는 것이 매우 중요합니다.
+쿠버네티스와 Docker의 자원 관리 방식(Cgroup)을 일치시키는 것이 매우 중요하다.
 
 ```bash
 # Docker 설치
@@ -78,7 +78,7 @@ sudo systemctl restart docker
 
 ## ⚖️ 4. 로드밸런서(LB) 구성 (LB 노드)
 
-마스터 노드들의 API Server(6443 포트)로 트래픽을 분산해 줄 **HAProxy**를 설정합니다.
+마스터 노드들의 API Server(6443 포트)로 트래픽을 분산해 줄 **HAProxy**를 설정한다.
 
 **`/etc/haproxy/haproxy.cfg` 설정:**
 
@@ -100,9 +100,9 @@ backend k8s-api-nodes
 
 ## 🚩 5. 클러스터 초기화 (첫 번째 마스터)
 
-### ⚠️ [주의] VIP 설정을 절대 빠뜨리지 마세요!
+### ⚠️ [주의] VIP 설정을 절대 빠뜨리지 말자!
 
-고가용성 클러스터의 핵심은 모든 노드가 **로드밸런서의 VIP**를 바라보게 하는 것입니다. `--control-plane-endpoint` 옵션을 **빠뜨리면(누락하면)** HA 구성이 무의미해집니다.
+고가용성 클러스터의 핵심은 모든 노드가 **로드밸런서의 VIP**를 바라보게 하는 것이다. `--control-plane-endpoint` 옵션을 **빠뜨리면(누락하면)** HA 구성이 무의미해진다.
 
 ```bash
 # 첫 번째 마스터에서 실행 (VIP 주소 사용)
@@ -112,7 +112,7 @@ sudo kubeadm init \
   --pod-network-cidr=10.244.0.0/16
 ```
 
-성공 시 화면에 나타나는 `kubeadm join ... --control-plane` 명령어를 복사해 두세요. ✨
+성공 시 화면에 나타나는 `kubeadm join ... --control-plane` 명령어를 복사해 두자. ✨
 
 ---
 
@@ -120,7 +120,7 @@ sudo kubeadm init \
 
 ### 6.1 추가 마스터 노드 (Master 2, 3)
 
-복사해둔 명령어에 `--control-plane` 옵션이 포함되어 있는지 확인 후 실행합니다.
+복사해둔 명령어에 `--control-plane` 옵션이 포함되어 있는지 확인 후 실행한다.
 
 ```bash
 sudo kubeadm join 192.168.0.100:6443 --token <TOKEN> \
@@ -130,7 +130,7 @@ sudo kubeadm join 192.168.0.100:6443 --token <TOKEN> \
 
 ### 6.2 워커 노드 (Worker)
 
-일반 조인 명령어를 실행합니다.
+일반 조인 명령어를 실행한다.
 
 ```bash
 sudo kubeadm join 192.168.0.100:6443 --token <TOKEN> \
@@ -141,16 +141,16 @@ sudo kubeadm join 192.168.0.100:6443 --token <TOKEN> \
 
 ## ✅ 7. 최종 상태 확인
 
-모든 설정이 끝났습니다. 마스터 노드에서 전체 노드 상태를 확인합니다.
+모든 설정이 끝났다. 마스터 노드에서 전체 노드 상태를 확인한다.
 
 ```bash
 kubectl get nodes
 ```
 
-**STATUS**가 모두 `Ready`라면, Docker 기반의 견고한 HA 클러스터 구축이 완료되었습니다! 🎉
+**STATUS**가 모두 `Ready`라면, Docker 기반의 견고한 HA 클러스터 구축이 완료됐다! 🎉
 
 ### 💡 요약 포인트:
 
-1. Docker 설치 후 **Systemd Cgroup Driver** 설정은 필수입니다.
-2. `kubeadm init` 시 **로드밸런서 VIP**를 **빠뜨리지 말아야** 진정한 고가용성이 구현됩니다.
-3. `--upload-certs` 옵션은 마스터 노드 간 인증서 공유를 아주 편하게 해줍니다.
+1. Docker 설치 후 **Systemd Cgroup Driver** 설정은 필수다.
+2. `kubeadm init` 시 **로드밸런서 VIP**를 **빠뜨리지 말아야** 진정한 고가용성이 구현된다.
+3. `--upload-certs` 옵션은 마스터 노드 간 인증서 공유를 아주 편하게 해준다.

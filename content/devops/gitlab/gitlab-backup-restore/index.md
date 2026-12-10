@@ -2,7 +2,7 @@
 title: "[Gitlab] Back up & Restore"
 date: 2025-02-19
 tags: [gitlab, backup, restore, docker]
-description: "GitLab 백업과 복원 방법. tar 백업 파일 생성·경로 변경과 다른 서버로 이전·복원하는 절차를 정리합니다."
+description: "GitLab 백업과 복원 방법. tar 백업 파일 생성·경로 변경과 다른 서버로 이전·복원하는 절차를 정리한다."
 ---
 
 ## Back up
@@ -116,7 +116,7 @@ docker exec -t <container name> gitlab-backup create
 > 참고
 - gitlab 공식 문서 : <https://docs.gitlab.com/administration/backup_restore/backup_archive_process>
 
-### Resotre
+### Restore
 
 - 데이터베이스에 연결된 프로세스를 중지 및 확인
 

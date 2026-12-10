@@ -2,7 +2,7 @@
 title: "[Android] Facebook 로그인 구현하기"
 date: 2017-01-25
 tags: [android, programming, java, facebook, login]
-description: "안드로이드 앱에 Facebook 로그인을 구현하는 방법. AndroidManifest 설정, 로그인 버튼·권한 요청, 사용자 정보 획득과 콜백 처리를 정리합니다."
+description: "안드로이드 앱에 Facebook 로그인을 구현하는 방법. AndroidManifest 설정, 로그인 버튼·권한 요청, 사용자 정보 획득과 콜백 처리를 정리한다."
 ---
 
 ## AndroidManifest.xml
@@ -21,7 +21,7 @@ description: "안드로이드 앱에 Facebook 로그인을 구현하는 방법. 
 
 ## Login 요청 버튼 구현
 
-> 💡 Arrays.asList를 이용하여 권한을 추가로 요청하실 수 있습니다. 일부 권한은 페이스북 앱 리뷰를 통과해야 합니다.
+> 💡 Arrays.asList를 이용하여 권한을 추가로 요청할 수 있다. 일부 권한은 페이스북 앱 리뷰를 통과해야 한다.
 
 ```java
 private void isLoginFacebook() {

@@ -2,31 +2,31 @@
 title: "[Kubernetes] Persistent Volume(PV)과 PVC 완벽 이해 (Kubernetes Storage)"
 date: 2019-02-12
 tags: [kubernetes, storage, pv, pvc, devops, container, cloud]
-description: "Kubernetes Persistent Volume(PV)과 Persistent Volume Claim(PVC)을 통해 컨테이너 스토리지를 관리하는 방법을 정리합니다."
+description: "Kubernetes Persistent Volume(PV)과 Persistent Volume Claim(PVC)을 통해 컨테이너 스토리지를 관리하는 방법을 정리한다."
 ---
 
 ## ☸️ Kubernetes Storage 이해하기
 
-컨테이너 기반 애플리케이션을 운영할 때 가장 많이 발생하는 문제 중 하나는 **데이터 저장(Storage)** 입니다.
+컨테이너 기반 애플리케이션을 운영할 때 가장 많이 발생하는 문제 중 하나는 **데이터 저장**(Storage)이다.
 
-컨테이너는 기본적으로 **Ephemeral Storage(휘발성 스토리지)** 를 사용합니다.
+컨테이너는 기본적으로 **Ephemeral Storage**(휘발성 스토리지)를 사용한다.
 
-즉 컨테이너가 종료되면 데이터도 함께 사라집니다.
+즉 컨테이너가 종료되면 데이터도 함께 사라진다.
 
-예를 들어 다음과 같은 경우 문제가 발생합니다.
+예를 들어 다음과 같은 경우 문제가 발생한다.
 
 - 데이터베이스
 - 로그 파일
 - 업로드 파일
 - 캐시 데이터
 
-이 문제를 해결하기 위해 Kubernetes에서는 **Persistent Volume(PV)** 과 **Persistent Volume Claim(PVC)** 을 제공합니다.
+이 문제를 해결하기 위해 Kubernetes에서는 **Persistent Volume**(PV)과 **Persistent Volume Claim**(PVC)을 제공한다.
 
 ---
 
 ## Kubernetes Storage 구조
 
-Kubernetes 스토리지 구조는 다음과 같이 동작합니다.
+Kubernetes 스토리지 구조는 다음과 같이 동작한다.
 
 ```mermaid
 graph TD
@@ -44,7 +44,7 @@ B --> C
 C --> D
 ```
 
-즉 흐름은 다음과 같습니다.
+즉 흐름은 다음과 같다.
 
 ```
 Storage
@@ -57,9 +57,9 @@ Storage
 
 ## Persistent Volume (PV)
 
-Persistent Volume은 **클러스터에서 사용할 수 있는 스토리지 리소스**입니다.
+Persistent Volume은 **클러스터에서 사용할 수 있는 스토리지 리소스**다.
 
-예를 들어 다음과 같은 스토리지를 사용할 수 있습니다.
+예를 들어 다음과 같은 스토리지를 사용할 수 있다.
 
 * AWS EBS
 * GCP Persistent Disk
@@ -67,7 +67,7 @@ Persistent Volume은 **클러스터에서 사용할 수 있는 스토리지 리�
 * Ceph
 * Local Disk
 
-PV는 **Cluster 관리자가 생성**합니다.
+PV는 **Cluster 관리자가 생성**한다.
 
 ---
 
@@ -83,7 +83,7 @@ A --> B[Persistent Volume]
 B --> C[Kubernetes Cluster]
 ```
 
-PV는 실제 스토리지를 Kubernetes에서 사용할 수 있도록 **추상화한 리소스**입니다.
+PV는 실제 스토리지를 Kubernetes에서 사용할 수 있도록 **추상화한 리소스**다.
 
 ---
 
@@ -118,9 +118,9 @@ spec:
 
 ## Persistent Volume Claim (PVC)
 
-PVC는 **사용자가 요청하는 스토리지 리소스**입니다.
+PVC는 **사용자가 요청하는 스토리지 리소스**다.
 
-Pod는 PV를 직접 사용하는 것이 아니라 **PVC를 통해 스토리지를 요청합니다.**
+Pod는 PV를 직접 사용하는 것이 아니라 **PVC를 통해 스토리지를 요청한다.**
 
 ---
 
@@ -139,7 +139,7 @@ A --> B
 B --> C
 ```
 
-PVC는 다음 정보를 요청합니다.
+PVC는 다음 정보를 요청한다.
 
 * 스토리지 크기
 * access mode
@@ -165,13 +165,13 @@ spec:
       storage: 5Gi
 ```
 
-이 PVC가 생성되면 Kubernetes는 **조건에 맞는 PV를 자동으로 연결합니다.**
+이 PVC가 생성되면 Kubernetes는 **조건에 맞는 PV를 자동으로 연결한다.**
 
 ---
 
 ## Pod에서 PVC 사용
 
-Pod는 Volume을 통해 PVC를 사용합니다.
+Pod는 Volume을 통해 PVC를 사용한다.
 
 ```mermaid
 graph TD
@@ -216,13 +216,13 @@ spec:
       claimName: pvc-example
 ```
 
-이렇게 하면 `/data` 경로에 스토리지가 마운트됩니다.
+이렇게 하면 `/data` 경로에 스토리지가 마운트된다.
 
 ---
 
 ## Access Mode
 
-PV는 여러 접근 방식을 지원합니다.
+PV는 여러 접근 방식을 지원한다.
 
 | Mode          | 설명               |
 | ------------- | ---------------- |
@@ -234,7 +234,7 @@ PV는 여러 접근 방식을 지원합니다.
 
 ## StorageClass
 
-StorageClass는 **동적 스토리지 생성 기능**을 제공합니다.
+StorageClass는 **동적 스토리지 생성 기능**을 제공한다.
 
 기존 방식
 
@@ -270,7 +270,7 @@ B --> C
 C --> D
 ```
 
-즉 스토리지가 **자동으로 프로비저닝**됩니다.
+즉 스토리지가 **자동으로 프로비저닝**된다.
 
 ---
 

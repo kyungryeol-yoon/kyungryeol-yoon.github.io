@@ -2,7 +2,7 @@
 title: "[Kubernetes] Host Network"
 date: 2023-03-02
 tags: [kubernetes, host, network]
-description: "쿠버네티스 hostNetwork 설정 정리. true/false에 따른 파드 네트워크 동작 차이와 노드 IP·포트로 직접 접근하는 방식을 예제로 설명합니다."
+description: "쿠버네티스 hostNetwork 설정 정리. true/false에 따른 파드 네트워크 동작 차이와 노드 IP·포트로 직접 접근하는 방식을 예제로 설명한다."
 ---
 
 ## hostNetwork: false
@@ -61,7 +61,7 @@ spec:
 ```
 
 - hostNetwork를 true로 설정하게되면 Pod가 자신이 배포된 node의 IP를 가지는 것을 확인할 수 있다.
-- host의 Network를 사용하기 때문에 containerPort와 hostPort를 동일하게 설정해야한다. 그렇지않으면 에러가 발생할 것이다
+- host의 Network를 사용하기 때문에 containerPort와 hostPort를 동일하게 설정해야 한다. 그렇지 않으면 에러가 발생한다.
 
 
 ## 해당 옵션을 사용할 시, 고려할 점
@@ -74,12 +74,12 @@ spec:
 ### spec.containers[].ports[].containerPort
 
 - 해당 설정을 명시한다고해서 해당 container의 Port가 open되는 것은 아니다.
-- 해당 옵션을 원하는 Port로 사용하기 위해서는 반드시 해당 container에 원하는 Port를 사용하는 서비스 등이 동작중이여야 한다.
+- 해당 옵션을 원하는 Port로 사용하기 위해서는 반드시 해당 container에 원하는 Port를 사용하는 서비스 등이 동작 중이어야 한다.
 - 즉, container가 자체적으로 Port를 사용하고 있어야한다.
  
 ### spec.containers[].ports[].hostIP
 
-- 아무 IP나 사용하면안되고 Node 중 하나의 IP를 사용하여야한다. 
+- 아무 IP나 사용하면 안 되고 Node 중 하나의 IP를 사용해야 한다. 
  
 ### spec.containers[].ports[].hostPort
 

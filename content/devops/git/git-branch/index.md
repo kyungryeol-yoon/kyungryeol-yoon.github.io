@@ -2,7 +2,7 @@
 title: "[Git] Git Branch"
 date: 2023-07-25
 tags: [git, branch]
-description: "Git 브랜치 기본 사용법. git pull로 원격 저장소를 가져오고 git branch로 브랜치를 생성·확인·전환하는 과정을 예제로 정리합니다."
+description: "Git 브랜치 기본 사용법. git pull로 원격 저장소를 가져오고 git branch로 브랜치를 생성·확인·전환하는 과정을 예제로 정리한다."
 ---
 
 ## **git pull**
@@ -64,7 +64,7 @@ description: "Git 브랜치 기본 사용법. git pull로 원격 저장소를 �
   git push origin "병합한 branch 이름"
   ```
 
-- branch의 변경 사항을 master에서 병합을 했다면 원격 repo에 push, branch의 작업 내용이 반영된 채로 원격 repo에 commit이 된다.
+- branch의 변경 사항을 master에서 병합했다면 원격 repo에 push하면, branch의 작업 내용이 반영된 채로 원격 repo에 commit이 된다.
 
 ## **gitlab Merge Request**
 

@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubectl rollout command"
 date: 2023-09-17
 tags: [kubernetes, kubectl, command, rollout]
-description: "kubectl rollout 명령어로 디플로이먼트의 롤아웃 상태·이력 조회와 롤백을 관리하는 방법. --revision, --watch, undo 등 옵션을 예제로 정리합니다."
+description: "kubectl rollout 명령어로 디플로이먼트의 롤아웃 상태·이력 조회와 롤백을 관리하는 방법. --revision, --watch, undo 등 옵션을 예제로 정리한다."
 ---
 
 ## 기본 구조
@@ -49,7 +49,7 @@ kubectl rollout status deployment/my-deployment
     kubectl rollout status deployment/my-deployment --watch
     ```
 
-- `--timeout`: 대기 시간을 지정한다. 이 시간을 초과하면 명령어가 종료
+- `--timeout`: 대기 시간을 지정. 이 시간을 초과하면 명령어가 종료
     ```bash
     # my-deployment deployment의 rollout이 60초 이내에 완료되지 않으면 명령어가 종료
     kubectl rollout status deployment/my-deployment --timeout=60s

@@ -1,13 +1,13 @@
 ---
 title: "[Redis] Redis 설정 옵션 정리"
 date: 2023-10-01
-description: "Redis 주요 설정 옵션을 redis.conf 기준으로 정리한 개발자 가이드. 설치·방화벽 포트 설정부터 설정 파일 구조와 핵심 옵션까지 실무 관점으로 다룹니다."
+description: "Redis 주요 설정 옵션을 redis.conf 기준으로 정리한 개발자 가이드. 설치·방화벽 포트 설정부터 설정 파일 구조와 핵심 옵션까지 실무 관점으로 다룬다."
 tags: [redis, database, configuration]
 ---
 
 ## 🧰 설치 및 기본 서버 준비
 
-아래는 기본적인 설치 및 방화벽 포트 설정 예시입니다.
+아래는 기본적인 설치 및 방화벽 포트 설정 예시다.
 
 ```bash
 #!/bin/bash
@@ -32,13 +32,13 @@ systemctl status redis
 netstat -lntp | grep 6379
 ```
 
-위 예시는 **Firewalld 환경에서 Redis 포트(6379)을 열고 서비스로 등록**하는 방법입니다.
+위 예시는 **Firewalld 환경에서 Redis 포트(6379)를 열고 서비스로 등록**하는 방법이다.
 
 ---
 
 ## 🧾 redis.conf 구성 구조
 
-Redis 설정 파일(`/etc/redis.conf`)은 대부분의 옵션이 다음 형식으로 되어 있습니다.
+Redis 설정 파일(`/etc/redis.conf`)은 대부분의 옵션이 다음 형식으로 되어 있다.
 
 ```
 keyword arg1 arg2 ... argN
@@ -50,7 +50,7 @@ keyword arg1 arg2 ... argN
 requirepass "hello world"
 ```
 
-이와 같이 `keyword + 값` 형태로 옵션을 정의합니다.
+이와 같이 `keyword + 값` 형태로 옵션을 정의한다.
 
 ---
 
@@ -65,32 +65,30 @@ requirepass "hello world"
 | `logfile`        | 로그 출력 파일 지정                                     |
 | `syslog-enabled` | Syslog 사용 여부                                    |
 
-기본 값은 대부분 운영자 환경에 맞게 구성되어 있지 않으므로 상황에 따라 조정할 수 있습니다.
+기본 값은 대부분 운영자 환경에 맞게 구성되어 있지 않으므로 상황에 따라 조정할 수 있다.
 
 ---
 
 ## 🧠 메모리 관련 옵션
 
-Redis는 메모리 관리가 중요합니다. 대표적인 메모리 옵션은 다음과 같습니다:
+Redis는 메모리 관리가 중요하다. 대표적인 메모리 옵션은 다음과 같다:
 
 | 옵션                 | 설명                                              |
 | ------------------ | ----------------------------------------------- |
 | `maxmemory`        | Redis 인스턴스가 사용할 최대 메모리                          |
 | `maxmemory-policy` | 메모리 초과 시 처리 방식 (`noeviction`, `allkeys-lru`, 등) |
 
-예:
+예를 들어 다음 설정은 메모리 한도를 넘어가면 에러를 반환한다.
 
 ```
 maxmemory-policy noeviction
 ```
 
-는 메모리 한도를 넘어가면 에러를 반환합니다.
-
 ---
 
 ## 🗄️ 스냅샷 & 데이터 저장
 
-Redis는 RDB 스냅샷 방식을 지원합니다.
+Redis는 RDB 스냅샷 방식을 지원한다.
 
 | 옵션           | 설명          |
 | ------------ | ----------- |
@@ -98,13 +96,13 @@ Redis는 RDB 스냅샷 방식을 지원합니다.
 | `dir`        | 덤프 저장 디렉터리  |
 | `save`       | 자동 백업 주기 설정 |
 
-스냅샷은 Redis가 실행 중인 데이터를 지정 주기마다 디스크에 저장합니다.
+스냅샷은 Redis가 실행 중인 데이터를 지정 주기마다 디스크에 저장한다.
 
 ---
 
 ## 📡 네트워크 설정
 
-Redis 서버가 외부에서 접근 가능하게 설정하려면 다음 옵션들을 주의해야 합니다.
+Redis 서버가 외부에서 접근 가능하게 설정하려면 다음 옵션들을 주의해야 한다.
 
 | 옵션               | 설명                |
 | ---------------- | ----------------- |
@@ -121,7 +119,7 @@ port 6379
 protected-mode yes
 ```
 
-Redis를 외부에서 안전하게 노출하기 위해서는 **bind와 protected-mode 옵션을 함께 설정**하는 것이 좋습니다.
+Redis를 외부에서 안전하게 노출하기 위해서는 **bind와 protected-mode 옵션을 함께 설정**하는 것이 좋다.
 
 ---
 
@@ -132,13 +130,13 @@ Redis를 외부에서 안전하게 노출하기 위해서는 **bind와 protected
 | `replicaof`  | Redis replication(복제) 설정 |
 | `masterauth` | 복제 시 마스터 인증 비밀번호      |
 
-Replica 서버가 Master와 연결을 유지하고 복제하기 위해 필요한 옵션입니다.
+Replica 서버가 Master와 연결을 유지하고 복제하기 위해 필요한 옵션이다.
 
 ---
 
 ## 📊 CLI 연결 예시
 
-Redis CLI를 통해 접속할 때는 다음 명령을 사용할 수 있습니다.
+Redis CLI를 통해 접속할 때는 다음 명령을 사용할 수 있다.
 
 ```bash
 redis-cli -h [접속IP] -p [포트] -a [비밀번호]
@@ -150,7 +148,7 @@ redis-cli -h [접속IP] -p [포트] -a [비밀번호]
 redis-cli -h 192.168.0.150 -p 6379 -a "yourpass"
 ```
 
-기본적인 키/값 조작도 아래와 같이 수행할 수 있습니다.
+기본적인 키/값 조작도 아래와 같이 수행할 수 있다.
 
 ```bash
 redis-cli set mykey "hello"
@@ -163,7 +161,7 @@ redis-cli flushall
 
 ## 📌 핵심 정리
 
-Redis 설정은 크게 다음 영역으로 나눌 수 있습니다.
+Redis 설정은 크게 다음 영역으로 나눌 수 있다.
 
 1. 🔧 서비스 설치 및 방화벽 설정
 2. 🛠 일반 옵션 (로그, 비밀번호)

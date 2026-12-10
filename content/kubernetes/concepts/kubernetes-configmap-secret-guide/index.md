@@ -2,34 +2,34 @@
 title: "[Kubernetes] ConfigMap과 Secret 완벽 이해 (환경변수, 설정 관리)"
 date: 2019-02-11
 tags: [kubernetes, configmap, secret, devops, configuration, container]
-description: "Kubernetes ConfigMap과 Secret을 이용한 설정 관리 방법을 정리합니다. 환경 변수, 파일 마운트 방식과 보안 설정까지 Kubernetes 설정 관리 구조를 이해합니다."
+description: "Kubernetes ConfigMap과 Secret을 이용한 설정 관리 방법을 정리한다. 환경 변수, 파일 마운트 방식과 보안 설정까지 Kubernetes 설정 관리 구조를 이해한다."
 ---
 
 ## ☸️ Kubernetes ConfigMap & Secret 이해하기
 
 컨테이너 기반 애플리케이션을 운영하다 보면  
-애플리케이션 코드와 **설정**(Configuration)을 분리해야 하는 상황이 자주 발생합니다.
+애플리케이션 코드와 **설정**(Configuration)을 분리해야 하는 상황이 자주 발생한다.
 
-예를 들어 다음과 같은 설정들이 있습니다.
+예를 들어 다음과 같은 설정들이 있다.
 
 - 데이터베이스 주소
 - API Endpoint
 - 환경 변수
 - 인증 키
 
-이러한 설정을 이미지에 포함시키면 문제가 발생합니다.
+이러한 설정을 이미지에 포함시키면 문제가 발생한다.
 
 - 환경별 설정 관리 어려움
 - 이미지 재빌드 필요
 - 보안 문제 발생
 
-Kubernetes에서는 이 문제를 해결하기 위해 **ConfigMap**과 **Secret**을 제공합니다.
+Kubernetes에서는 이 문제를 해결하기 위해 **ConfigMap**과 **Secret**을 제공한다.
 
 ---
 
 ## Kubernetes 설정 관리 구조
 
-ConfigMap과 Secret은 **Pod 외부에서 설정을 관리하는 리소스**입니다.
+ConfigMap과 Secret은 **Pod 외부에서 설정을 관리하는 리소스**다.
 
 ```mermaid
 graph TD
@@ -41,13 +41,13 @@ A --> C[Pod]
 B --> C
 ```
 
-Pod는 실행될 때 ConfigMap과 Secret 값을 **주입받아 사용**합니다.
+Pod는 실행될 때 ConfigMap과 Secret 값을 **주입받아 사용**한다.
 
 ---
 
 ## ConfigMap
 
-ConfigMap은 **일반적인 설정 데이터를 저장하는 Kubernetes 리소스**입니다.
+ConfigMap은 **일반적인 설정 데이터를 저장하는 Kubernetes 리소스**다.
 
 예를 들어
 
@@ -55,7 +55,7 @@ ConfigMap은 **일반적인 설정 데이터를 저장하는 Kubernetes 리소�
 * 설정 파일
 * application.yml
 
-등을 저장할 수 있습니다.
+등을 저장할 수 있다.
 
 ---
 
@@ -87,7 +87,7 @@ data:
 
 ## ConfigMap 사용 방법
 
-ConfigMap은 Pod에서 다음 방식으로 사용할 수 있습니다.
+ConfigMap은 Pod에서 다음 방식으로 사용할 수 있다.
 
 * 환경 변수
 * 파일 마운트
@@ -115,7 +115,7 @@ spec:
           key: APP_ENV
 ```
 
-Pod 실행 시 다음 환경 변수가 생성됩니다.
+Pod 실행 시 다음 환경 변수가 생성된다.
 
 ```
 APP_ENV=production
@@ -125,7 +125,7 @@ APP_ENV=production
 
 ## ConfigMap 파일 마운트
 
-ConfigMap을 **파일 형태로 마운트**할 수도 있습니다.
+ConfigMap을 **파일 형태로 마운트**할 수도 있다.
 
 ```mermaid
 graph TD
@@ -150,7 +150,7 @@ volumes:
 
 ## Secret
 
-Secret은 **민감한 정보를 저장하는 Kubernetes 리소스**입니다.
+Secret은 **민감한 정보를 저장하는 Kubernetes 리소스**다.
 
 대표적인 예
 
@@ -184,7 +184,7 @@ kubectl create secret generic db-secret \
 
 ### YAML 방식
 
-Secret은 **Base64 인코딩**을 사용합니다.
+Secret은 **Base64 인코딩**을 사용한다.
 
 예시
 
@@ -216,7 +216,7 @@ data:
 
 ## Secret 사용 방법
 
-Secret도 ConfigMap과 동일하게 Pod에 주입할 수 있습니다.
+Secret도 ConfigMap과 동일하게 Pod에 주입할 수 있다.
 
 ```yaml
 env:
@@ -232,7 +232,7 @@ env:
 
 ## Secret 파일 마운트
 
-Secret을 파일 형태로도 사용할 수 있습니다.
+Secret을 파일 형태로도 사용할 수 있다.
 
 ```mermaid
 graph TD
@@ -253,7 +253,7 @@ B --> C[Pod Container]
 
 ## Kubernetes 설정 관리 흐름
 
-전체 구조는 다음과 같습니다.
+전체 구조는 다음과 같다.
 
 ```mermaid
 graph TD
@@ -267,7 +267,7 @@ B --> C
 C --> D[Application]
 ```
 
-즉 애플리케이션은 **Pod 환경 변수나 파일을 통해 설정을 읽습니다.**
+즉 애플리케이션은 **Pod 환경 변수나 파일을 통해 설정을 읽는다.**
 
 ---
 

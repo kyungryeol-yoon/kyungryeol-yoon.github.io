@@ -2,7 +2,7 @@
 title: "[Spring] Spring Security, JWT, 인증, 인가"
 date: 2022-06-05
 tags: [spring, security, jwt]
-description: "스프링 시큐리티 기반으로 JWT를 사용해 인증·인가를 구현하는 방법. SecurityConfig, UserAccount 등 핵심 클래스 구성과 토큰 처리 흐름을 정리합니다."
+description: "스프링 시큐리티 기반으로 JWT를 사용해 인증·인가를 구현하는 방법. SecurityConfig, UserAccount 등 핵심 클래스 구성과 토큰 처리 흐름을 정리한다."
 ---
 
 ## **Spring Security, JWT, 인증, 인가**
@@ -12,8 +12,8 @@ description: "스프링 시큐리티 기반으로 JWT를 사용해 인증·인�
   - SecurityConfig : Spring Security관련 설정
   - UserAccount : Spring Security에서 인증 요소(principal)로 사용되는 객체. Userdetails를 상속받고 Account의 정보를 갖는다.
   - PrincipalDetailService : 인증 시, DB에서 Account를 찾고 UserAccount로 반환하는 loadUserByUsername Method를 갖는다.
-  - JwtAutienticationFilter : jwt를 사용해서 인증 처리
-  - JwtAutiorizationFilter : jwt를 사용해서 인가 처리
+  - JwtAuthenticationFilter : jwt를 사용해서 인증 처리
+  - JwtAuthorizationFilter : jwt를 사용해서 인가 처리
 
 ### **SecurityConfig**
 
@@ -87,9 +87,9 @@ http
       .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
 ```
 
-- **csrf.disable()** : API를 작성하는데 프런트가 정해져있지 않기 때문에 csrf설정은 우선 꺼놓는다.
-- **formLogin.disable()** : formLogin 대신 Jwt를 사용하기 때문에 disable로 설정 
-- **httpBasic.disable()** : httpBasic 방식 대신 Jwt를 사용하기 때문에 disable로 설정
+- **csrf.disable()** : API를 작성하는데 프런트가 정해져 있지 않기 때문에 csrf 설정은 우선 꺼놓는다.
+- **formLogin.disable()** : formLogin 대신 Jwt를 사용하기 때문에 disable로 설정한다.
+- **httpBasic.disable()** : httpBasic 방식 대신 Jwt를 사용하기 때문에 disable로 설정한다.
 - **SessionCreationPolicy.STATELESS** : Jwt를 사용하기 때문에 session을 stateless로 설정한다. stateless로 설정 시 Spring Security는 세션을 사용하지 않는다.
 
 #### **추가 필터**
@@ -118,8 +118,8 @@ public CorsFilter corsFilter() {
 ```
 
 - cors관련 설정을 포함한 필터.
-- 기본적으로 서버 또는 지정된 특정 도메인의 요청만 허용하지만 프런트가 정해져있지 않기 때문에 모든 도메인을 허용하는 방식으로 설정.
-  - **setAllowCredentials** : 내 서버가 응답을 할 때 json을 자바스크립트에서 처리할수 있게 할지를 설정
+- 기본적으로 서버 또는 지정된 특정 도메인의 요청만 허용하지만 프런트가 정해져 있지 않기 때문에 모든 도메인을 허용하는 방식으로 설정.
+  - **setAllowCredentials** : 내 서버가 응답을 할 때 json을 자바스크립트에서 처리할 수 있게 할지를 설정
   - **addAllowedOriginPattern** : 허용할 도메인 목록
   - **addAllowedHeader** : 허용할 헤더 목록
   - **addAllowedMethod** : 허용할 Method(GET, PUT, 등) 목록
@@ -143,8 +143,8 @@ http
 ```
 
 - **authorizationRequest** : 요청에 따른 인가 설정
-  - 기본적으로 모든 uri은 ROLE_USER의 권한만 허용
-  - 홈페이지와 로그인, 스웨거 관련 uri은 모두 허용
+  - 기본적으로 모든 uri는 ROLE_USER의 권한만 허용
+  - 홈페이지와 로그인, 스웨거 관련 uri는 모두 허용
   - **configure(WebSecurity web)** : HttpSecurity에서 설정하지 않은 정적리소스와 HTML 등에 관한 권한을 설정한다.
     - **web.ignoring().requestMathers(PathRequest.toStaticResources().atCommonLocations())**
       - static 리소스의 자원을 Security에서 제외(Security에서 걸러지지 않고 접근 가능)
@@ -160,7 +160,7 @@ public void configure(WebSecurity web) throws Exception {
 }
 ```
 
-- WebSecurityConfigurerAdepter를 상속받은 SecurityConfigure 외에서 AuthenticationManager를 사용하려면 authenticationManagerBean()을 오버라이드 해서 @Bean으로 직접 등록해야 한다.
+- WebSecurityConfigurerAdapter를 상속받은 SecurityConfigure 외에서 AuthenticationManager를 사용하려면 authenticationManagerBean()을 오버라이드 해서 @Bean으로 직접 등록해야 한다.
 
 ## **UserDetails, UserDetailsService**
 
@@ -223,10 +223,10 @@ public class UserAccount implements UserDetails {
 - UserDetails를 상속받는다.
 - 회원 계정 엔티티인 Account를 필드로 갖는다.
 - **getAuthorities()** : account의 Role에 저장된 권한 정보를 authorities에 담고 반환한다.
-- **isAccountNonExpired()** : 계정이 만료되지 않았는지를 리턴(true => 만료되지 않음을 의미)
-- **isAccountNonLocked()** : 계정이 잠겨있는지를 리턴(true => 잠겨있지 않음을 의미)
-- **isCredentialNonExpired()** : 계정의 패스워드가 만료되어있는지 를 리턴(true => 만료되지 않음을 의미)
-- **isEnabled()** : 계정이 사용 가능한지를 리턴
+- **isAccountNonExpired()** : 계정이 만료되지 않았는지를 리턴한다(true => 만료되지 않음을 의미)
+- **isAccountNonLocked()** : 계정이 잠겨 있는지를 리턴한다(true => 잠겨 있지 않음을 의미)
+- **isCredentialNonExpired()** : 계정의 패스워드가 만료되어 있는지를 리턴한다(true => 만료되지 않음을 의미)
+- **isEnabled()** : 계정이 사용 가능한지를 리턴한다.
 
 ### **PrincipalDetailService**
 
@@ -259,7 +259,7 @@ public UserDetails loadUserByUsername(String username) throws UsernameNotFoundEx
 }
 ```
 
-- Spring Security에서 AutenticationManager가 authenticate()를 통해서 인증을 할 때, 지정된 repository에서 인증 대상 객체를 찾아서  Principal 형태로 반환
+- Spring Security에서 AuthenticationManager가 authenticate()를 통해서 인증을 할 때, 지정된 repository에서 인증 대상 객체를 찾아서  Principal 형태로 반환한다.
 
 #### **AccountRepository**
 
@@ -319,9 +319,9 @@ public String createAuthJwtToken(UserAccount userAccount) {
 }
 ```
 
-- userAccount를 받아서 JwtToken을 생성하고 반환.
+- userAccount를 받아서 JwtToken을 생성하고 반환한다.
 - Account의 id(엔티티의 id)와 username(로그인 시 id로 사용됨)을  HMAC512 알고리즘으로 암호화한다.
-- 만료시간은 현재 시간으로부터 JwtProperties(Jwt관련 설정 정보를 모아놓은 클래스)에 정의된 EXPIRATION_TIME까지로 설정
+- 만료시간은 현재 시간으로부터 JwtProperties(Jwt관련 설정 정보를 모아놓은 클래스)에 정의된 EXPIRATION_TIME까지로 설정한다.
 
 > 💡 만료시간은 밀리 세컨드로 설정됨
 
@@ -336,7 +336,7 @@ public String decodeJwtToken(String jwtToken, String secretKey, String claim) {
 }
 ```
 
-- JwtToken을 받으면 secretKey를 사용해서 지정된 claim을 반환한다
+- JwtToken을 받으면 secretKey를 사용해서 지정된 claim을 반환한다.
 
 #### **extractBearer**
 
@@ -347,7 +347,7 @@ public String extractBearer(String jwtHeader) {
 }
 ```
 
-- Authentication 해더의 Jwt Token은 앞에 "Bearer "가 붙기 때문에 "Bearer "를 제거하고 뒤의 순수한 Jwt Token만을 추출한다.
+- Authentication 헤더의 Jwt Token은 앞에 "Bearer "가 붙기 때문에 "Bearer "를 제거하고 뒤의 순수한 Jwt Token만을 추출한다.
 
 #### **JwtProperties**
 
@@ -397,7 +397,7 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
 }
 ```
 
-- JWT로 인증을 하기 위한 클래스
+- JWT로 인증을 하기 위한 클래스다.
 - Spring Security 로그인 시 인증을 담당하는 UsernamePasswordAuthenticationFilter를 상속받는다.
 
 > 💡 Spring Bean으로 등록하지 않는 이유는 해당 클래스가 AuthenticationManager를 의존성 주입받는데 해당 클래스를 사용하는 SecurityConfig에서 AuthenticationManager를 빈으로 등록하기 때문에 순환 참조가 발생하기 때문이다.
@@ -420,9 +420,9 @@ public Authentication attemptAuthentication(HttpServletRequest request, HttpServ
 }
 ```
 
-- 로그인 시 인증을 위해 실행되는 Method
+- 로그인 시 인증을 위해 실행되는 Method다.
 - 오버라이드 해서 Json으로 들어오는 id와 password로 인증을 하도록 변경한다.
-- 반환 값은 인증된 Authentication 객체이다.
+- 반환 값은 인증된 Authentication 객체다.
 
 #### **successfulAuthentication**
 
@@ -438,7 +438,7 @@ protected void successfulAuthentication(HttpServletRequest request, HttpServletR
 }
 ```
 
-- 인증에 성공할 시 실행되는 Method
+- 인증에 성공할 시 실행되는 Method다.
 - 인증에 성공할 시 인증된 Account의 정보를 통해 JWT Token을 만들고 헤더(Authentication 헤더)에 포함시킨다.
 
 #### **JwtAuthorizationFilter**
@@ -484,7 +484,7 @@ public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
 }
 ```
 
-- JWT로 인가를 하기 위한 클래스
+- JWT로 인가를 하기 위한 클래스다.
 - 헤더를 통한 인증 시 적용되는 BasicAuthenticationFilter를 상속받는다.
 - BasicAuthenticationFilter는 AuthenticationManager를 사용하기 때문에 super를 사용해서 주입해준다.
 
@@ -518,6 +518,6 @@ protected void doFilterInternal(HttpServletRequest request, HttpServletResponse 
 }
 ```
 
-- 필터 적용 시 실행되는 Method.
-- 헤더에 담겨있는 JWT Token을 디코딩해서 얻은 username값이 올바른지 판단하고 username으로 DB에서 Account를 찾아온다.
+- 필터 적용 시 실행되는 Method다.
+- 헤더에 담겨 있는 JWT Token을 디코딩해서 얻은 username값이 올바른지 판단하고 username으로 DB에서 Account를 찾아온다.
 - 찾아진 Account로 만든 Authentication 객체를 SecurityContextHolder에 넣어서 인가를 처리한다.

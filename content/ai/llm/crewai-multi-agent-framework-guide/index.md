@@ -2,19 +2,19 @@
 title: "[AI] 🤝 CrewAI: 멀티 에이전트 AI 협업 프레임워크 완벽 가이드"
 date: 2025-08-21
 tags: [crewai, llm, ai-agent, multi-agent, python, openai, langchain, ai-framework]
-description: "CrewAI는 여러 AI Agent가 역할을 분담하고 협력하는 멀티 에이전트 프레임워크입니다. Agent·Task·Tool·Crew 구성요소부터 Sequential/Hierarchical 프로세스, 메모리 시스템, Python 코드 예제까지 실무 기준으로 정리했습니다."
+description: "CrewAI는 여러 AI Agent가 역할을 분담하고 협력하는 멀티 에이전트 프레임워크다. Agent·Task·Tool·Crew 구성요소부터 Sequential/Hierarchical 프로세스, 메모리 시스템, Python 코드 예제까지 실무에서 바로 쓸 수 있는 기준으로 정리했다."
 ---
 
-**CrewAI**는 여러 AI Agent가 인간 팀처럼 역할을 나누고 협력하여 복잡한 작업을 처리하는 멀티 에이전트 오케스트레이션 프레임워크입니다.
-단일 LLM 호출로는 해결하기 어려운 리서치·작성·분석·코딩 등 다단계 작업을 Agent 팀이 분업하여 처리합니다.
-이 글에서는 핵심 구성요소, 프로세스 유형, 메모리 시스템, Python 코드 예제를 실무 기준으로 정리합니다.
+**CrewAI**는 여러 AI Agent가 인간 팀처럼 역할을 나누고 협력하여 복잡한 작업을 처리하는 멀티 에이전트 오케스트레이션 프레임워크다.
+단일 LLM 호출로는 해결하기 어려운 리서치·작성·분석·코딩 등 다단계 작업을 Agent 팀이 분업하여 처리한다.
+이 글에서는 핵심 구성요소, 프로세스 유형, 메모리 시스템, Python 코드 예제를 실무 기준으로 정리한다.
 
 ---
 
 ## 🤝 CrewAI란?
 
-CrewAI는 **역할 기반 AI Agent 협업 플랫폼**입니다.
-각 Agent는 특정 전문 역할(리서처, 작가, 분석가 등)을 부여받고, 독립적으로 작업을 수행하거나 다른 Agent에게 위임하면서 팀 목표를 달성합니다.
+CrewAI는 **역할 기반 AI Agent 협업 플랫폼**이다.
+각 Agent는 특정 전문 역할(리서처, 작가, 분석가 등)을 부여받고, 독립적으로 작업을 수행하거나 다른 Agent에게 위임하면서 팀 목표를 달성한다.
 
 ```text
 사용자 입력 (목표)
@@ -40,7 +40,7 @@ Agent A    Agent B    Agent C
 
 ### Agent — 자율 작업 단위
 
-Agent는 특정 역할과 목표를 가진 자율적 AI 소프트웨어입니다.
+Agent는 특정 역할과 목표를 가진 자율적 AI 소프트웨어다.
 
 | 파라미터 | 설명 |
 |----------|------|
@@ -56,7 +56,7 @@ Agent는 특정 역할과 목표를 가진 자율적 AI 소프트웨어입니다
 
 ### Task — 구체적 작업 단위
 
-Agent가 수행할 명확한 과제를 정의합니다.
+Agent가 수행할 명확한 과제를 정의한다.
 
 | 파라미터 | 설명 |
 |----------|------|
@@ -69,7 +69,7 @@ Agent가 수행할 명확한 과제를 정의합니다.
 
 ### Tool — Agent의 외부 능력
 
-Agent가 실제 데이터를 수집하거나 외부 서비스와 상호작용하는 함수입니다.
+Agent가 실제 데이터를 수집하거나 외부 서비스와 상호작용하는 함수다.
 
 ```python
 from crewai_tools import SerperDevTool, ScrapeWebsiteTool, WebsiteSearchTool
@@ -88,7 +88,7 @@ rag_tool    = WebsiteSearchTool()  # 웹 콘텐츠 RAG 검색
 
 ### Crew — 최상위 오케스트레이터
 
-Agent와 Task를 모아서 실행 계획을 관리하는 최상위 구조입니다.
+Agent와 Task를 모아서 실행 계획을 관리하는 최상위 구조다.
 
 ---
 
@@ -110,7 +110,7 @@ SERPER_API_KEY=...             # SerperDevTool 사용 시 필요
 
 ## 🚀 빠른 시작: 블로그 글 자동 작성 에이전트
 
-리서처 Agent가 주제를 조사하고, 에디터 Agent가 블로그 글을 작성하는 2인 팀 예제입니다.
+리서처 Agent가 주제를 조사하고, 에디터 Agent가 블로그 글을 작성하는 2인 팀 예제다.
 
 ```python
 import os
@@ -177,8 +177,8 @@ print(result.raw)
 
 ### Sequential (순차 처리)
 
-작업 목록 순서대로 실행하며, 앞 Task의 출력이 다음 Task의 컨텍스트가 됩니다.
-가장 단순하고 예측 가능한 흐름입니다.
+작업 목록 순서대로 실행하며, 앞 Task의 출력이 다음 Task의 컨텍스트가 된다.
+가장 단순하고 예측 가능한 흐름이다.
 
 ```python
 crew = Crew(
@@ -195,8 +195,8 @@ research_task → writing_task → review_task
 
 ### Hierarchical (계층 처리)
 
-매니저 Agent가 자동 생성되어 작업을 하위 Agent에게 위임하고 결과를 검수합니다.
-복잡하고 동적인 워크플로에 적합합니다.
+매니저 Agent가 자동 생성되어 작업을 하위 Agent에게 위임하고 결과를 검수한다.
+복잡하고 동적인 워크플로에 적합하다.
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -220,8 +220,8 @@ Manager Agent (자동 생성)
 
 ## 🧠 메모리 시스템
 
-CrewAI v1.10+ 에서는 통합 메모리 시스템을 제공합니다.
-Agent가 이전 실행 맥락을 기억하고 중복 작업을 줄일 수 있습니다.
+CrewAI v1.10+ 에서는 통합 메모리 시스템을 제공한다.
+Agent가 이전 실행 맥락을 기억하고 중복 작업을 줄일 수 있다.
 
 | 메모리 유형 | 범위 | 설명 |
 |------------|------|------|
@@ -248,7 +248,7 @@ crew = Crew(
 
 ## 🔧 커스텀 Tool 구현
 
-`@tool` 데코레이터로 Python 함수를 Agent가 사용할 수 있는 도구로 등록합니다.
+`@tool` 데코레이터로 Python 함수를 Agent가 사용할 수 있는 도구로 등록한다.
 
 ```python
 from crewai.tools import tool
@@ -270,13 +270,13 @@ def search_naver_news(query: str) -> str:
     return "\n".join(item["link"] for item in items)
 ```
 
-> **Tip**: docstring이 Tool의 설명으로 사용됩니다. Agent가 언제 이 Tool을 써야 하는지 명확히 작성하면 호출 정확도가 높아집니다.
+> **Tip**: docstring이 Tool의 설명으로 사용된다. Agent가 언제 이 Tool을 써야 하는지 명확히 작성하면 호출 정확도가 높아진다.
 
 ---
 
 ## 📋 YAML 설정 방식 (대규모 프로젝트 권장)
 
-Agent와 Task 정의를 YAML 파일로 분리하면 코드와 설정을 분리하여 관리하기 쉽습니다.
+Agent와 Task 정의를 YAML 파일로 분리하면 코드와 설정을 분리하여 관리하기 쉽다.
 
 **`config/agents.yaml`:**
 
@@ -348,7 +348,7 @@ class BlogCrew:
 
 ## 🏗️ 실전 예제: 뉴스 리서치 멀티 에이전트
 
-검색 → 내용 추출 → 요약 응답을 3개 Agent가 분담하는 파이프라인입니다.
+검색 → 내용 추출 → 요약 응답을 3개 Agent가 분담하는 파이프라인이다.
 
 ```python
 from crewai import Agent, Task, Crew, Process
@@ -422,12 +422,12 @@ print(result.raw)
 
 ### Q. CrewAI와 LangChain의 차이는?
 
-LangChain은 LLM 체이닝과 도구 통합을 위한 범용 라이브러리입니다.
-CrewAI는 멀티 에이전트 협업 오케스트레이션에 특화되어 있으며, LangChain 위에서 동작할 수 있습니다.
+LangChain은 LLM 체이닝과 도구 통합을 위한 범용 라이브러리다.
+CrewAI는 멀티 에이전트 협업 오케스트레이션에 특화되어 있으며, LangChain 위에서 동작할 수 있다.
 
 ### Q. OpenAI 외에 다른 LLM을 사용할 수 있나요?
 
-네, `llm` 파라미터로 Anthropic Claude, Google Gemini, Ollama(로컬 LLM) 등을 지정할 수 있습니다.
+`llm` 파라미터로 Anthropic Claude, Google Gemini, Ollama(로컬 LLM) 등을 지정할 수 있다.
 
 ```python
 from langchain_anthropic import ChatAnthropic
@@ -442,7 +442,7 @@ agent = Agent(
 
 ### Q. Sequential과 Hierarchical 중 어떤 걸 써야 하나요?
 
-단계별 흐름이 명확하고 예측 가능하면 **Sequential**, 작업의 복잡도가 높고 동적 위임이 필요하면 **Hierarchical**을 선택하세요.
+단계별 흐름이 명확하고 예측 가능하면 **Sequential**, 작업의 복잡도가 높고 동적 위임이 필요하면 **Hierarchical**을 선택하자.
 
 ---
 

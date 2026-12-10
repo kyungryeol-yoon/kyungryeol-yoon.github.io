@@ -2,12 +2,12 @@
 title: "[InfluxDB] InfluxDB"
 date: 2024-01-25
 tags: [database, influxdb]
-description: "시계열 데이터베이스(TSDB)인 InfluxDB의 개념과 핵심 기능인 Continuous Query, Retention Policy 설정 방법을 정리합니다. 데이터 보존 정책(RP) 관리 및 InfluxDB 설정 파일 운영 가이드를 제공합니다."
+description: "시계열 데이터베이스(TSDB)인 InfluxDB의 개념과 핵심 기능인 Continuous Query, Retention Policy 설정 방법을 정리한다. 데이터 보존 정책(RP) 관리 및 InfluxDB 설정 파일 운영 가이드를 제공한다."
 ---
 
 ## InfluxDB란?
-- Influx DB란 많은 쓰기 작업과 쿼리 부하를 처리하기 위해 **2013년에 Go 언어로 개발된 오픈소스 Time Series Database**(시계열 데이터베이스)로써 Tick Stack(Telegraf + InfluxDB + Chronograf + Kapacitor)의 필수 컴포넌트 중 하나이다.
-- Influx DB는 많은 TSDB들(Prometheus, TimescaleDB, Graphite, 등) 중에서 가장 유명하고, 많이 사용되는 데이터베이스이다.
+- Influx DB란 많은 쓰기 작업과 쿼리 부하를 처리하기 위해 **2013년에 Go 언어로 개발된 오픈소스 Time Series Database**(시계열 데이터베이스)로써 Tick Stack(Telegraf + InfluxDB + Chronograf + Kapacitor)의 필수 컴포넌트 중 하나다.
+- Influx DB는 많은 TSDB들(Prometheus, TimescaleDB, Graphite, 등) 중에서 가장 유명하고, 많이 사용되는 데이터베이스다.
 - Influx DB는 Distributed, Scale horizontally하게 설계되어 새로운 노드만 추가하면 손쉽게 scale-out할 수 있으며, Restful API를 제공하고 있어 API 통신이 가능하다.
 
 - TICK Stack이란 InfluxData에서 나온 4가지 오픈소스 컴포넌트들을 기반으로 구축한 시스템이다.
@@ -25,9 +25,9 @@ description: "시계열 데이터베이스(TSDB)인 InfluxDB의 개념과 핵심
   - **InfluxDB v1** : <https://docs.influxdata.com/influxdb/v1/concepts/glossary/>
   - **InfluxDB v2** : <https://docs.influxdata.com/influxdb/v2/reference/glossary/>
 
-### InfluxDB는 2가지 핵심 기능
+### InfluxDB의 2가지 핵심 기능
 - **Continuous Query(Task)** : 일정 주기마다 데이터를 처리하여 새롭게 저장하는 기능
-  - InfluxDB의 핵심 목적은 시간에 따른 데이터(시계열 데이터)의 처리이다.
+  - InfluxDB의 핵심 목적은 시간에 따른 데이터(시계열 데이터)의 처리다.
   - InfluxDB는 데이터를 처리하여 새롭게 저장하는 Down Sampling(다운 샘플링)을 일정 주기마다 실행되도록 하는 Continous Query(연속적인 쿼리)를 제공하고 있다.
   - InfluxDB2에서는 Continous Query를 대체하는 Task를 제공하고 있다.
 - **Retention Policy(Retention Period)** : 일정 주기마다 데이터를 자동으로 삭제하는 기능
@@ -57,7 +57,7 @@ CREATE RETENTION POLICY <retention_policy_name> ON <database_name> DURATION <dur
  
 #### REPLICATION
 - REPLICATION절은 클러스터에 저장된 각 POINT의 독립 사본 수를 결정한다.
-- 여기서 n은 데이터 노드 수이다.
+- 여기서 n은 데이터 노드 수다.
 
 #### SHARD DURATION
 - SHARD DURATION 절은 SHARD 그룹이 적용되는 시간 범위를 결정한다.
@@ -75,15 +75,15 @@ CREATE RETENTION POLICY <retention_policy_name> ON <database_name> DURATION <dur
 - CREATE RETENTION POLICY 쿼리가 SHARD GROUP DURATION을 0으로 설정하려고 시도하면 InfluxDB는 위에 나열된 기본 설정에 따라 SHARD GROUP DURATION을 자동으로 설정한다.
  
 #### DEFAULT
-- `(선택사항)`새로운 retention policy을 데이터베이스의 기본 retention policy로 설정한다.
+- `(선택사항)`새로운 retention policy를 데이터베이스의 기본 retention policy로 설정한다.
  
 ### EXAMPLE
 - Ex1. retention policy 생성
   ```
   CREATE RETENTION POLICY "one_day_only" ON "TEST_water_database" DURATION 1d REPLICATION 1
   ```
-  - 이 쿼리는 데이터베이스 TEST_water_database에 대해 one_day_only라는 retention policy을 생성한다.
-  - retention policy은 1일의 DURATION과 1개의 REPLICATION 인수를 가진다.
+  - 이 쿼리는 데이터베이스 TEST_water_database에 대해 one_day_only라는 retention policy를 생성한다.
+  - retention policy는 1일의 DURATION과 1개의 REPLICATION 인수를 가진다.
 
 - Ex2. DEFAULT retention policy 생성
   ```
@@ -91,10 +91,10 @@ CREATE RETENTION POLICY <retention_policy_name> ON <database_name> DURATION <dur
   ```
   - 쿼리는 위의 예와 동일한 보존 정책을 만들고 데이터베이스의 기본 보존 정책으로 설정한다.
   - CREATE RETENTION POLICY 쿼리가 성공하면 빈 응답이 반환된다.
-  - 이미 존재하는 것과 동일한 retention policy을 생성하려고 시도하면 InfluxDB가 에러를 리턴하지 않는다.
-  - 기존 retention policy과 이름은 같지만 속성이 다른 retention policy을 만들려고 하면 InfluxDB에서 에러를 반환한다.
+  - 이미 존재하는 것과 동일한 retention policy를 생성하려고 시도하면 InfluxDB가 에러를 리턴하지 않는다.
+  - 기존 retention policy와 이름은 같지만 속성이 다른 retention policy를 만들려고 하면 InfluxDB에서 에러를 반환한다.
 
-> 💡 CREATE DATABASE 조회에서 새로운 RETENTION POLICY를 지정할 수도 있다.
+> 💡 CREATE DATABASE 쿼리에서 새로운 RETENTION POLICY를 지정할 수도 있다.
 
 ### RETENTION POLICY 수정
 - ALTER RETENTION POLICY 쿼리는 DURATION, REPLICATION, SHARD DURATION 또는 DEFAULT 중 적어도 하나의 RETENTION POLICY 속성을 선언해야 한다.
@@ -107,7 +107,7 @@ CREATE RETENTION POLICY <retention_policy_name> ON <database_name> DURATION <dur
   CREATE RETENTION POLICY "what_is_time" ON "TEST_water_database" DURATION 2d REPLICATION 1
   ```
 
-- 3주 DURATION, 30분 SHARD 그룹 기간이 되도록 what_is_time을 수정하고 TEST_water_database 대한 DEFAULT RETENTION POLICY을 변경한다.
+- 3주 DURATION, 30분 SHARD 그룹 기간이 되도록 what_is_time을 수정하고 TEST_water_database에 대한 DEFAULT RETENTION POLICY를 변경한다.
   ```
   ALTER RETENTION POLICY "what_is_time" ON "TEST_water_database" DURATION 3w SHARD DURATION 30m DEFAULT
   ```
@@ -126,7 +126,7 @@ DROP RETENTION POLICY <retention_policy_name> ON <database_name>
   ```
 
 > - 성공적인 DROP RETENTION POLICY 쿼리는 빈 결과를 반환한다.
-- 존재하지 않는 RETENTION POLICY을 삭제하려고 하면 InfluxDB에서 에러를 반환하지는 않는다.
+> - 존재하지 않는 RETENTION POLICY를 삭제하려고 하면 InfluxDB에서 에러를 반환하지는 않는다.
 
 ## InfluxDB Config file 설정
 - InfluxDB 상에서 기본 설정들을 바꿔주기 위해서는 Influxdb.config 파일을 수정해야 한다.

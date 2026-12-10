@@ -2,7 +2,7 @@
 title: "[Kubernetes] Install Kubernetes using Kubekey(v3.0.7) Artifact on VirtualBox"
 date: 2024-03-02
 tags: [kubernetes, kubekey, artifact, install]
-description: "KubeKey(v3.0.7) artifact로 VirtualBox 환경에서 쿠버네티스를 오프라인(에어갭) 설치하는 방법. artifact 구성과 버전 호환, 설치 절차를 정리합니다."
+description: "KubeKey(v3.0.7) artifact로 VirtualBox 환경에서 쿠버네티스를 오프라인(에어갭) 설치하는 방법. artifact 구성과 버전 호환, 설치 절차를 정리한다."
 ---
 
 > offline 설치 위한 artifact 참고
@@ -12,7 +12,7 @@ description: "KubeKey(v3.0.7) artifact로 VirtualBox 환경에서 쿠버네티�
       - kubekey/version/components.json
       - kubekey/cmd/kk/pkg/version/kubesphere/version_enum.go
       - kubekey/cmd/kk/pkg/version/kubernetes/version_enum.go
-  - default 버전에 대한 설정은 kubekey/cmd/kk/apis/kubekey/v1alpha2/default.go 파일에 있다
+  - default 버전에 대한 설정은 kubekey/cmd/kk/apis/kubekey/v1alpha2/default.go 파일에 있음
 - <https://github.com/kubesphere/kubekey/blob/v3.0.13/docs/manifest_and_artifact.md>
 - <https://github.com/kubesphere/ks-installer/releases/download/v3.4.1/images-list.txt>
 - <https://kubesphere.io/docs/v3.4/installing-on-linux/introduction/air-gapped-installation>
@@ -647,7 +647,7 @@ curl -O https://raw.githubusercontent.com/kubesphere/ks-installer/master/scripts
 sudo ./kk artifact image push -f config-sample.yaml -a artifact-3.0.7.tar.gz
 ```
 
-> [ERROR] Harbor에 image push 할 때 Unauthorized 에러 발생 때
+> [ERROR] Harbor에 image push 할 때 Unauthorized 에러가 발생할 때
 - 다시 로그인
 ```bash
 docker login [your.host.com]:port -u username -p password
@@ -664,7 +664,7 @@ sudo ./kk create cluster -f config-sample.yaml -a artifact-3.0.7.tar.gz
 sudo ./kk create cluster -f config-sample.yaml -a artifact-3.0.7.tar.gz --with-packages
 ```
 
-> `--skip-push-images`를 추가하면 harbor에 image를 push하는 과정으로 생략할 수 있다.
+> `--skip-push-images`를 추가하면 harbor에 image를 push하는 과정을 생략할 수 있다.
 ```bash
 sudo ./kk create cluster -f config-sample.yaml -a artifact-3.0.7.tar.gz --skip-push-images
 ```
@@ -686,7 +686,7 @@ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-> 만약 일반 계정에서 아래와 sudo 명령어 없이 kubectl 명령어 사용시 아래와 같은 오류가 발생하면
+> 만약 일반 계정에서 sudo 없이 kubectl 명령어를 사용할 때 아래와 같은 오류가 발생하면
 - [ERROR]  error loading config file `/etc/kubernetes/admin.conf`: open /etc/kubernetes/admin.conf: permission denied
   - 아래 명령어를 입력하면 sudo 없이 사용 가능하다.
     ```bash

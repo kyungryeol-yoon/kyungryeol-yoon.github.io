@@ -2,7 +2,7 @@
 title: "[Docker] Install Gitlab Runner(v17.6.1)"
 date: 2021-08-11
 tags: [docker, install, gitlab, runner]
-description: "Docker로 GitLab Runner(v17.6.1)를 설치하는 방법. 작업 디렉터리·데이터 영속화를 위한 바인드 마운트와 러너 등록 과정을 정리합니다."
+description: "Docker로 GitLab Runner(v17.6.1)를 설치하는 방법. 작업 디렉터리·데이터 영속화를 위한 바인드 마운트와 러너 등록 과정을 정리한다."
 ---
 
 > 💡 [Docker-Compose 설치 참고](/docker/install-docker-compose-1-27-4/)
@@ -44,8 +44,8 @@ description: "Docker로 GitLab Runner(v17.6.1)를 설치하는 방법. 작업 �
 - GitLab UI에는 액세스 할 사용자에 따라 세 가지 유형의 Runner가 있다.
   - 공유 러너는 GitLab 인스턴스의 모든 그룹 및 프로젝트에서 사용할 수 있다. (Admin Area의 **CI/CD > Runners**)
   - 그룹 러너는 그룹의 모든 프로젝트와 하위 그룹에서 사용할 수 있다. (그룹의 **Settings > CI/CD > Runners 섹션**)
-  - 특정 러너는 특정 프로젝트와 연결됩니다. 일반적으로 특정 러너는 하나의 프로젝트에서만 사용된다. (프로젝트의 **Settings > CI/CD > Runners** 섹션)
-- 여기에서는 **공유 러너(Shared runner)** 를 등록하는 방법을 설명 (Admin 권한 필요)
+  - 특정 러너는 특정 프로젝트와 연결된다. 일반적으로 특정 러너는 하나의 프로젝트에서만 사용된다. (프로젝트의 **Settings > CI/CD > Runners** 섹션)
+- 여기에서는 **공유 러너**(Shared runner)를 등록하는 방법을 설명 (Admin 권한 필요)
 
 ### GitLab Admin Area 페이지로 이동한다.
 
@@ -67,7 +67,7 @@ description: "Docker로 GitLab Runner(v17.6.1)를 설치하는 방법. 작업 �
 gitlab-runner register  --url http://192.168.0.54  --token glrt-t1__YKDoWm-di4smDhcNoCX
 ```
 
-### gitlab-runner 컨네이너에 대화형(interactive) Bash Shell을 실행
+### gitlab-runner 컨테이너에 대화형(interactive) Bash Shell을 실행
 
 ```bash
 docker exec -it gitlab-runner bash

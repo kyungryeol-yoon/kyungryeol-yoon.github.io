@@ -2,7 +2,7 @@
 title: "[Multipass] Setting Ubuntu"
 date: 2024-05-19
 tags: [multipass, ubuntu, linux]
-description: "Canonical Multipass로 Ubuntu 가상 인스턴스를 만드는 방법. 설치, 이미지 조회, 인스턴스 생성·접속 등 macOS·Linux·Windows 공통 사용법을 정리합니다."
+description: "Canonical Multipass로 Ubuntu 가상 인스턴스를 만드는 방법. 설치, 이미지 조회, 인스턴스 생성·접속 등 macOS·Linux·Windows 공통 사용법을 정리한다."
 ---
 
 ## Multipass 설치
@@ -13,7 +13,7 @@ brew install --cask multipass
 
 ### 공식 홈페이지
 
-- <https://multipass.run> 공식 홈페이지에서 직접 pkg를 받아 다운로드받을 수도 있다. 맥 OS 말고도 리눅스와 윈도우도 지원한다.
+- <https://multipass.run> 공식 홈페이지에서 직접 pkg를 내려받을 수도 있다. 맥 OS 말고도 리눅스와 윈도우도 지원한다.
 
 ## Multipass 사용
 
@@ -37,7 +37,7 @@ brew install --cask multipass
   multipass launch 20.04
   ```
 
-- 위와 같은 옵션 값을 통해 Instance의 스펙을 조절해줄 수 있다.
+- 아래와 같은 옵션 값을 통해 Instance의 스펙을 조절해줄 수 있다.
 
   ```bash
   multipass launch --cpus <cpus> --disk <disk> --memory <mem> --name <name> --cloud-init cloud-init.yaml
@@ -204,7 +204,7 @@ brew install --cask multipass
 
 ### Instance 생성
 
-- yaml 파일을 `$HOME/multipass/cloud-init/cloud-init-ssh.yaml` 경로에 저장한 경우 위와 같이 실행한다.
+- yaml 파일을 `$HOME/multipass/cloud-init/cloud-init-ssh.yaml` 경로에 저장한 경우 아래와 같이 실행한다.
 
   ```bash
   multipass launch focal --name some-instance --cloud-init ~/multipass/cloud-init/cloud-init-ssh.yaml

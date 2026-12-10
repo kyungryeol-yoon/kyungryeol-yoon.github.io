@@ -2,7 +2,7 @@
 title: "[Docker] Docker Multi Stage란?"
 date: 2020-10-13
 tags: [docker, multi-stage-build]
-description: "Docker 멀티스테이지 빌드 개념과 활용. 빌드 단계와 최종 이미지를 분리해 불필요한 환경을 제거하고 이미지 크기를 줄이는 방법을 예제로 설명합니다."
+description: "Docker 멀티스테이지 빌드 개념과 활용. 빌드 단계와 최종 이미지를 분리해 불필요한 환경을 제거하고 이미지 크기를 줄이는 방법을 예제로 설명한다."
 ---
 
 ## Docker Multi Stage란?
@@ -12,17 +12,17 @@ description: "Docker 멀티스테이지 빌드 개념과 활용. 빌드 단계�
 ### Background
 
 - Docker가 등장한 이후 Docker Image를 작게 만들기 위한 노력들이 있었다.
-  - Image가 작으면 작을 수록 Build, 배포 시간이 짧아 지기 때문이이다.
+  - Image가 작으면 작을 수록 Build, 배포 시간이 짧아 지기 때문이다.
 - 각각의 Instruction들은 Dockerfile 하나의 Layer로 추가가 되기 때문에 여러가지 최적화가 필요했다.
-- Docker Image를 가볍게 만들기 위해 나온 방법이 Multi Stage 방식이이다.
+- Docker Image를 가볍게 만들기 위해 나온 방법이 Multi Stage 방식이다.
 
 ### Multi Stage build 방식이 나오기 전에
 
 - builder-pattern을 활용했다.
-  - 하나의 Dockerfile이 아닌 두 가지의 Dockerfile을 유지하는 것이이다.
+  - 하나의 Dockerfile이 아닌 두 가지의 Dockerfile을 유지하는 것이다.
 - `Dockerfile.build`
   - 여러 명령어를 실행하는 데 분리하지 않고 `&&` `\`를 통해 하나의 Layer에서 처리할 수 있다.
-  - Build를 위한 Image이이다.
+  - Build를 위한 Image다.
 
 ```dockerfile
 FROM golang:1.7.3

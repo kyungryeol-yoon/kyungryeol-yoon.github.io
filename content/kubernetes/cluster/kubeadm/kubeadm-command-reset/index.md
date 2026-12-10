@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubeadm reset command"
 date: 2022-07-03
 tags: [kubernetes, kubeadm, command, reset]
-description: "kubeadm reset 명령어로 노드의 쿠버네티스 구성·컨테이너·네트워크 설정을 초기화하는 방법. --cri-socket 등 옵션과 정리 범위를 설명합니다."
+description: "kubeadm reset 명령어로 노드의 쿠버네티스 구성·컨테이너·네트워크 설정을 초기화하는 방법. --cri-socket 등 옵션과 정리 범위를 설명한다."
 ---
 
 ## 기본 구조
@@ -11,10 +11,10 @@ description: "kubeadm reset 명령어로 노드의 쿠버네티스 구성·컨�
 kubeadm reset
 ```
 
-- 모든 Kubernetes 구성 요소와 컨테이너를 제거합니다.
-- 모든 네트워크 설정을 제거합니다.
-- 모든 Kubernetes 설정 파일을 삭제합니다.
-- 모든 데이터를 삭제합니다.
+- 모든 Kubernetes 구성 요소와 컨테이너를 제거한다.
+- 모든 네트워크 설정을 제거한다.
+- 모든 Kubernetes 설정 파일을 삭제한다.
+- 모든 데이터를 삭제한다.
 
 > 💡 [명령어] `--help`를 입력하면 더 다양한 옵션들을 찾을 수 있다.
 
@@ -32,7 +32,7 @@ kubeadm reset
     sudo kubeadm reset --force
     ```
 
-- `--skip-phases`: 특정 초기화 단계를 건너뛴다.
+- `--skip-phases`: 특정 초기화 단계를 건너뜀
     ```bash
     # 모든 초기화 단계를 건너뛴다.
     sudo kubeadm reset --skip-phases=all

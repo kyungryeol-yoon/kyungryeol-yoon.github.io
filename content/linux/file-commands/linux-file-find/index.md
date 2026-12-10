@@ -2,12 +2,12 @@
 title: "[Linux] 파일 관리 - find 파일/Directory 검색"
 date: 2018-03-11
 tags: [linux, file, find]
-description: "리눅스 find 명령어로 파일·디렉터리를 검색하는 방법. 이름·타입(-name, -type) 조건과 -exec 등 고급 활용 예제를 정리합니다."
+description: "리눅스 find 명령어로 파일·디렉터리를 검색하는 방법. 이름·타입(-name, -type) 조건과 -exec 등 고급 활용 예제를 정리한다."
 ---
 
 ## find 명령어
 
-- 파일 및 Directory 검색한다.
+- 파일 및 Directory를 검색한다.
 
 ```bash
 find [경로] [-name] [파일 및 Directory 명] [-type d/f]
@@ -15,7 +15,7 @@ find [경로] [-name] [파일 및 Directory 명] [-type d/f]
 
 ### 예제 1)
 
-- `/etc` 안에서 이름이 config인 파일 및 Directory 검색
+- `/etc` 안에서 이름이 config인 파일 및 Directory를 검색한다.
 
 ```bash
 find /etc/ -name config
@@ -88,7 +88,7 @@ find [경로] [-mmin] [+n] (-n일 경우 n분 이내)
 
 ### 예제 7)
 
-- `[파일 및 Directory 명]`이 생성후 수정된 모든 파일 및 Directory 검색한다.
+- `[파일 및 Directory 명]`이 생성된 후 수정된 모든 파일 및 Directory를 검색한다.
 
 ```bash
 find [경로] [-newer] [파일 및 Directory 명]
@@ -96,7 +96,7 @@ find [경로] [-newer] [파일 및 Directory 명]
 
 ### 예제 8)
 
-- 여러 명령어를 한줄에 줄 수도 있다.
+- 여러 명령어를 한 줄로 줄일 수도 있다.
 
 ```bash
 find / -name a

@@ -2,19 +2,19 @@
 title: "[Network] 🔒 Let's Encrypt + Certbot으로 Nginx HTTPS 무료 SSL 적용하기"
 date: 2023-10-26
 tags: [ssl, https, letsencrypt, certbot, nginx, tls, certificate, acme, ubuntu, linux]
-description: "Let's Encrypt와 Certbot으로 Nginx에 무료 HTTPS SSL/TLS 인증서를 적용하는 방법. 인증서 발급, Nginx 설정 자동화, 자동 갱신까지 단계별로 정리합니다."
+description: "Let's Encrypt와 Certbot으로 Nginx에 무료 HTTPS SSL/TLS 인증서를 적용하는 방법. 인증서 발급, Nginx 설정 자동화, 자동 갱신까지 단계별로 정리한다."
 ---
 
-웹 서비스를 운영할 때 HTTPS는 선택이 아닌 필수입니다.
-**Let's Encrypt**는 비영리 기관 ISRG(Internet Security Research Group)에서 운영하는 무료 SSL/TLS 인증서 발급 기관입니다.
-**Certbot** 클라이언트를 사용하면 명령어 몇 줄로 인증서 발급부터 Nginx 설정 자동화, 자동 갱신까지 한 번에 처리할 수 있습니다.
+웹 서비스를 운영할 때 HTTPS는 선택이 아닌 필수다.
+**Let's Encrypt**는 비영리 기관 ISRG(Internet Security Research Group)에서 운영하는 무료 SSL/TLS 인증서 발급 기관이다.
+**Certbot** 클라이언트를 사용하면 명령어 몇 줄로 인증서 발급부터 Nginx 설정 자동화, 자동 갱신까지 한 번에 처리할 수 있다.
 
 ---
 
 ## 🔑 SSL/TLS와 HTTPS 기본 개념
 
-SSL(Secure Sockets Layer) / TLS(Transport Layer Security)는 클라이언트와 서버 간 통신을 암호화하는 보안 프로토콜입니다.
-HTTPS는 이 SSL/TLS 암호화를 적용한 HTTP를 의미합니다.
+SSL(Secure Sockets Layer) / TLS(Transport Layer Security)는 클라이언트와 서버 간 통신을 암호화하는 보안 프로토콜이다.
+HTTPS는 이 SSL/TLS 암호화를 적용한 HTTP를 의미한다.
 
 ```text
 HTTP  (평문 전송) → 중간자 공격, 도청 가능
@@ -50,15 +50,15 @@ HTTPS (암호화 전송) → 데이터 무결성 보장, 신뢰할 수 있는 �
 | **신뢰도** | 주요 브라우저·OS에서 신뢰 |
 | **제한** | 동일 도메인 주당 5회 발급 제한 |
 
-> **Tip**: 유효기간이 90일로 짧은 이유는 보안 사고 발생 시 영향 범위를 줄이고, 자동 갱신 생태계를 유도하기 위해서입니다.
+> **Tip**: 유효기간이 90일로 짧은 이유는 보안 사고 발생 시 영향 범위를 줄이고, 자동 갱신 생태계를 유도하기 위해서다.
 
 ---
 
 ## 🛠️ 사전 준비
 
-- 도메인이 서버 IP로 DNS 레코드가 연결되어 있어야 합니다.
-- 방화벽에서 포트 **80(HTTP)** 과 **443(HTTPS)** 이 열려 있어야 합니다.
-- Certbot 인증 시 포트 80을 사용하므로 Nginx가 실행 중이어야 합니다.
+- 도메인이 서버 IP로 DNS 레코드가 연결되어 있어야 한다.
+- 방화벽에서 포트 **80**(HTTP)과 **443**(HTTPS)이 열려 있어야 한다.
+- Certbot 인증 시 포트 80을 사용하므로 Nginx가 실행 중이어야 한다.
 
 ```bash
 # 포트 개방 확인 (Ubuntu UFW 기준)
@@ -89,7 +89,7 @@ sudo dnf install certbot python3-certbot-nginx -y
 
 ### Apache를 사용하는 경우
 
-`python3-certbot-nginx` 대신 `python3-certbot-apache`를 설치합니다.
+`python3-certbot-nginx` 대신 `python3-certbot-apache`를 설치한다.
 
 ```bash
 sudo apt install certbot python3-certbot-apache -y
@@ -99,7 +99,7 @@ sudo apt install certbot python3-certbot-apache -y
 
 ## ⚙️ Nginx 기본 설정 (HTTP)
 
-인증서 발급 전에 Nginx가 도메인을 인식할 수 있도록 설정합니다.
+인증서 발급 전에 Nginx가 도메인을 인식할 수 있도록 설정한다.
 
 ```bash
 sudo vi /etc/nginx/conf.d/example.com.conf
@@ -133,15 +133,15 @@ sudo systemctl reload nginx
 
 ### Nginx 플러그인 방식 (권장)
 
-Certbot이 Nginx 설정을 자동으로 수정해줍니다.
+Certbot이 Nginx 설정을 자동으로 수정해준다.
 
 ```bash
 sudo certbot --nginx -d example.com -d www.example.com
 ```
 
-발급 과정에서 이메일 주소 입력, 이용약관 동의, HTTP→HTTPS 리다이렉트 설정 여부를 묻습니다.
+발급 과정에서 이메일 주소 입력, 이용약관 동의, HTTP→HTTPS 리다이렉트 설정 여부를 묻는다.
 
-발급 성공 시 아래 메시지가 출력됩니다.
+발급 성공 시 아래 메시지가 출력된다.
 
 ```text
 Successfully received certificate.
@@ -158,11 +158,11 @@ sudo certbot certonly --standalone -d example.com
 sudo systemctl start nginx
 ```
 
-포트 80을 Certbot이 직접 사용하므로 Nginx를 먼저 중지해야 합니다.
+포트 80을 Certbot이 직접 사용하므로 Nginx를 먼저 중지해야 한다.
 
 ### Webroot 방식
 
-Nginx를 중지하지 않고 발급할 수 있습니다.
+Nginx를 중지하지 않고 발급할 수 있다.
 
 ```bash
 sudo certbot certonly --webroot \
@@ -175,7 +175,7 @@ sudo certbot certonly --webroot \
 
 ## 📄 발급 후 Nginx 설정
 
-`--nginx` 옵션으로 발급하면 설정이 자동으로 수정됩니다. 수동으로 적용하는 경우 아래를 참고하세요.
+`--nginx` 옵션으로 발급하면 설정이 자동으로 수정된다. 수동으로 적용하는 경우 아래를 참고하자.
 
 ```nginx
 # HTTP → HTTPS 리다이렉트
@@ -217,7 +217,7 @@ sudo systemctl reload nginx
 
 ## 🔄 자동 갱신 설정
 
-Let's Encrypt 인증서는 **90일마다 만료**됩니다. 자동 갱신을 반드시 설정해야 합니다.
+Let's Encrypt 인증서는 **90일마다 만료**된다. 자동 갱신을 반드시 설정해야 한다.
 
 ### 갱신 테스트
 
@@ -225,7 +225,7 @@ Let's Encrypt 인증서는 **90일마다 만료**됩니다. 자동 갱신을 반
 sudo certbot renew --dry-run
 ```
 
-`--dry-run`은 실제 갱신 없이 갱신 과정을 시뮬레이션합니다.
+`--dry-run`은 실제 갱신 없이 갱신 과정을 시뮬레이션한다.
 
 ### Crontab으로 자동 갱신
 
@@ -233,7 +233,7 @@ sudo certbot renew --dry-run
 sudo crontab -e
 ```
 
-아래 라인을 추가합니다. 만료 30일 전부터 갱신을 시도합니다.
+아래 라인을 추가한다. 만료 30일 전부터 갱신을 시도한다.
 
 ```bash
 # 매일 정오에 갱신 확인
@@ -245,7 +245,7 @@ sudo crontab -e
 
 ### Systemd Timer로 자동 갱신 (Ubuntu 권장)
 
-Ubuntu 22.04 이상에서는 Certbot 패키지 설치 시 systemd timer가 자동으로 등록됩니다.
+Ubuntu 22.04 이상에서는 Certbot 패키지 설치 시 systemd timer가 자동으로 등록된다.
 
 ```bash
 # 타이머 상태 확인
@@ -283,7 +283,7 @@ sudo certbot delete --cert-name example.com
 Timeout during connect (likely firewall problem)
 ```
 
-→ 방화벽에서 포트 80/443 개방 여부를 확인합니다. 클라우드 환경이라면 보안 그룹(Security Group)도 확인합니다.
+→ 방화벽에서 포트 80/443 개방 여부를 확인한다. 클라우드 환경이라면 보안 그룹(Security Group)도 확인한다.
 
 ### 발급 실패: 도메인 확인 오류
 
@@ -291,7 +291,7 @@ Timeout during connect (likely firewall problem)
 DNS problem: NXDOMAIN looking up A for example.com
 ```
 
-→ DNS A 레코드가 서버 IP로 올바르게 설정되어 있는지 확인합니다.
+→ DNS A 레코드가 서버 IP로 올바르게 설정되어 있는지 확인한다.
 
 ```bash
 dig A example.com
@@ -304,7 +304,7 @@ nslookup example.com
 nginx: [emerg] invalid parameter
 ```
 
-→ `sudo nginx -t`로 설정 문법을 검사하고, 세미콜론·괄호 누락 여부를 확인합니다.
+→ `sudo nginx -t`로 설정 문법을 검사하고, 세미콜론·괄호 누락 여부를 확인한다.
 
 ### 주당 발급 한도 초과
 
@@ -312,7 +312,7 @@ nginx: [emerg] invalid parameter
 Error: too many certificates already issued for exact set of domains
 ```
 
-→ Let's Encrypt는 동일 도메인에 대해 **주당 5회 발급 제한**이 있습니다. `--staging` 옵션으로 테스트 인증서를 발급하여 설정을 검증한 후 실제 발급합니다.
+→ Let's Encrypt는 동일 도메인에 대해 **주당 5회 발급 제한**이 있다. `--staging` 옵션으로 테스트 인증서를 발급하여 설정을 검증한 후 실제 발급한다.
 
 ```bash
 # 테스트 인증서 발급 (한도 미소모)
@@ -323,7 +323,7 @@ sudo certbot --nginx --staging -d example.com
 
 ## ✅ 요약
 
-1. `sudo apt install certbot python3-certbot-nginx`로 Certbot을 설치합니다.
-2. Nginx에 `server_name`을 설정한 뒤 `sudo certbot --nginx -d 도메인`으로 인증서를 발급합니다.
-3. 발급 후 `/etc/letsencrypt/live/도메인/` 경로에 인증서가 저장됩니다.
-4. `sudo certbot renew --dry-run`으로 자동 갱신을 테스트한 뒤 crontab 또는 systemd timer로 자동 갱신을 설정합니다.
+1. `sudo apt install certbot python3-certbot-nginx`로 Certbot을 설치한다.
+2. Nginx에 `server_name`을 설정한 뒤 `sudo certbot --nginx -d 도메인`으로 인증서를 발급한다.
+3. 발급 후 `/etc/letsencrypt/live/도메인/` 경로에 인증서가 저장된다.
+4. `sudo certbot renew --dry-run`으로 자동 갱신을 테스트한 뒤 crontab 또는 systemd timer로 자동 갱신을 설정한다.

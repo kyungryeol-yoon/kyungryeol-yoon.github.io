@@ -2,7 +2,7 @@
 title: "[Kubernetes] Install InfluxDB Using Helm Chart"
 date: 2024-07-28
 tags: [kubernetes, influxdb, install, helm]
-description: "Helm 차트로 쿠버네티스에 시계열 데이터베이스 InfluxDB를 설치하는 방법. 설치와 values 구성, 접속 설정을 정리합니다."
+description: "Helm 차트로 쿠버네티스에 시계열 데이터베이스 InfluxDB를 설치하는 방법. 설치와 values 구성, 접속 설정을 정리한다."
 ---
 
 {{< alert "info" >}}
@@ -19,9 +19,6 @@ helm install influxdb influxdata/influxdb
 
 > InfluxDB - Helm 설치 참고
 - <https://github.com/influxdata/helm-charts>
-{{< alert "info" >}}
-
-{{< /alert >}}
 
 ## Customize Default Configuration
 
@@ -87,9 +84,6 @@ initScripts:
 ```bash
 curl -XPOST 'http://[influxdb-svc].[influxdb-namespace].svc:8086/query' --data-urlencode 'q=CREATE DATABASE mydb'
 ```
-{{< alert "info" >}}
-
-{{< /alert >}}
 
 ### Install Customize Default Configuration
 

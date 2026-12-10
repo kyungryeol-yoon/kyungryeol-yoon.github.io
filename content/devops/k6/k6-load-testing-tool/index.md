@@ -2,7 +2,7 @@
 title: "[K6] K6 Load Testing Tool"
 date: 2024-08-10
 tags: [k6, test, javascript, open-source]
-description: "부하 테스트 도구 k6 소개. Smoke·Load·Stress 테스트를 지원하며, 쿠버네티스 파드 리소스 산정 등 적정 값을 찾는 데 활용하는 방법을 정리합니다."
+description: "부하 테스트 도구 k6 소개. Smoke·Load·Stress 테스트를 지원하며, 쿠버네티스 파드 리소스 산정 등 적정 값을 찾는 데 활용하는 방법을 정리한다."
 ---
 
 - Smoke Test, Load Test, Stress Test 등 다양한 테스트 지원
@@ -109,7 +109,7 @@ export function teardown(data) {
 
 - setup에서 데이터를 return을 하게 되면 이 return 된 객체가 전달이 되는 방식이다.
 - 이후 defult, teardown에서 data를 파라미터로 전달 받을 수 있다.
-	- 데이터는 오직 json 데이터만 전달가능하며, 함수는 전달불가이다.
+	- 데이터는 오직 json 데이터만 전달가능하며, 함수는 전달 불가다.
 	- 데이터가 너무 크면 더 많은 메모리가 사용된다.
 	- default() 에서 데이터를 변경할 수 없다.
 
@@ -461,7 +461,7 @@ scenario2 ✓ [======================================] 1 VUS 10s
 #### 100만 건의 요청을 보냈을 때, 모든 요청은 1초 내에 이루어져야 하는데, 딱 하나의 요청만이 1분이 걸렸다고 가정
 
 - 일반적인 관점에서는 실패로 볼 수 있지만, Service Level Objective(SLO) 관점에서 바라보면 성공. 왜냐하면 SLO에서 100%는 있을 수 없기 때문이다.
-- AWS S3 서비스만 봐도 [99.999999999%의 내구성과 99.99%의 가용성을 제공](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/DataDurability.html)한다고 합니다.
+- AWS S3 서비스만 봐도 [99.999999999%의 내구성과 99.99%의 가용성을 제공](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/DataDurability.html)한다고 한다.
 
 ### [Test 표준 측정 항목](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/#standard-built-in-metrics)
 

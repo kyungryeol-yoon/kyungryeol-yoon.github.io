@@ -2,7 +2,7 @@
 title: "[Linux] tree Directory 구조 조회"
 date: 2018-11-11
 tags: [linux, directory, tree]
-description: "리눅스 tree 명령어로 디렉터리 구조를 한눈에 조회하는 방법. 설치와 깊이·옵션 활용, ls 대비 장점을 예제로 정리합니다."
+description: "리눅스 tree 명령어로 디렉터리 구조를 한눈에 조회하는 방법. 설치와 깊이·옵션 활용, ls 대비 장점을 예제로 정리한다."
 ---
 
 ## tree란?
@@ -14,7 +14,7 @@ description: "리눅스 tree 명령어로 디렉터리 구조를 한눈에 조�
 
 ## tree 설치
 
-- 기본적으로 tree 명령은 설치되지 않습니다.
+- 기본적으로 tree 명령은 설치되지 않는다.
 
 ### RHEL / CentOS / Fedora Linux 환경에서 yum 으로 설치
 

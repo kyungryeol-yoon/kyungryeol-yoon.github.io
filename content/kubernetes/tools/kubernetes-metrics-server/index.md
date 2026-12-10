@@ -2,7 +2,7 @@
 title: "[Kubernetes] metrics-server"
 date: 2021-11-21
 tags: [kubernetes, metrics-server]
-description: "쿠버네티스 metrics-server로 노드·파드의 CPU·메모리 사용량을 수집하는 방법. 설치와 kubectl top 연동 리소스 모니터링을 정리합니다."
+description: "쿠버네티스 metrics-server로 노드·파드의 CPU·메모리 사용량을 수집하는 방법. 설치와 kubectl top 연동 리소스 모니터링을 정리한다."
 ---
 
 - Kubernetes의 Metrics-Server는 각 Node에 설치된 kubelet을 통해서 node 및 pod의 CPU, Memory 의 사용량 Metric을 수집
@@ -103,7 +103,7 @@ kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/late
 
 #### Error from server (ServiceUnavailable): the server is currently unable to handle the request (get nodes.metrics.k8s.io)
  
-- kubecetl top 명령어 오류
+- kubectl top 명령어 오류
 
   ```bash
   kubectl top node

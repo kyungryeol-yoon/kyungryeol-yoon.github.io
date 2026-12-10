@@ -2,7 +2,7 @@
 title: "[Kubernetes] Controller, ReplicaSet, Deployment 구조 이해하기"
 date: 2019-02-01
 tags: [kubernetes, devops, container, deployment, replicaset, controller]
-description: "Kubernetes Controller 구조와 ReplicaSet, Deployment 동작 원리를 정리합니다. Pod을 안정적으로 관리하는 Kubernetes 컨트롤러 패턴을 이해합니다."
+description: "Kubernetes Controller 구조와 ReplicaSet, Deployment 동작 원리를 정리한다. Pod을 안정적으로 관리하는 Kubernetes 컨트롤러 패턴을 이해한다."
 ---
 
 ## ☸️ Kubernetes Controller 구조 이해하기
@@ -15,19 +15,19 @@ description: "Kubernetes Controller 구조와 ReplicaSet, Deployment 동작 원�
 - Volume
 - Deployment
 
-등의 개념을 정리했습니다.
+등의 개념을 정리했다.
 
-Kubernetes를 조금 더 깊게 이해하려면 **Controller 개념**을 알아야 합니다.
+Kubernetes를 조금 더 깊게 이해하려면 **Controller 개념**을 알아야 한다.
 
-Kubernetes의 대부분 기능은 **Controller 패턴**으로 동작합니다.
+Kubernetes의 대부분 기능은 **Controller 패턴**으로 동작한다.
 
 ---
 
 ## Controller란 무엇인가
 
-Controller는 Kubernetes에서 **클러스터 상태를 원하는 상태(Desired State)로 유지하는 컴포넌트**입니다.
+Controller는 Kubernetes에서 **클러스터 상태를 원하는 상태(Desired State)로 유지하는 컴포넌트**다.
 
-즉 Kubernetes는 다음 방식으로 동작합니다.
+즉 Kubernetes는 다음 방식으로 동작한다.
 
 ```
 
@@ -37,7 +37,7 @@ Controller는 Kubernetes에서 **클러스터 상태를 원하는 상태(Desired
 
 ```
 
-이를 **Reconciliation Loop**라고 합니다.
+이를 **Reconciliation Loop**라고 한다.
 
 ---
 
@@ -58,7 +58,7 @@ B --> C
 C --> D[Create / Delete / Update Resources]
 ```
 
-Controller는 다음 작업을 수행합니다.
+Controller는 다음 작업을 수행한다.
 
 * 리소스 생성
 * 리소스 삭제
@@ -68,9 +68,9 @@ Controller는 다음 작업을 수행합니다.
 
 ## Kubernetes 주요 Controller
 
-Kubernetes에는 다양한 Controller가 존재합니다.
+Kubernetes에는 다양한 Controller가 존재한다.
 
-대표적인 Controller는 다음과 같습니다.
+대표적인 Controller는 다음과 같다.
 
 | Controller  | 역할            |
 | ----------- | ------------- |
@@ -84,9 +84,9 @@ Kubernetes에는 다양한 Controller가 존재합니다.
 
 ## ReplicaSet
 
-ReplicaSet은 **Pod의 개수를 유지하는 Controller**입니다.
+ReplicaSet은 **Pod의 개수를 유지하는 Controller**다.
 
-예를 들어 다음과 같은 상황을 생각해볼 수 있습니다.
+예를 들어 다음과 같은 상황을 생각해볼 수 있다.
 
 ```
 Pod 3개 실행
@@ -96,7 +96,7 @@ Pod 3개 실행
 
 즉 ReplicaSet의 역할은
 
-**항상 지정된 개수의 Pod가 실행되도록 유지하는 것**입니다.
+**항상 지정된 개수의 Pod가 실행되도록 유지하는 것**이다.
 
 ---
 
@@ -112,13 +112,13 @@ A --> C[Pod]
 A --> D[Pod]
 ```
 
-ReplicaSet이 관리하는 핵심 값은 다음입니다.
+ReplicaSet이 관리하는 핵심 값은 다음이다.
 
 ```
 replicas: 3
 ```
 
-이 값이 유지되도록 Kubernetes가 자동으로 Pod를 생성합니다.
+이 값이 유지되도록 Kubernetes가 자동으로 Pod를 생성한다.
 
 ---
 
@@ -148,19 +148,19 @@ spec:
         image: nginx
 ```
 
-중요한 부분은 **selector**입니다.
+중요한 부분은 **selector**다.
 
-ReplicaSet은 **label을 기준으로 Pod를 관리합니다.**
+ReplicaSet은 **label을 기준으로 Pod를 관리한다.**
 
 ---
 
 ## Deployment
 
-실제 Kubernetes 환경에서는 ReplicaSet을 직접 사용하는 경우는 많지 않습니다.
+실제 Kubernetes 환경에서는 ReplicaSet을 직접 사용하는 경우는 많지 않다.
 
-대신 **Deployment**를 사용합니다.
+대신 **Deployment**를 사용한다.
 
-Deployment는 다음 기능을 제공합니다.
+Deployment는 다음 기능을 제공한다.
 
 * ReplicaSet 관리
 * Rolling Update
@@ -183,7 +183,7 @@ B --> D[Pod]
 B --> E[Pod]
 ```
 
-즉 구조는 다음과 같습니다.
+즉 구조는 다음과 같다.
 
 ```
 Deployment
@@ -194,13 +194,13 @@ Pod
 ```
 
 Deployment가 새로운 버전을 배포하면
-**새로운 ReplicaSet이 생성됩니다.**
+**새로운 ReplicaSet이 생성된다.**
 
 ---
 
 ## Rolling Update 동작 과정
 
-Deployment는 기본적으로 **Rolling Update 방식**을 사용합니다.
+Deployment는 기본적으로 **Rolling Update 방식**을 사용한다.
 
 ```mermaid
 graph LR
@@ -224,7 +224,7 @@ C --> F
 2️⃣ 기존 Pod 삭제
 3️⃣ 점진적으로 교체
 
-이 방식 덕분에 **서비스 중단 없이 배포가 가능합니다.**
+이 방식 덕분에 **서비스 중단 없이 배포가 가능하다.**
 
 ---
 
@@ -262,4 +262,4 @@ Deployment
 → Pod 생성
 ```
 
-이 과정이 자동으로 진행됩니다.
+이 과정이 자동으로 진행된다.

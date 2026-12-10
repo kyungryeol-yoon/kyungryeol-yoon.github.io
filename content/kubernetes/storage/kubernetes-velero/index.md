@@ -2,13 +2,13 @@
 title: "[Kubernetes] Velero: 클러스터 백업, 복구, 마이그레이션 도구"
 date: 2025-06-02
 tags: [kubernetes, backup, restore, velero, disaster-recovery, migration]
-description: "클러스터 백업·복구·마이그레이션 도구 Velero 사용법. 리소스·데이터 백업과 복원, 클러스터 간 이전으로 재해 복구를 구성하는 방법을 정리합니다."
+description: "클러스터 백업·복구·마이그레이션 도구 Velero 사용법. 리소스·데이터 백업과 복원, 클러스터 간 이전으로 재해 복구를 구성하는 방법을 정리한다."
 ---
 
 ## 🛡️ Velero란?
 
-**Velero**는 쿠버네티스 클러스터의 **리소스와 데이터를 백업/복원하고, 클러스터 간 마이그레이션**을 지원하는 도구입니다.  
-재해 복구(Disaster Recovery)와 테스트/스테이징 환경 관리에 유용합니다.
+**Velero**는 쿠버네티스 클러스터의 **리소스와 데이터를 백업/복원하고, 클러스터 간 마이그레이션**을 지원하는 도구다.  
+재해 복구(Disaster Recovery)와 테스트/스테이징 환경 관리에 유용하다.
 
 ---
 

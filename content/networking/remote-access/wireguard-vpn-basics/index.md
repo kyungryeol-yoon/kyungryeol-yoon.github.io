@@ -2,13 +2,13 @@
 title: "WireGuard란? — 가장 단순하고 빠른 오픈소스 VPN 기본기"
 date: 2026-08-12
 tags: [wireguard, vpn, networking, home-server, remote-access, udp, wg-quick, self-hosted]
-description: "WireGuard는 공개키 한 쌍과 설정 파일 하나로 두 기기 사이에 암호화된 전용 복도를 만드는 오픈소스 VPN입니다. 핵심 개념(Peer·AllowedIPs·Endpoint), 양쪽 설정 예시, 키 만들기, 한계와 자주 묻는 질문까지 처음 쓰는 사람 눈높이로 정리합니다."
+description: "WireGuard는 공개키 한 쌍과 설정 파일 하나로 두 기기 사이에 암호화된 전용 복도를 만드는 오픈소스 VPN이다. 핵심 개념(Peer·AllowedIPs·Endpoint), 양쪽 설정 예시, 키 만들기, 한계와 자주 묻는 질문까지 처음 쓰는 사람 눈높이로 정리한다."
 series: "원격 연결 도구"
 ---
 
-WireGuard는 **기기마다 공개키·개인키 한 쌍과 짧은 설정 파일 하나로, 두 기기 사이에 암호화된 터널을 만드는 오픈소스 VPN**입니다. 설정이 단순하고 빠르며, 키가 맞지 않는 상대에게는 아예 응답하지 않아 조용합니다. 이 글에서는 WireGuard가 무엇이고 어디에 쓰는지, 핵심 개념과 양쪽 설정 예시, 그리고 한계까지 처음 쓰는 사람 눈높이로 정리합니다.
+WireGuard는 **기기마다 공개키·개인키 한 쌍과 짧은 설정 파일 하나로, 두 기기 사이에 암호화된 터널을 만드는 오픈소스 VPN**이다. 설정이 단순하고 빠르며, 키가 맞지 않는 상대에게는 아예 응답하지 않아 조용하다. 이 글에서는 WireGuard가 무엇이고 어디에 쓰는지, 핵심 개념과 양쪽 설정 예시, 그리고 한계까지 처음 쓰는 사람 눈높이로 정리한다.
 
-> 이 글은 「원격 연결 도구」 시리즈 1편입니다. 2편 [Tailscale — WireGuard 위의 메시 VPN](/networking/remote-access/tailscale-mesh-vpn-guide/)에서 "기기가 많아질 때" 이야기를 이어 가고, 4편 [frp 역방향 터널](/networking/remote-access/frp-reverse-tunnel-home-server/), 5편 [도구 비교](/networking/remote-access/vpn-tunnel-tools-comparison/)로 마무리합니다.
+> 이 글은 「원격 연결 도구」 시리즈 1편이다. 2편 [Tailscale — WireGuard 위의 메시 VPN](/networking/remote-access/tailscale-mesh-vpn-guide/)에서 "기기가 많아질 때" 이야기를 이어 가고, 4편 [frp 역방향 터널](/networking/remote-access/frp-reverse-tunnel-home-server/), 5편 [도구 비교](/networking/remote-access/vpn-tunnel-tools-comparison/)로 마무리한다.
 
 ---
 
@@ -16,9 +16,9 @@ WireGuard는 **기기마다 공개키·개인키 한 쌍과 짧은 설정 파일
 
 ### VPN이란?
 
-VPN은 **두 건물 사이에 만드는 전용 복도**입니다. 인터넷이라는 공용 도로를 지나가지만, 복도 안의 대화는 암호화돼 바깥에서 볼 수 없고, 양쪽은 마치 같은 건물 안에 있는 것처럼 내부 주소로 서로를 부릅니다.
+VPN은 **두 건물 사이에 만드는 전용 복도**다. 인터넷이라는 공용 도로를 지나가지만, 복도 안의 대화는 암호화돼 바깥에서 볼 수 없고, 양쪽은 마치 같은 건물 안에 있는 것처럼 내부 주소로 서로를 부른다.
 
-WireGuard는 그 복도를 만드는 **가장 단순한 방법**입니다. 기기마다 설정 파일 하나씩만 있으면 됩니다.
+WireGuard는 그 복도를 만드는 **가장 단순한 방법**이다. 기기마다 설정 파일 하나씩만 있으면 된다.
 
 ### 특징
 
@@ -50,7 +50,7 @@ WireGuard는 그 복도를 만드는 **가장 단순한 방법**입니다. 기�
 
 ## 🛠️ 설정 예시 — 집 서버 ↔ 다른 장소의 원격 PC
 
-집 서버가 접속을 받고(포트포워드 1개), 원격 PC가 집으로 연결을 거는 구성입니다. 주소는 예시 값입니다.
+집 서버가 접속을 받고(포트포워드 1개), 원격 PC가 집으로 연결을 거는 구성이다. 주소는 예시 값이다.
 
 ### 1. 키 만들기 (양쪽 기기에서 각각)
 
@@ -59,7 +59,7 @@ umask 077
 wg genkey | tee private.key | wg pubkey > public.key
 ```
 
-- `private.key`(개인키)는 그 기기에만 두고, `public.key`(공개키)만 상대에게 알려 줍니다.
+- `private.key`(개인키)는 그 기기에만 두고, `public.key`(공개키)만 상대에게 알려 준다.
 
 ### 2. 집 서버 `/etc/wireguard/wg0.conf`
 
@@ -98,7 +98,7 @@ PersistentKeepalive = 25
 | 서버에는 `Endpoint` 없음 | 원격 PC가 먼저 접속해 오면 주소를 자동으로 알아냄 |
 | `PersistentKeepalive = 25` | 원격 PC가 NAT 뒤에 있어서, 25초마다 신호를 보내 길을 열어 둠 |
 
-> ⚠️ `51820`은 기본값이 아니라 예시에 흔히 쓰는 관례 포트입니다. `ListenPort`를 적지 않으면 켤 때마다 무작위 포트가 잡히니, 포트포워드를 할 쪽은 꼭 적어 두세요.
+> ⚠️ `51820`은 기본값이 아니라 예시에 흔히 쓰는 관례 포트다. `ListenPort`를 적지 않으면 켤 때마다 무작위 포트가 잡히니, 포트포워드를 할 쪽은 꼭 적어 두자.
 
 ### 4. 켜고 확인하기
 
@@ -123,7 +123,7 @@ sudo wg-quick down wg0    # 끄기
 - **집 서버에 밖에서 안전하게 접속** — 관리 화면·SSH를 인터넷에 열지 않고 VPN 안에서만
 - **두 장소의 네트워크 잇기** — 집과 다른 장소의 기기를 같은 내부 주소 체계로
 - **클라우드 서버 관리망** — 관리용 포트는 VPN 안에만 열기
-- **다른 도구의 바탕 기술** — Tailscale·Headscale·NetBird 같은 도구가 WireGuard 위에서 동작합니다(다음 글들)
+- **다른 도구의 바탕 기술** — Tailscale·Headscale·NetBird 같은 도구가 WireGuard 위에서 동작한다(다음 글들)
 
 ---
 
@@ -136,7 +136,7 @@ sudo wg-quick down wg0    # 끄기
 | 기기가 늘면 키 관리가 힘듦 | 기기마다 모든 상대의 공개키·주소를 적어야 함 |
 | 관리 화면·사용자 개념 없음 | 키가 곧 신원. 누가 어떤 기기를 쓰는지 따로 관리해야 함 |
 
-특히 세 번째 한계 때문에, 키 교환과 주소 관리를 자동으로 해 주는 도구들이 나왔습니다. 그게 다음 편 [Tailscale](/networking/remote-access/tailscale-mesh-vpn-guide/)입니다.
+특히 세 번째 한계 때문에, 키 교환과 주소 관리를 자동으로 해 주는 도구들이 나왔다. 그게 다음 편 [Tailscale](/networking/remote-access/tailscale-mesh-vpn-guide/)다.
 
 ---
 
@@ -144,23 +144,23 @@ sudo wg-quick down wg0    # 끄기
 
 ### OpenVPN·IPsec과 무엇이 다른가요?
 
-설정과 코드가 훨씬 단순합니다. OpenVPN·IPsec은 인증서·암호 방식 선택 같은 설정이 많지만, WireGuard는 정해진 최신 암호 하나만 쓰고 설정은 키와 주소뿐입니다. 공식 소개는 IPsec보다 빠르고 단순하며, OpenVPN보다 훨씬 성능이 좋은 것을 목표로 한다고 밝힙니다.
+설정과 코드가 훨씬 단순하다. OpenVPN·IPsec은 인증서·암호 방식 선택 같은 설정이 많지만, WireGuard는 정해진 최신 암호 하나만 쓰고 설정은 키와 주소뿐이다. 공식 소개는 IPsec보다 빠르고 단순하며, OpenVPN보다 훨씬 성능이 좋은 것을 목표로 한다고 밝힌다.
 
 ### 공유기에 포트를 열면 위험하지 않나요?
 
-WireGuard는 키가 맞지 않는 상대에게 아무 응답도 하지 않아서, 포트를 열어 둬도 스캔에 잘 드러나지 않습니다. 그래도 포트포워드는 **WireGuard가 도는 그 기기의 그 UDP 포트 하나만** 열고, 개인키는 절대 밖으로 내보내지 마세요.
+WireGuard는 키가 맞지 않는 상대에게 아무 응답도 하지 않아서, 포트를 열어 둬도 스캔에 잘 드러나지 않는다. 그래도 포트포워드는 **WireGuard가 도는 그 기기의 그 UDP 포트 하나만** 열고, 개인키는 절대 밖으로 내보내지 말자.
 
 ### 53이나 80 같은 포트를 써도 되나요?
 
-다른 서비스와 겹치지만 않으면 어떤 포트든 됩니다. 다만 DNS(53)·웹(80) 같은 잘 알려진 포트는 다른 서비스와 헷갈리기 쉬우니, 보통은 관례인 51820을 씁니다.
+다른 서비스와 겹치지만 않으면 어떤 포트든 된다. 다만 DNS(53)·웹(80) 같은 잘 알려진 포트는 다른 서비스와 헷갈리기 쉬우니, 보통은 관례인 51820을 쓴다.
 
 ### 양쪽 다 공유기(NAT) 뒤에 있으면요?
 
-WireGuard만으로는 직접 연결할 수 없습니다. 한쪽에 포트를 열거나, 중계 서버를 두거나, NAT를 뚫어 주는 Tailscale 같은 도구를 써야 합니다. 포트를 전혀 열 수 없는 경우에는 [frp 같은 역방향 터널](/networking/remote-access/frp-reverse-tunnel-home-server/)도 선택지입니다.
+WireGuard만으로는 직접 연결할 수 없다. 한쪽에 포트를 열거나, 중계 서버를 두거나, NAT를 뚫어 주는 Tailscale 같은 도구를 써야 한다. 포트를 전혀 열 수 없는 경우에는 [frp 같은 역방향 터널](/networking/remote-access/frp-reverse-tunnel-home-server/)도 선택지다.
 
 ### `PersistentKeepalive`는 꼭 필요한가요?
 
-대부분은 필요 없습니다(기본은 꺼짐). **NAT 뒤에 있는 기기가 먼저 연결을 걸고, 반대쪽에서도 그 기기로 먼저 보낼 일이 있을 때**만 켜면 됩니다. 공식 문서는 25초를 무난한 값으로 듭니다.
+대부분은 필요 없다(기본은 꺼짐). **NAT 뒤에 있는 기기가 먼저 연결을 걸고, 반대쪽에서도 그 기기로 먼저 보낼 일이 있을 때**만 켜면 된다. 공식 문서는 25초를 무난한 값으로 든다.
 
 ---
 

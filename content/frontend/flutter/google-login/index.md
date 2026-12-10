@@ -2,7 +2,7 @@
 title: "[Flutter] Google Login"
 date: 2024-08-29
 tags: [flutter, google, login]
-description: "Flutter에서 Firebase로 구글 로그인을 구현하는 방법. Firebase 프로젝트 생성, google-services.json 설정, 인증 연동 과정을 단계별로 정리합니다."
+description: "Flutter에서 Firebase로 구글 로그인을 구현하는 방법. Firebase 프로젝트 생성, google-services.json 설정, 인증 연동 과정을 단계별로 정리한다."
 ---
 
 ### Flutter 프로젝트 설정
@@ -16,7 +16,7 @@ cd my_project
 
 1. Firebase Console에 가서 새 프로젝트를 생성한다.
 2. 안드로이드 앱을 추가한다.
-  1. 패키지 이름을 입력합니다.
+  1. 패키지 이름을 입력한다.
     - 예: com.example.my_project
   2. google-services.json 파일을 다운로드한다.
 3. 다운로드한 google-services.json 파일을 android/app Directory에 추가한다.

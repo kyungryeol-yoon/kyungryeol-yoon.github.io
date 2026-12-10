@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubeadm join command"
 date: 2022-10-22
 tags: [kubernetes, kubeadm, command, join]
-description: "kubeadm join 명령어로 워커·컨트롤 플레인 노드를 클러스터에 조인하는 방법. --token, --discovery-token-ca-cert-hash, --control-plane 옵션을 정리합니다."
+description: "kubeadm join 명령어로 워커·컨트롤 플레인 노드를 클러스터에 조인하는 방법. --token, --discovery-token-ca-cert-hash, --control-plane 옵션을 정리한다."
 ---
 
 ## 기본 구조
@@ -55,7 +55,7 @@ kubeadm join 192.168.0.1:6443 --token abcdef.1234567890abcdef --discovery-token-
     kubeadm join 192.168.0.1:6443 --discovery-file=/etc/kubernetes/discovery-token-ca-cert-hash.txt
     ```
 
-- `--skip-preflight-checks`: 사전 검사를 건너뛴다.
+- `--skip-preflight-checks`: 사전 검사를 건너뜀
     ```bash
     # 사전 검사를 건너뛰고 Worker Node를 추가
     kubeadm join 192.168.0.1:6443 --token abcdef.1234567890abcdef --discovery-token-ca-cert-hash sha256:1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef --skip-preflight-checks

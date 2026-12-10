@@ -2,20 +2,20 @@
 title: "[Kubernetes] Logging & Monitoring 완벽 가이드 (Prometheus, Grafana, Fluentd)"
 date: 2019-02-21
 tags: [kubernetes, logging, monitoring, prometheus, grafana, fluentd, devops]
-description: "Kubernetes 클러스터 로그 수집과 모니터링 방법을 정리합니다. Prometheus, Grafana, Fluentd 연동과 알람 설정까지 실무 운영 중심으로 설명합니다."
+description: "Kubernetes 클러스터 로그 수집과 모니터링 방법을 정리한다. Prometheus, Grafana, Fluentd 연동과 알람 설정까지 실무 운영 중심으로 설명한다."
 ---
 
 ## ☸️ Kubernetes Logging & Monitoring 이해하기
 
-Kubernetes 클러스터를 운영하다 보면 **로그 수집과 모니터링**이 필수입니다.
+Kubernetes 클러스터를 운영하다 보면 **로그 수집과 모니터링**이 필수다.
 
-목적
+**목적**
 
 - Pod / Cluster 상태 확인  
 - 문제 발생 시 빠른 원인 파악  
 - 운영 효율성 향상  
 
-이를 위해 많이 사용되는 도구
+**이를 위해 많이 사용하는 도구**
 
 - **Fluentd**: 로그 수집/전송  
 - **Prometheus**: 모니터링, 메트릭 수집  
@@ -162,7 +162,7 @@ B --> D --> F
 
 ## 정리
 
-Kubernetes Logging & Monitoring 핵심
+**Kubernetes Logging & Monitoring 핵심**
 
 ### Logging
 

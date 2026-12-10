@@ -2,7 +2,7 @@
 title: "[Python] Python Setup Package"
 date: 2024-10-19
 tags: [python, package, programming]
-description: "파이썬 패키지 디렉터리 구조와 setup.py 작성법. 프로젝트 루트, __init__.py, 패키지 배포를 위한 기본 구성을 정리합니다."
+description: "파이썬 패키지 디렉터리 구조와 setup.py 작성법. 프로젝트 루트, __init__.py, 패키지 배포를 위한 기본 구성을 정리한다."
 ---
 
 ## Package Directory 구조 만들기
@@ -81,7 +81,7 @@ python setup.py bdist_wheel
 ```
 
 - 명령어를 실행하면 Package 파일들이 생성된다.
-- 아래 명령어를 통해 PyPI로 배포
+- 아래 명령어를 통해 PyPI로 배포한다.
     ```py
     python -m twine upload dist/{배포할 Package 파일}
     ```

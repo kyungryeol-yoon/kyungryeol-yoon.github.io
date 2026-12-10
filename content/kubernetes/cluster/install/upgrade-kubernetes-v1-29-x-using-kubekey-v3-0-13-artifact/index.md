@@ -2,7 +2,7 @@
 title: "[Kubernetes] Upgrade Kubernetes(v1.29.x) using Kubekey(v3.0.13) Artifact"
 date: 2024-03-05
 tags: [kubernetes, kubekey, artifact, upgrade]
-description: "KubeKey(v3.0.13) artifact로 쿠버네티스를 v1.29.x로 오프라인 업그레이드하는 방법. artifact 구성과 버전 호환, 업그레이드 절차를 정리합니다."
+description: "KubeKey(v3.0.13) artifact로 쿠버네티스를 v1.29.x로 오프라인 업그레이드하는 방법. artifact 구성과 버전 호환, 업그레이드 절차를 정리한다."
 ---
 
 > offline 설치 위한 artifact 참고
@@ -12,7 +12,7 @@ description: "KubeKey(v3.0.13) artifact로 쿠버네티스를 v1.29.x로 오프�
       - kubekey/version/components.json
       - kubekey/cmd/kk/pkg/version/kubesphere/version_enum.go
       - kubekey/cmd/kk/pkg/version/kubernetes/version_enum.go
-  - default 버전에 대한 설정은 kubekey/cmd/kk/apis/kubekey/v1alpha2/default.go 파일에 있다
+  - default 버전에 대한 설정은 kubekey/cmd/kk/apis/kubekey/v1alpha2/default.go 파일에 있음
 - <https://github.com/kubesphere/kubekey/blob/v3.0.13/docs/manifest_and_artifact.md>
 - <https://github.com/kubesphere/ks-installer/releases/download/v3.4.1/images-list.txt>
 - <https://kubesphere.io/docs/v3.4/installing-on-linux/introduction/air-gapped-installation>
@@ -563,7 +563,7 @@ sudo ./kk upgrade -f config-sample.yaml -a artifact-3.0.13.tar.gz --skip-depende
 sudo ./kk artifact image push -f config-sample.yaml -a artifact-3.0.7.tar.gz
 ```
 
-> [ERROR] Harbor에 image push 할 때 Unauthorized 에러 발생 때
+> [ERROR] Harbor에 image push 할 때 Unauthorized 에러가 발생할 때
 - 다시 로그인
 ```bash
 docker login [your.host.com]:port -u username -p password

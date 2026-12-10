@@ -2,7 +2,7 @@
 title: "[Kubernetes] Install Kubernetes(v1.29.x) on Multipass"
 date: 2024-10-15
 tags: [kubernetes, install, multipass]
-description: "Multipass와 cloud-init, kubeadm으로 쿠버네티스 v1.29.x 클러스터를 구축하는 방법. Calico/Flannel Pod 네트워크 CIDR 설정과 마스터·워커 구성을 정리합니다."
+description: "Multipass와 cloud-init, kubeadm으로 쿠버네티스 v1.29.x 클러스터를 구축하는 방법. Calico/Flannel Pod 네트워크 CIDR 설정과 마스터·워커 구성을 정리한다."
 ---
 
 > 💡 [Multipass 설명 참고](/environment/virtualization/linux-multipass/)
@@ -71,7 +71,7 @@ sudo kubeadm init --pod-network-cidr=10.244.0.0/12 --apiserver-advertise-address
 
 - `--pod-network-cidr` : pod 간 통신할 IP 주소를 지정
 - `--apiserver-advertise-address` : Control-plane의 api-server가 사용할 IP 주소. 지정하지 않으면 default network interface 주소를 사용
-- `--service-cidr` : Cluster 내에서 Application 간 통신을 위해 사용되며, 고유한 IP 주소를 가지게 된다. 기본값으로 10.96.0.0/12을 가진다.
+- `--service-cidr` : Cluster 내에서 Application 간 통신을 위해 사용되며, 고유한 IP 주소를 가지게 됨. 기본값은 10.96.0.0/12
 - `--pod-network-cidr` 과 `--service-cidr` 주소를 겹치지 않게 설정. 겹칠 경우 Kubernetes가 중복되지 않게 배치함
 
 ### worker.yaml

@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubeadm init command"
 date: 2022-09-25
 tags: [kubernetes, kubeadm, command, init]
-description: "kubeadm init 명령어로 쿠버네티스 컨트롤 플레인을 초기화하는 방법. --config, --token, --pod-network-cidr, --apiserver-cert-extra-sans 등 주요 옵션을 정리합니다."
+description: "kubeadm init 명령어로 쿠버네티스 컨트롤 플레인을 초기화하는 방법. --config, --token, --pod-network-cidr, --apiserver-cert-extra-sans 등 주요 옵션을 정리한다."
 ---
 
 ## 기본 구조
@@ -42,7 +42,7 @@ kubeadm init --pod-network-cidr=10.244.0.0/16
     kubeadm init --apiserver-cert-extra-sans=www.example.com
     ```
 
-- `--skip-phases`: 특정 초기화 단계를 건너뛴다.
+- `--skip-phases`: 특정 초기화 단계를 건너뜀
     ```bash
     # kube-proxy 애드온 초기화를 건너뛴다.
     kubeadm init --skip-phases=addon/kube-proxy

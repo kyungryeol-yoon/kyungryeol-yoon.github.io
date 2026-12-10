@@ -2,13 +2,13 @@
 title: "[Linux] 파일 관리 - cp 파일/Directory 복사"
 date: 2018-02-05
 tags: [linux, file, directory, cp, copy]
-description: "리눅스 cp 명령어로 파일·디렉터리를 복사하는 방법. -r(재귀), -p(속성 보존) 옵션과 덮어쓰기 동작을 예제로 정리합니다."
+description: "리눅스 cp 명령어로 파일·디렉터리를 복사하는 방법. -r(재귀), -p(속성 보존) 옵션과 덮어쓰기 동작을 예제로 정리한다."
 ---
 
 ## cp 명령어
 
-- 파일/Directory을 복사한다.
-- cp는 copy의 약자이다.
+- 파일/Directory를 복사한다.
+- cp는 copy의 약자다.
 
 ### 사용법
 
@@ -50,7 +50,7 @@ cp -p /etc/passwd /backup
 
 ### 예제 4)
 
-- inittab 파일을 init로 이름 변경 복사한다.
+- inittab 파일을 init라는 이름으로 바꿔 복사한다.
 
 ```bash
 cp /etc/inittab /backup/init

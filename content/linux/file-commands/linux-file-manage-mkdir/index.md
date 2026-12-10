@@ -2,13 +2,13 @@
 title: "[Linux] 파일 관리 - mkdir Directory 생성"
 date: 2018-01-11
 tags: [linux, file, mkdir, directory]
-description: "리눅스 mkdir 명령어로 디렉터리를 생성하는 방법. -p(상위 디렉터리 동시 생성) 옵션과 권한 관련 주의점을 예제로 정리합니다."
+description: "리눅스 mkdir 명령어로 디렉터리를 생성하는 방법. -p(상위 디렉터리 동시 생성) 옵션과 권한 관련 주의점을 예제로 정리한다."
 ---
 
 ## mkdir 명령어
 
-- Directory 생성한다.
-- mkdir는 make directory의 약자이다.
+- Directory를 생성한다.
+- mkdir는 make directory의 약자다.
 
 ### 사용법
 
@@ -41,7 +41,7 @@ mkdir: /test: Permission denied
 
 ### 예제 2)
 
-- 현재 Directory에서 a Directory 안에 b라는 Directory 생성한다.
+- 현재 Directory에서 a Directory 안에 b라는 Directory를 생성한다.
 
 ```bash
 mkdir a/b
@@ -60,7 +60,7 @@ mkdir: a: No such file or directory
 
 ### 예제 3)
 
-- 현재 Directory에서 a Directory를 생성한뒤 그안에 b라는 Directory 생성한다.
+- 현재 Directory에서 a Directory를 생성한 뒤 그 안에 b라는 Directory를 생성한다.
 
 ```bash
 mkdir -p a/b

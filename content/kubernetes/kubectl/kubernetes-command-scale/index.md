@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubectl scale command"
 date: 2023-03-21
 tags: [kubernetes, kubectl, command, scale]
-description: "kubectl scale 명령어로 디플로이먼트·레플리카셋의 replica 수를 조정(스케일 인/아웃)하는 방법. --current-replicas, --resource-version 옵션을 정리합니다."
+description: "kubectl scale 명령어로 디플로이먼트·레플리카셋의 replica 수를 조정(스케일 인/아웃)하는 방법. --current-replicas, --resource-version 옵션을 정리한다."
 ---
 
 ## 기본 구조
@@ -18,7 +18,7 @@ kubectl scale deployment my-deployment --replicas=3
 
 ### Option
 
-- `--current-replicas`: 현재 replica 수를 지정하며, 이 값을 지정하면 --replicas 옵션으로 지정한 값과 함께 replica 수를 변경한다.
+- `--current-replicas`: 현재 replica 수를 지정. 이 값을 지정하면 --replicas 옵션으로 지정한 값과 함께 replica 수를 변경
     ```bash
     # 현재 1개의 replica가 있는 my-deployment 이름을 가진 deployment의 replica 수를 3개로 조정
     kubectl scale deployment my-deployment --current-replicas=1 --replicas=3

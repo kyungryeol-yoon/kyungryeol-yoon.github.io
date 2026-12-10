@@ -2,7 +2,7 @@
 title: "[Linux] Stress-ng"
 date: 2025-05-10
 tags: [linux, stress-ng]
-description: "리눅스 stress-ng로 시스템에 부하를 주는 방법. 설치와 --cpu, --cpu-load 등 CPU·메모리 스트레스 테스트 옵션을 예제로 정리합니다."
+description: "리눅스 stress-ng로 시스템에 부하를 주는 방법. 설치와 --cpu, --cpu-load 등 CPU·메모리 스트레스 테스트 옵션을 예제로 정리한다."
 ---
 
 ## stress-ng 설치
@@ -60,7 +60,7 @@ htop
 
 - 테스트가 완료되면 자동으로 종료되지만, 수동으로 종료하려면 다음 명령을 사용할 수 있다.
 
-- `pkill stress-ng`: 실행 중인 stress-ng 프로세스를 종료합니다.
+- `pkill stress-ng`: 실행 중인 stress-ng 프로세스를 종료한다.
  
 ```bash
 pkill stress-ng

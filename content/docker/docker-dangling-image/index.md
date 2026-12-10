@@ -2,7 +2,7 @@
 title: "[Docker] Dangling Image란? (Build 후 Repository:Tag 가 none 인 경우)"
 date: 2021-01-23
 tags: [docker, image, dangling]
-description: "Docker dangling image(repository:tag가 none인 이미지)의 발생 원인과 정리 방법. 사용 중 이미지 삭제 에러와 docker image prune 활용을 설명합니다."
+description: "Docker dangling image(repository:tag가 none인 이미지)의 발생 원인과 정리 방법. 사용 중 이미지 삭제 에러와 docker image prune 활용을 설명한다."
 ---
 
 ## Dangling Images
@@ -39,7 +39,7 @@ description: "Docker dangling image(repository:tag가 none인 이미지)의 발�
   <none>       <none>    83f310aba04a   4 hours ago   910MB
   ```
 
-- 이처럼 Container가 사용 중인 Image를 강제로 삭제하면 Image의 이름이 <none>으로 변겅되며, 이를 Dangling Image라 부른다.
+- 이처럼 Container가 사용 중인 Image를 강제로 삭제하면 Image의 이름이 <none>으로 변경되며, 이를 Dangling Image라 부른다.
 
 - Dangling Image는 다음과 같은 명령어를 사용해 별도로 확인할 수 있다.
 

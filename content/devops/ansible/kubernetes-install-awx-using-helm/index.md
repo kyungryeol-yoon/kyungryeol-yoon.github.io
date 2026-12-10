@@ -2,7 +2,7 @@
 title: "[Kubernetes] Install AWX Using Helm Chart"
 date: 2024-02-02
 tags: [kubernetes, awx, ansible, install, helm, open-source]
-description: "Helm 차트로 쿠버네티스에 Ansible AWX를 설치하는 방법. awx-operator 설치와 AWX 인스턴스 배포·구성 과정을 정리합니다."
+description: "Helm 차트로 쿠버네티스에 Ansible AWX를 설치하는 방법. awx-operator 설치와 AWX 인스턴스 배포·구성 과정을 정리한다."
 ---
 
 > 💡 [Helm 설치 및 설명 참고](/kubernetes/tools/kubernetes-helm/)
@@ -200,7 +200,7 @@ kubectl expose deployment ansible-awx-web --name ansible-awx-web-svc --type Node
   kubectl get svc ansible-awx-web-svc -n awx
   ```
 
-#### 기본적으로 관리자는 admin이고 비밀번호는 <resourcename>-admin-password 확인할 수 있다.
+#### 기본적으로 관리자는 admin이고 비밀번호는 <resourcename>-admin-password Secret에서 확인할 수 있다.
 
 ```bash
 kubectl get secrets -n awx | grep -i admin-password
@@ -214,7 +214,7 @@ or
 kubectl -n awx get secret ansible-awx-admin-password -o go-template='{{range $k,$v := .data}}{{printf "%s: " $k}}{{if not $v}}{{$v}}{{else}}{{$v | base64decode}}{{end}}{{"\n"}}{{end}}'
 ```
 
-- Paasword 설정하지 않았을 때 아래와 같이 Secret 조회가 된다.
+- Password 설정하지 않았을 때 아래와 같이 Secret 조회가 된다.
 
   ```bash
   kubectl get secret -n awx
@@ -230,7 +230,7 @@ kubectl -n awx get secret ansible-awx-admin-password -o go-template='{{range $k,
   ansible-awx-receptor-work-signing            Opaque               2      24m
   ```
 
-### AWX instance 배포 - admin password 없이 Setting
+### AWX instance 배포 - admin password 설정하여 Setting
 
 #### Instance Secret 파일 작성
 
@@ -281,7 +281,7 @@ spec:
 kubectl create -f ansible-awx.yaml
 ```
 
-#### Paasword 설정했을 시 아래와 같이 Secret 조회가 된다.
+#### Password 설정했을 시 아래와 같이 Secret 조회가 된다.
 
 ```bash
 kubectl get secret -n awx

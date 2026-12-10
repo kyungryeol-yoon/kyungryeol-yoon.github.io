@@ -2,13 +2,13 @@
 title: "WireGuard vs Tailscale vs Headscale vs frp — 집 서버 원격 연결, 무엇을 고를까"
 date: 2026-12-04
 tags: [wireguard, tailscale, headscale, frp, vpn, reverse-tunnel, netbird, home-server, remote-access]
-description: "WireGuard·Tailscale·Headscale·frp를 방식, 공유기 포트, 막힌 망 통과, 관리 화면, 완전 자체 운영 여부로 한 표에 비교하고 상황별로 무엇을 고를지 정리합니다. NetBird·Nebula·ZeroTier·Cloudflare Tunnel도 짧게 함께 봅니다."
+description: "WireGuard·Tailscale·Headscale·frp를 방식, 공유기 포트, 막힌 망 통과, 관리 화면, 완전 자체 운영 여부로 한 표에 비교하고 상황별로 무엇을 고를지 정리한다. NetBird·Nebula·ZeroTier·Cloudflare Tunnel도 짧게 함께 본다."
 series: "원격 연결 도구"
 ---
 
-집 서버에 밖에서 닿는 방법은 크게 **VPN(WireGuard)**, **메시 VPN(Tailscale·Headscale)**, **역방향 터널(frp)** 세 가지입니다. 기준은 "누가 키와 주소를 나눠 주나"와 "어디까지 열리나"입니다. 이 글에서는 시리즈 1~4편의 도구를 한 표로 묶어 비교하고, 상황별로 무엇을 고르면 되는지 정리합니다. NetBird·Nebula·ZeroTier·Cloudflare Tunnel 같은 다른 선택지도 짧게 함께 봅니다.
+집 서버에 밖에서 닿는 방법은 크게 **VPN(WireGuard)**, **메시 VPN(Tailscale·Headscale)**, **역방향 터널(frp)** 세 가지다. 기준은 "누가 키와 주소를 나눠 주나"와 "어디까지 열리나"다. 이 글에서는 시리즈 1~4편의 도구를 한 표로 묶어 비교하고, 상황별로 무엇을 고르면 되는지 정리한다. NetBird·Nebula·ZeroTier·Cloudflare Tunnel 같은 다른 선택지도 짧게 함께 본다.
 
-> 이 글은 「원격 연결 도구」 시리즈 5편(마지막)입니다.
+> 이 글은 「원격 연결 도구」 시리즈 5편(마지막)이다.
 > 1편 [WireGuard](/networking/remote-access/wireguard-vpn-basics/) · 2편 [Tailscale](/networking/remote-access/tailscale-mesh-vpn-guide/) · 3편 [Headscale](/networking/remote-access/headscale-self-hosted-tailscale/) · 4편 [frp](/networking/remote-access/frp-reverse-tunnel-home-server/)
 
 ---
@@ -22,9 +22,9 @@ series: "원격 연결 도구"
 | Headscale | 메시 VPN | **내가 운영하는** 조정 서버 | 등록한 기기 전부 |
 | frp | 역방향 터널 | 내 frps 서버 | **정해 둔 포트만** |
 
-- **VPN·메시 VPN**은 기기를 같은 내부 네트워크에 넣습니다. 그 뒤로는 어떤 포트든 쓸 수 있고, 막을 것은 접근 규칙으로 막습니다.
-- **역방향 터널**은 원격 PC가 밖으로 연결을 걸고, 그 연결로 **정해 둔 포트만** 서버 쪽에 열어 줍니다. 네트워크를 합치지 않습니다.
-- Tailscale과 Headscale은 기기 프로그램이 같고, **조정 서버가 회사 것이냐 내 것이냐**만 다릅니다.
+- **VPN·메시 VPN**은 기기를 같은 내부 네트워크에 넣는다. 그 뒤로는 어떤 포트든 쓸 수 있고, 막을 것은 접근 규칙으로 막는다.
+- **역방향 터널**은 원격 PC가 밖으로 연결을 걸고, 그 연결로 **정해 둔 포트만** 서버 쪽에 열어 준다. 네트워크를 합치지 않는다.
+- Tailscale과 Headscale은 기기 프로그램이 같고, **조정 서버가 회사 것이냐 내 것이냐**만 다르다.
 
 ---
 
@@ -44,11 +44,11 @@ series: "원격 연결 도구"
 | 완전 자체 운영 | ✅ | ❌ | ✅(DERP까지 직접이면) | ✅ |
 | 난이도 | 쉬움(기기 2대) → 기기가 늘면 힘듦 | 가장 쉬움 | 중간(서버·HTTPS·백업) | 중간(서버·인증·포트 제한) |
 
-GitHub 별 수(2026-12-04 확인): frp 약 11.1만, Headscale 약 4.6만, Tailscale 약 4만. WireGuard는 커널에 들어 있고 별도 저장소들로 나뉘어 있어 별 수로 비교하기 어렵습니다.
+GitHub 별 수(2026-12-04 확인): frp 약 11.1만, Headscale 약 4.6만, Tailscale 약 4만. WireGuard는 커널에 들어 있고 별도 저장소들로 나뉘어 있어 별 수로 비교하기 어렵다.
 
 ### 직접 운영한 frp 구성
 
-4편에서 직접 운영한 구성은 이 정도 규모입니다.
+4편에서 직접 운영한 구성은 이 정도 규모다.
 
 - 서버 frps는 집 쿠버네티스에 **pod 1개**
 - 원격 PC에서 **포트 3개만** 허용(웹 채팅·ollama API·SSH)
@@ -93,11 +93,11 @@ GitHub 별 수(2026-12-04 확인): frp 약 11.1만, Headscale 약 4.6만, Tailsc
 
 ### 부르는 쪽은 고정 이름만 쓰게
 
-집 안 앱이 원격 PC를 **쿠버네티스 Service 하나(예: `remote`)의 이름**으로만 부르게 해 두면, 나중에 터널 방식을 바꿔도 앱 설정은 그대로입니다. frp에서 Headscale로 바꾸면 그 Service가 가리키는 곳만 바꾸면 됩니다. 4편 [frp 글의 Service 구성](/networking/remote-access/frp-reverse-tunnel-home-server/)에 예시가 있습니다.
+집 안 앱이 원격 PC를 **쿠버네티스 Service 하나(예: `remote`)의 이름**으로만 부르게 해 두면, 나중에 터널 방식을 바꿔도 앱 설정은 그대로다. frp에서 Headscale로 바꾸면 그 Service가 가리키는 곳만 바꾸면 된다. 4편 [frp 글의 Service 구성](/networking/remote-access/frp-reverse-tunnel-home-server/)에 예시가 있다.
 
 ### 새 주소는 만들자마자 스캐너가 온다
 
-인증서를 발급받으면 그 주소가 공개 기록(인증서 투명성 로그)에 남아서, 곧바로 스캐너가 찾아옵니다. 어떤 도구를 쓰든 **인증과 포트 제한을 먼저** 걸고 주소를 여세요.
+인증서를 발급받으면 그 주소가 공개 기록(인증서 투명성 로그)에 남아서, 곧바로 스캐너가 찾아온다. 어떤 도구를 쓰든 **인증과 포트 제한을 먼저** 걸고 주소를 열자.
 
 | 도구 | 먼저 할 것 |
 |---|---|
@@ -111,23 +111,23 @@ GitHub 별 수(2026-12-04 확인): frp 약 11.1만, Headscale 약 4.6만, Tailsc
 
 ### 여러 도구를 같이 써도 되나요?
 
-됩니다. 예를 들어 기기끼리는 Tailscale로 묶고, 특정 서비스 하나는 frp로 여는 식입니다. 다만 VPN끼리 같은 주소 범위를 쓰면 경로가 엉키니, WireGuard(`10.8.0.0/24` 같은 범위)와 Tailscale(`100.64.0.0/10`)처럼 겹치지 않게 두세요.
+된다. 예를 들어 기기끼리는 Tailscale로 묶고, 특정 서비스 하나는 frp로 여는 식이다. 다만 VPN끼리 같은 주소 범위를 쓰면 경로가 엉키니, WireGuard(`10.8.0.0/24` 같은 범위)와 Tailscale(`100.64.0.0/10`)처럼 겹치지 않게 두자.
 
 ### 무료로 어디까지 되나요?
 
-WireGuard·Headscale·frp는 소프트웨어 자체가 무료이고, 서버 비용과 관리 시간만 듭니다. Tailscale은 개인 용도 무료 플랜(사용자 6명, 기기 무제한)이 있고, NetBird 클라우드는 사용자 5명·기기 100대까지 무료입니다(2026-12-04 확인). 요금은 자주 바뀌니 쓰기 전에 공식 가격 페이지를 확인하세요.
+WireGuard·Headscale·frp는 소프트웨어 자체가 무료이고, 서버 비용과 관리 시간만 든다. Tailscale은 개인 용도 무료 플랜(사용자 6명, 기기 무제한)이 있고, NetBird 클라우드는 사용자 5명·기기 100대까지 무료다(2026-12-04 확인). 요금은 자주 바뀌니 쓰기 전에 공식 가격 페이지를 확인하자.
 
 ### 가장 안전한 것은 무엇인가요?
 
-도구보다 **운영 습관**이 더 중요합니다. 범위만 보면 정해 둔 포트만 여는 frp가 가장 좁고, WireGuard는 키가 맞지 않으면 응답하지 않아 조용합니다. 어느 쪽이든 인증, 포트·접근 규칙 제한, 업데이트를 챙기면 충분히 안전하게 쓸 수 있습니다.
+도구보다 **운영 습관**이 더 중요하다. 범위만 보면 정해 둔 포트만 여는 frp가 가장 좁고, WireGuard는 키가 맞지 않으면 응답하지 않아 조용하다. 어느 쪽이든 인증, 포트·접근 규칙 제한, 업데이트를 챙기면 충분히 안전하게 쓸 수 있다.
 
 ### Tailscale에서 Headscale로 나중에 옮길 수 있나요?
 
-기기 프로그램은 그대로 두고, 기기마다 로그아웃한 뒤 Headscale 주소로 다시 로그인하면 됩니다. 접근 규칙은 Headscale 쪽에 다시 적어야 합니다. 자세한 내용은 3편 [Headscale](/networking/remote-access/headscale-self-hosted-tailscale/)에 있습니다.
+기기 프로그램은 그대로 두고, 기기마다 로그아웃한 뒤 Headscale 주소로 다시 로그인하면 된다. 접근 규칙은 Headscale 쪽에 다시 적어야 한다. 자세한 내용은 3편 [Headscale](/networking/remote-access/headscale-self-hosted-tailscale/)에 있다.
 
 ### 웹사이트만 공개하려면 VPN이 필요한가요?
 
-아니요. 다른 사람이 보는 웹사이트라면 VPN보다 리버스 프록시 + HTTPS, 또는 Cloudflare Tunnel 같은 역방향 터널이 맞습니다. VPN은 "나와 내 기기만" 들어가는 길입니다.
+아니다. 다른 사람이 보는 웹사이트라면 VPN보다 리버스 프록시 + HTTPS, 또는 Cloudflare Tunnel 같은 역방향 터널이 맞는다. VPN은 "나와 내 기기만" 들어가는 길이다.
 
 ---
 

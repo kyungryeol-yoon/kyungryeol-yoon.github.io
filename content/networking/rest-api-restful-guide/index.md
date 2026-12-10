@@ -2,24 +2,24 @@
 title: "[Network] REST·REST API·RESTful 완전 정리 — 개념부터 API 설계 규칙까지"
 date: 2017-10-22
 tags: [rest, rest-api, restful, network, http, api-design]
-description: "자주 헷갈리는 REST·REST API·RESTful의 차이를 한 번에 정리합니다. REST 아키텍처의 정의와 6가지 특징, REST API URI 설계 규칙과 HTTP 메서드·상태코드, RESTful의 조건과 안티패턴, Richardson 성숙도 모델까지 다룹니다."
+description: "자주 헷갈리는 REST·REST API·RESTful의 차이를 한 번에 정리한다. REST 아키텍처의 정의와 6가지 특징, REST API URI 설계 규칙과 HTTP 메서드·상태코드, RESTful의 조건과 안티패턴, Richardson 성숙도 모델까지 다룬다."
 ---
 
-REST·REST API·RESTful은 비슷해 보여 자주 헷갈리지만, 사실 **세 가지 줌 레벨**입니다 — REST는 **아키텍처 스타일**, REST API는 그것을 **API로 구현한 것**, RESTful은 그 API가 **REST 원칙을 잘 지켰다는 형용사**입니다. 이 글에서는 셋의 개념과 차이, REST API 설계 규칙, RESTful의 조건까지 한 번에 정리합니다.
+REST·REST API·RESTful은 비슷해 보여 자주 헷갈리지만, 사실 **세 가지 줌 레벨**이다 — REST는 **아키텍처 스타일**, REST API는 그것을 **API로 구현한 것**, RESTful은 그 API가 **REST 원칙을 잘 지켰다는 형용사**다. 이 글에서는 셋의 개념과 차이, REST API 설계 규칙, RESTful의 조건까지 한 번에 정리한다.
 
 ## 🌐 REST란?
 
-**REST(Representational State Transfer)** 는 자원을 이름(표현)으로 구분해 그 **자원의 상태(정보)를 주고받는** 아키텍처 스타일입니다.
+**REST**(Representational State Transfer)는 자원을 이름(표현)으로 구분해 그 **자원의 상태(정보)를 주고받는** 아키텍처 스타일이다.
 
 - **자원(Resource)**: 소프트웨어가 관리하는 모든 것(문서, 데이터, 이미지 등)
 - **표현(Representation)**: 자원을 가리키는 이름(예: 학생 정보 → `students`)
 - **상태 전달**: 요청 시점의 자원 상태를 보통 **JSON/XML**로 주고받음
 
-REST는 월드 와이드 웹(WWW)처럼 분산 하이퍼미디어 시스템을 위한 형식으로, **HTTP와 웹의 기존 기술을 그대로 활용**하는 클라이언트-서버 통신 방식입니다.
+REST는 월드 와이드 웹(WWW)처럼 분산 하이퍼미디어 시스템을 위한 형식으로, **HTTP와 웹의 기존 기술을 그대로 활용**하는 클라이언트-서버 통신 방식이다.
 
 ### 구체적 개념 — URI + HTTP Method
 
-HTTP **URI**로 자원을 명시하고, HTTP **Method**로 그 자원에 CRUD를 적용합니다. 즉 자원 중심 구조(ROA, Resource Oriented Architecture)입니다.
+HTTP **URI**로 자원을 명시하고, HTTP **Method**로 그 자원에 CRUD를 적용한다. 즉 자원 중심 구조(ROA, Resource Oriented Architecture)다.
 
 | CRUD | HTTP Method |
 |---|---|
@@ -38,12 +38,12 @@ HTTP **URI**로 자원을 명시하고, HTTP **Method**로 그 자원에 CRUD를
 
 ## 🧭 REST의 6가지 특징
 
-1. **Server-Client 구조** — 자원을 가진 쪽이 서버, 요청하는 쪽이 클라이언트. 서로 의존성이 줄어듭니다.
-2. **Stateless(무상태)** — 서버가 클라이언트 context(세션·쿠키)를 저장하지 않고, 각 요청을 독립적으로 처리합니다.
-3. **Cacheable(캐시 가능)** — HTTP 표준을 그대로 쓰므로 `Last-Modified`·`E-Tag`로 캐싱해 응답 속도·서버 효율을 높입니다.
-4. **Layered System(계층화)** — API 서버 앞단에 보안·로드밸런싱·인증·게이트웨이 등을 둘 수 있습니다.
+1. **Server-Client 구조** — 자원을 가진 쪽이 서버, 요청하는 쪽이 클라이언트. 서로 의존성이 줄어든다.
+2. **Stateless(무상태)** — 서버가 클라이언트 context(세션·쿠키)를 저장하지 않고, 각 요청을 독립적으로 처리한다.
+3. **Cacheable(캐시 가능)** — HTTP 표준을 그대로 쓰므로 `Last-Modified`·`E-Tag`로 캐싱해 응답 속도·서버 효율을 높인다.
+4. **Layered System(계층화)** — API 서버 앞단에 보안·로드밸런싱·인증·게이트웨이 등을 둘 수 있다.
 5. **Code-On-Demand(optional)** — 서버가 스크립트를 보내 클라이언트에서 실행(선택 사항).
-6. **Uniform Interface(일관된 인터페이스)** — URI로 지정한 자원을 통일된 방식으로 다루며, 특정 언어·기술에 종속되지 않습니다.
+6. **Uniform Interface(일관된 인터페이스)** — URI로 지정한 자원을 통일된 방식으로 다루며, 특정 언어·기술에 종속되지 않는다.
 
 ---
 
@@ -57,7 +57,7 @@ HTTP **URI**로 자원을 명시하고, HTTP **Method**로 그 자원에 CRUD를
 
 ## 🔌 REST API란?
 
-**API(Application Programming Interface)** 는 프로그램 간 상호작용을 위해 데이터·기능을 제공하는 인터페이스입니다. **REST API는 REST 기반으로 구현한 서비스 API**를 말합니다.
+**API**(Application Programming Interface)는 프로그램 간 상호작용을 위해 데이터·기능을 제공하는 인터페이스다. **REST API는 REST 기반으로 구현한 서비스 API**를 말한다.
 
 - OpenAPI(구글 맵, 공공데이터 등), 마이크로서비스 대부분이 REST API를 제공
 - HTTP 표준 기반이라 Java·C#·웹 등 어떤 언어로든 클라이언트·서버 구현 가능
@@ -98,7 +98,7 @@ HTTP **URI**로 자원을 명시하고, HTTP **Method**로 그 자원에 CRUD를
 | 수정(부분) | PATCH | `/resource/:id` |
 | 삭제 | DELETE | `/resource/:id` |
 
-> 💡 **PUT vs PATCH**: PUT은 자원 전체를 교체, PATCH는 일부만 수정합니다. 또 GET·PUT·DELETE는 **멱등(idempotent)** — 같은 요청을 여러 번 보내도 결과가 같아 안전하게 재시도할 수 있습니다.
+> 💡 **PUT vs PATCH**: PUT은 자원 전체를 교체, PATCH는 일부만 수정한다. 또 GET·PUT·DELETE는 **멱등(idempotent)** — 같은 요청을 여러 번 보내도 결과가 같아 안전하게 재시도할 수 있다.
 
 ### 응답 상태코드
 
@@ -108,18 +108,18 @@ HTTP **URI**로 자원을 명시하고, HTTP **Method**로 그 자원에 CRUD를
 
 ## ✅ RESTful이란?
 
-**RESTful**은 REST 아키텍처를 제대로 구현한 웹 서비스를 가리키는 형용사입니다. 즉 **REST 원칙을 잘 따르는 API를 RESTful하다**고 합니다(공식 표준이 아니라 관용 표현).
+**RESTful**은 REST 아키텍처를 제대로 구현한 웹 서비스를 가리키는 형용사다. 즉 **REST 원칙을 잘 따르는 API를 RESTful하다**고 한다(공식 표준이 아니라 관용 표현).
 
 ### 목적
 
-성능 향상이 아니라, **일관된 컨벤션으로 API의 이해도·호환성을 높이는 것**이 목적입니다. (그래서 성능이 최우선인 상황이라면 굳이 RESTful을 고집할 필요는 없습니다.)
+성능 향상이 아니라, **일관된 컨벤션으로 API의 이해도·호환성을 높이는 것**이 목적이다. (그래서 성능이 최우선인 상황이라면 굳이 RESTful을 고집할 필요는 없다.)
 
 ### RESTful하지 못한 경우 (안티패턴)
 
 - CRUD를 전부 `POST`로만 처리하는 API
 - route에 자원·id 외 행위가 들어가는 경우(`/students/updateName`)
 
-> 💡 **Richardson 성숙도 모델**은 API가 얼마나 RESTful한지 0~3단계로 평가합니다. **Lv0** 단일 엔드포인트·POST만 → **Lv1** 자원 분리 → **Lv2** HTTP 메서드·상태코드 활용(실무 권장 기준선) → **Lv3** HATEOAS(응답에 관련 동작 링크 포함, 자기 서술적). 보통 **Lv2**를 목표로 하고, 클라이언트에 탐색성이 필요할 때 Lv3를 적용합니다.
+> 💡 **Richardson 성숙도 모델**은 API가 얼마나 RESTful한지 0~3단계로 평가한다. **Lv0** 단일 엔드포인트·POST만 → **Lv1** 자원 분리 → **Lv2** HTTP 메서드·상태코드 활용(실무 권장 기준선) → **Lv3** HATEOAS(응답에 관련 동작 링크 포함, 자기 서술적). 보통 **Lv2**를 목표로 하고, 클라이언트에 탐색성이 필요할 때 Lv3를 적용한다.
 
 ---
 
@@ -136,16 +136,16 @@ HTTP **URI**로 자원을 명시하고, HTTP **Method**로 그 자원에 CRUD를
 ## ❓ 자주 묻는 질문
 
 **Q. REST와 RESTful의 차이는?**
-REST는 아키텍처 스타일(명사), RESTful은 그 원칙을 잘 따른다는 상태(형용사)입니다. RESTful한 API = REST를 제대로 구현한 API.
+REST는 아키텍처 스타일(명사), RESTful은 그 원칙을 잘 따른다는 상태(형용사)다. RESTful한 API = REST를 제대로 구현한 API.
 
 **Q. URI에 동사를 쓰면 안 되나요?**
-네. 행위는 HTTP Method로 표현합니다. `GET /members/delete/1`이 아니라 `DELETE /members/1`.
+네. 행위는 HTTP Method로 표현한다. `GET /members/delete/1`이 아니라 `DELETE /members/1`.
 
 **Q. PUT과 PATCH는 언제 구분하나요?**
-전체 교체는 PUT, 일부 필드만 수정은 PATCH입니다.
+전체 교체는 PUT, 일부 필드만 수정할 때는 PATCH다.
 
 **Q. 꼭 HATEOAS(Lv3)까지 구현해야 하나요?**
-대부분은 HTTP 메서드·상태코드를 제대로 쓰는 **Lv2**면 충분합니다. 탐색성이 필요할 때 Lv3를 고려하세요.
+대부분은 HTTP 메서드·상태코드를 제대로 쓰는 **Lv2**면 충분하다. 탐색성이 필요할 때 Lv3를 고려하자.
 
 ---
 

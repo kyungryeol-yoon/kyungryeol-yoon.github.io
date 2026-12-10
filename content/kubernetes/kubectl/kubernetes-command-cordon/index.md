@@ -2,7 +2,7 @@
 title: "[Kubernetes] kubectl cordon command"
 date: 2023-07-07
 tags: [kubernetes, kubectl, command, cordon]
-description: "kubectl cordon 명령어로 노드를 스케줄링 비활성화해 신규 파드 배치를 차단하는 방법. --ignore-daemonsets, --selector 등 옵션을 정리합니다."
+description: "kubectl cordon 명령어로 노드를 스케줄링 비활성화해 신규 파드 배치를 차단하는 방법. --ignore-daemonsets, --selector 등 옵션을 정리한다."
 ---
 
 ## 기본 구조
@@ -30,7 +30,7 @@ kubectl cordon my-node
     kubectl cordon my-node --dry-run
     ```
 
-- `--selector`: cordon 처리할 노드를 선택한다. label selector를 지정하여 여러 노드를 선택할 수 있다.
+- `--selector`: cordon 처리할 노드를 선택. label selector를 지정하여 여러 노드 선택 가능
     ```bash
     # region이 us-west인 노드를 모두 cordon 처리
     kubectl cordon --selector="region=us-west"
