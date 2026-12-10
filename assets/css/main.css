@@ -309,6 +309,16 @@ html[data-theme="dark"] .cat-badge:hover {
 .pager .pg-cur { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); font-weight: 600; }
 .pager .pg-gap { color: var(--text-faint); min-width: auto; }
 .pager .disabled { color: var(--text-faint); opacity: 0.4; }
+/* 번호 묶음: 넓은 화면 10개, 768px 이하 5개(pager.html의 pg-donly·pg-monly) */
+.pager .pg-monly { display: none; }
+@media (max-width: 768px) {
+  .pager .pg-donly { display: none; }
+  .pager .pg-monly { display: inline-flex; }
+}
+@media (max-width: 480px) {
+  .pager { gap: 2px; }
+  .pager a, .pager span { min-width: 28px; padding: 0 4px; }
+}
 .crumbs { font-size: var(--fs-sm); color: var(--text-faint); }
 .crumbs a { color: var(--text-faint); }
 .crumbs a:hover { color: var(--accent); }

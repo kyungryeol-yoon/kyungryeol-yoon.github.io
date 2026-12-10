@@ -1,13 +1,31 @@
-{{- /* 윈도우형 숫자 페이저. context = paginator. 루트상대 URL이라 로컬/배포 모두 정상. */ -}}
+{{- /* 윈도우형 숫자 페이저. context = paginator. 루트상대 URL이라 로컬/배포 모두 정상.
+       현재 페이지를 포함한 연속 번호를 넓은 화면 10개(pg-d), 좁은 화면 5개(pg-m)로 보여 주고,
+       처음·마지막 페이지는 항상 표시. 넓은 화면에만 보일 항목은 .pg-donly(좁은 화면에서 숨김). */ -}}
 {{- $p := . -}}
 {{- if gt $p.TotalPages 1 -}}
+{{- $total := $p.TotalPages -}}
+{{- $cur := $p.PageNumber -}}
+{{- $sD := math.Max 1 (math.Min (sub $cur 4) (sub $total 9)) | int -}}
+{{- $eD := math.Min $total (add $sD 9) | int -}}
+{{- $sM := math.Max 1 (math.Min (sub $cur 2) (sub $total 4)) | int -}}
+{{- $eM := math.Min $total (add $sM 4) | int -}}
 <nav class="pager" aria-label="pagination">
   {{ if $p.HasPrev }}<a class="pg-arrow" href="{{ $p.Prev.URL }}" aria-label="이전">←</a>{{ else }}<span class="pg-arrow disabled">←</span>{{ end }}
   {{ range $p.Pagers }}
-    {{ $n := .PageNumber }}
-    {{ if or (le $p.TotalPages 7) (eq $n 1) (eq $n $p.TotalPages) (and (ge $n (sub $p.PageNumber 1)) (le $n (add $p.PageNumber 1))) }}
-      {{ if eq $n $p.PageNumber }}<span class="pg-cur">{{ $n }}</span>{{ else }}<a href="{{ .URL }}">{{ $n }}</a>{{ end }}
-    {{ else if or (eq $n 2) (eq $n (sub $p.TotalPages 1)) }}<span class="pg-gap">…</span>{{ end }}
+    {{- $n := .PageNumber -}}
+    {{- $edge := or (eq $n 1) (eq $n $total) -}}
+    {{- $inD := or $edge (and (ge $n $sD) (le $n $eD)) -}}
+    {{- $inM := or $edge (and (ge $n $sM) (le $n $eM)) -}}
+    {{- if $inD -}}
+      {{- $cls := cond $inM "" "pg-donly" -}}
+      {{ if eq $n $cur }}<span class="pg-cur">{{ $n }}</span>{{ else }}<a href="{{ .URL }}"{{ with $cls }} class="{{ . }}"{{ end }}>{{ $n }}</a>{{ end }}
+    {{- end -}}
+    {{- /* 생략 표시: 넓은 화면은 번호 묶음 밖일 때, 좁은 화면은 5개 묶음 밖일 때 */ -}}
+    {{- $gapD := and (not $inD) (or (eq $n 2) (eq $n (sub $total 1))) -}}
+    {{- $gapM := and (not $inM) (or (eq $n (sub $sM 1)) (eq $n (add $eM 1))) (gt $n 1) (lt $n $total) -}}
+    {{- if and $gapD $gapM }}<span class="pg-gap">…</span>
+    {{- else if $gapD }}<span class="pg-gap pg-donly">…</span>
+    {{- else if $gapM }}<span class="pg-gap pg-monly">…</span>{{ end -}}
   {{ end }}
   {{ if $p.HasNext }}<a class="pg-arrow" href="{{ $p.Next.URL }}" aria-label="다음">→</a>{{ else }}<span class="pg-arrow disabled">→</span>{{ end }}
 </nav>
