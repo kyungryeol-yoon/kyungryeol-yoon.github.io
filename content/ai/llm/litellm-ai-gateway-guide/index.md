@@ -1,11 +1,11 @@
 ---
 title: "LiteLLM이란? — 여러 LLM(ollama·클라우드)을 API 주소 하나로 묶는 오픈소스 AI 게이트웨이"
-date: 2026-12-05
-tags: [litellm, ai-gateway, ollama, llm, openai-api, opencode, open-webui, home-server, self-hosted]
+date: 2026-12-06
+tags: [litellm, ai-gateway, ollama, llm, openai-api, opencode, open-webui, whisper, home-server, self-hosted]
 description: "LiteLLM은 ollama와 클라우드 LLM을 OpenAI 방식 API 주소 하나와 기기별 가상 키로 묶는 오픈소스 AI 게이트웨이다. 주요 기능, 집 쿠버네티스에 넣은 구성, 붙이며 걸린 문제와 24GB 맥에서 돌린 로컬 모델의 솔직한 사용 후기까지 함께 정리한다."
 ---
 
-LiteLLM은 **여러 LLM 서버(ollama·OpenAI·Anthropic 등)를 OpenAI 방식 API 주소 하나로 묶고, 기기·사람마다 키를 나눠 주는 오픈소스 AI 게이트웨이**다. 비유하면 AI 모델들의 안내 데스크다. 부르는 쪽은 주소 하나만 알면 되고, 어느 모델이 어느 서버에 있는지는 LiteLLM이 알아서 연결한다. 이 글에서는 LiteLLM이 무엇이고 어떤 기능이 있는지, 집 서버에 어떻게 넣었는지, 붙이면서 걸린 것과 솔직한 후기까지 정리한다(2026-12-03 설치, 12-05까지 운영·시험).
+LiteLLM은 **여러 LLM 서버(ollama·OpenAI·Anthropic 등)를 OpenAI 방식 API 주소 하나로 묶고, 기기·사람마다 키를 나눠 주는 오픈소스 AI 게이트웨이**다. 비유하면 AI 모델들의 안내 데스크다. 부르는 쪽은 주소 하나만 알면 되고, 어느 모델이 어느 서버에 있는지는 LiteLLM이 알아서 연결한다. 이 글에서는 LiteLLM이 무엇이고 어떤 기능이 있는지, 집 서버에 어떻게 넣었는지, 붙이면서 걸린 것과 솔직한 후기까지 정리한다(2026-12-03 설치, 12-05까지 운영·시험). 이후 쿠버네티스 안의 앱에 키를 따로 주는 법과 음성 받아쓰기(Whisper) 모델을 붙인 내용을 더했다.
 
 ---
 
@@ -38,6 +38,7 @@ LiteLLM([BerriAI/litellm](https://github.com/BerriAI/litellm))에는 두 가지 
 | 기능 | 하는 일 |
 |---|---|
 | 통합 API | OpenAI 방식 `/v1/chat/completions` 하나로 여러 모델 |
+| 음성 받아쓰기 | OpenAI 방식 `/v1/audio/transcriptions`로 Whisper 같은 모델도 같은 주소에서 |
 | 가상 키(virtual keys) | 기기·사람·앱마다 키를 발급하고, 하나씩 차단 |
 | 예산·속도 제한 | 키별 사용량·요청 수 한도 |
 | 사용 기록·비용 | 어느 키가 어떤 모델을 얼마나(토큰 수) 썼나 |
@@ -81,6 +82,89 @@ LiteLLM([BerriAI/litellm](https://github.com/BerriAI/litellm))에는 두 가지 
 - **질문·답 내용은 DB에 남지 않는다.** 기본으로는 키·모델·토큰 수만 기록하고, 내용까지 남기려면 `general_settings.store_prompts_in_spend_logs: true`를 따로 켜야 한다.
 - 원격 ollama까지 터널 왕복은 **0.036초**였다. 답이 느리다면 원인은 네트워크가 아니라 모델 쪽이다.
 
+### 쿠버네티스 안의 앱에 키 주기 — 길과 출입증은 따로
+
+같은 쿠버네티스에 있는 앱(영상 자막을 만드는 앱)이 LiteLLM을 부르게 하려면 **길**과 **출입증**이 둘 다 있어야 한다.
+
+| 필요한 것 | 맡는 것 | 없으면 |
+|---|---|---|
+| 길 | **NetworkPolicy** — LiteLLM pod에 「이 앱 pod만 4000번 허용」 | 키가 맞아도 연결 자체가 안 됨 |
+| 출입증 | **LiteLLM 가상 키** — 맞는 키인지, 어떤 모델을 쓸 수 있는지 LiteLLM이 확인(DB에는 해시로 기록) | 401 |
+| 보관함 | **Secret** — 키를 확인하지 않고 보관만 함. 앱이 꺼내 `Authorization: Bearer`에 붙임 | 앱이 키를 모름 |
+
+길은 NetworkPolicy로 연다. 아래는 예시 이름(`litellm`·`video-app` 네임스페이스)으로 쓴 것이다.
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: litellm-ingress
+  namespace: litellm
+spec:
+  podSelector:
+    matchLabels:
+      app: litellm
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: video-app
+          podSelector:
+            matchLabels:
+              app: video-app
+      ports:
+        - port: 4000
+    # Caddy처럼 원래 LiteLLM을 부르던 입구도 여기에 함께 넣어야 한다
+```
+
+- NetworkPolicy가 pod를 하나라도 고르면, 그 pod로 들어오는 연결은 **목록에 있는 것만** 허용된다. 그래서 새로 만들 때는 기존 입구까지 같이 적어야 한다.
+- 같은 `litellm` 네임스페이스의 다른 pod에서 부르면 연결이 안 되는 것까지 확인했다.
+- NetworkPolicy는 이를 지원하는 네트워크 플러그인이 있어야 효과가 있다.
+
+출입증은 **앱마다 따로** 만든다. 키 별칭은 앱 이름으로, Secret은 **그 앱의 네임스페이스에** 둔다. 키 값을 화면에 띄우지 않고 바로 Secret으로 넣으려면, 키를 만드는 출력을 파이프로 `kubectl create secret`에 넘기면 된다.
+
+```bash
+# LiteLLM pod 안에서 master key로 키를 만들고, 키 값만 뽑아 바로 Secret으로
+kubectl -n litellm exec deploy/litellm -- sh -c '
+  curl -s -X POST http://localhost:4000/key/generate \
+    -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+    -H "Content-Type: application/json" \
+    -d "{\"key_alias\": \"video-app\", \"models\": [\"all-proxy-models\"]}"' \
+| jq -r .key \
+| kubectl -n video-app create secret generic litellm-key --from-file=api-key=/dev/stdin
+```
+
+> **Tip**: 이미지에 `curl`이 없으면 `kubectl port-forward`로 4000번을 열고 밖에서 부르면 된다. 어느 쪽이든 키는 터미널에 찍히지 않는다.
+
+앱은 Secret에서 환경변수로 꺼내 쓴다.
+
+```yaml
+env:
+  - name: LITELLM_API_KEY
+    valueFrom:
+      secretKeyRef:
+        name: litellm-key
+        key: api-key
+```
+
+키를 끊을 때는 관리 화면의 Virtual Keys에서 **그 키만 지운다**. Secret에 값이 남아 있어도 LiteLLM이 더는 받지 않으므로 통과하지 못한다. 잠시 막기만 하려면 `/key/block`도 있다.
+
+#### 키로 쓸 수 있는 모델 정하기
+
+`/key/generate`·`/key/update`의 `models` 목록에 없는 모델을 부르면 403이 난다.
+
+```text
+The requested model 'gemma4:12b' is not available for this API key, or the model name is invalid.
+```
+
+오류 type은 `key_model_access_denied`다. 처음에는 자막용 두 모델만 허용했는데, 번역에도 쓰게 되면서 이 오류에 막혔다. 결국 `models`를 **`all-proxy-models`**(프록시에 등록된 모델 전체)로 바꿨다. 이렇게 두면 새 모델을 등록해도 키를 다시 고칠 필요가 없다. LiteLLM 문서에 따르면 `models`를 빈 목록으로 두어도 전체 허용으로 처리된다.
+
+| 키 용도 | `models` |
+|---|---|
+| 여러 모델을 시험하는 내 앱 | `all-proxy-models` |
+| 남에게 주는 키 | 쓸 모델만 좁게 |
+
 ### `config.yaml`
 
 ```yaml
@@ -103,6 +187,36 @@ general_settings:
 - `api_base`의 `remote-ollama`는 쿠버네티스 Service 이름이다. 원격 PC가 어디에 있든 LiteLLM은 이 이름만 안다.
 
 > ⚠️ **salt key(`LITELLM_SALT_KEY`)는 처음 정한 뒤 바꾸면 안 된다.** 공식 문서는 "모델을 추가한 뒤에는 바꾸지 말 것 — DB에 넣은 API 키를 이 값으로 암호화하므로, 바꾸면 읽을 수 없게 된다"고 경고한다. 처음부터 Secret에 넣고 백업해 두자.
+
+### 음성 받아쓰기(Whisper) 모델도 같은 주소로
+
+LiteLLM은 OpenAI 방식 `/v1/audio/transcriptions`도 받는다. 이 요청은 JSON이 아니라 **파일 올리기(multipart/form-data)** 형식이다. 주요 필드는 `file`·`model`·`response_format`(`json`·`text`·`srt`·`vtt`·`verbose_json`)·`language`다.
+
+whisper.cpp 서버처럼 OpenAI 방식으로 받는 서버를 뒤에 두면 `config.yaml`에 이렇게 더한다.
+
+```yaml
+  - model_name: whisper-large
+    litellm_params:
+      model: openai/whisper-large         # openai/ 뒤 이름이 그대로 뒤 서버에 전달됨
+      api_base: http://whisper-server:8080/v1   # SDK가 /audio/transcriptions를 붙임
+      api_key: none                       # 뒤 서버에 키가 없어도 값은 있어야 함
+    model_info:
+      mode: audio_transcription
+```
+
+```bash
+curl -s https://llm.example.duckdns.org/v1/audio/transcriptions \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -F file=@sample.wav \
+  -F model=whisper-large \
+  -F response_format=srt \
+  -F language=ko
+```
+
+> ⚠️ `response_format=srt`로 달라고 해도 LiteLLM은 결과를 **JSON으로 감싸서** 돌려줬다(`{"text": "1\n00:00:00,000 --> …", "usage": null}`). 앱에서는 `text` 값을 꺼내 `.srt`로 저장하면 된다.
+
+- 뒤 서버를 llama-swap으로 두면 `model` 이름만 바꿔 여러 Whisper 모델을 골라 쓸 수 있다. 한 번에 하나만 올라가고, 바꾸는 데 1~2초 걸렸다.
+- 바깥 주소에서 키로 부르려면 Caddy의 「키만으로 통과」 경로 목록에 `/v1/audio/transcriptions`를 더해야 한다. 여기서는 쿠버네티스 안에서만 불러서 넣지 않았다.
 
 공식 운영 문서는 쿠버네티스에서 pod마다 worker 1개로 두고 pod 수로 늘리라고 하고, 부하 시험은 worker당 vCPU 1개·메모리 4Gi로 시작하라고 권한다. 집 서버처럼 혼자 쓰는 규모라면 그보다 훨씬 적게 잡아도 되지만, LiteLLM과 PostgreSQL을 합치면 작은 집 서버에서는 메모리를 고려해야 한다.
 
@@ -163,12 +277,13 @@ OLLAMA_KEEP_ALIVE=30m         # 기본 5분이면 자주 내렸다 올려서 첫
 |---|---|---|
 | glm-ocr | 3초 | 문서 글자 뽑기 |
 | qwen3-embedding:0.6b | 2초 | 임베딩 |
-| hy-mt2:7b | 4초 | 번역 전용 |
-| gemma4:12b | 5초 | |
+| gemma4:12b | 5초 | 번역도 이걸로 |
 | qwen2.5-coder:14b | 6초 | 도구 호출 실패(글자로만) |
 | gpt-oss:20b | 9초 | **에이전트용으로 선택** |
 | qwen3-vl:8b | 15초 | 이미지 이해 |
 | qwen3:14b | 22초 | 생각 켬 |
+
+처음에는 번역 전용 모델 hy-mt2:7b(4초)도 표에 있었는데, 나중에 지웠다. 개인이 올린 이 모델은 답을 끝내지 못하고 기호를 깨뜨렸다. 같은 문장으로 비교하니 gemma4:12b가 가장 깔끔했고, qwen3:14b는 맞춤법이 한 곳 틀렸다.
 
 ### 6. 안 열리는 모델 — 500이면 ollama 로그부터
 
@@ -177,6 +292,10 @@ ollama 버전에 따라 새 모델을 못 여는 경우가 있다. 예를 들어
 ### 7. 관리 화면의 빨간 배너 "Environment-credential login is enabled"
 
 환경변수로 정한 아이디·비밀번호로 로그인하고 있다는 경고다. **DB에 관리자 계정을 먼저 만든 뒤** 환경변수 로그인을 끄자. 순서를 바꾸면 관리 화면에 들어갈 수 없게 된다.
+
+### 8. 답을 못 끝내는 모델 — `stop`을 더할 수 있지만 한계가 있다
+
+모델이 답 뒤에 멈추지 않고 대화를 지어내면, `litellm_params.stop`에 템플릿의 「답 끝」 기호를 더해 끊을 수 있다. 이 모델을 부르는 앱 전부에 적용된다. 다만 모델이 그 기호를 **깨진 글자로** 내보내면 `stop`으로는 잡지 못한다. 자세한 과정은 [ollama 모델이 답을 안 끝내고 대화를 지어낼 때](/ai/llm/ollama-model-stop-token-template/)에 정리했다.
 
 ---
 
@@ -262,6 +381,20 @@ OpenRouter는 여러 클라우드 모델을 한 API로 묶어 주는 **서비스
 
 기본으로는 저장되지 않는다. 사용 기록에는 키·모델·토큰 수 같은 정보만 남고, 질문과 답 내용은 `store_prompts_in_spend_logs`를 켜야 남는다.
 
+받아쓰기 요청으로 직접 확인해 봤다. `LiteLLM_SpendLogs` 테이블에서 받아쓰기 요청(call_type `atranscription`) 5건을 보니 `messages`·`response`가 모두 `{}`였다. 소리나 받아쓴 글은 남지 않고, 시각·모델·키 같은 정보만 남았다.
+
+```sql
+select model, call_type, messages, response
+from "LiteLLM_SpendLogs"
+where model like '%whisper%'
+order by "startTime" desc
+limit 5;
+```
+
+### 키가 있는데 왜 403이 나나요?
+
+키의 `models` 목록에 그 모델이 없기 때문이다. 오류 type이 `key_model_access_denied`이면 이 경우다. 키를 `/key/update`로 고쳐 모델을 더하거나, 내 앱이라면 `all-proxy-models`로 전체를 허용하자. 반대로 연결 자체가 안 되고 응답이 없다면 키가 아니라 NetworkPolicy 같은 길 쪽 문제다.
+
 ---
 
 ## 📚 참고
@@ -270,6 +403,12 @@ OpenRouter는 여러 클라우드 모델을 한 API로 묶어 주는 **서비스
 - [LiteLLM 문서](https://docs.litellm.ai/docs/)
 - [LiteLLM — Proxy 시작하기](https://docs.litellm.ai/docs/simple_proxy)
 - [LiteLLM — Virtual Keys](https://docs.litellm.ai/docs/proxy/virtual_keys)
+- [LiteLLM — Model Access (키별 모델 제한)](https://docs.litellm.ai/docs/proxy/model_access)
+- [LiteLLM — Key 인증 구조 (`all-proxy-models`·빈 목록)](https://docs.litellm.ai/docs/proxy/key_auth_arch)
+- [LiteLLM — Audio Transcription](https://docs.litellm.ai/docs/audio_transcription)
+- [OpenAI — Create transcription API](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create)
+- [Kubernetes — Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+- [Kubernetes — Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
 - [LiteLLM — Config](https://docs.litellm.ai/docs/proxy/configs)
 - [LiteLLM — Ollama](https://docs.litellm.ai/docs/providers/ollama)
 - [LiteLLM — Fallbacks·Reliability](https://docs.litellm.ai/docs/proxy/reliability)
