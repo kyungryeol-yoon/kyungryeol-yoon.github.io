@@ -1,6 +1,6 @@
 ---
 title: "[Error] BusyBox initramfs 발생할 때"
-date: 2024-03-05
+date: 2024-03-06
 tags: [virtual-box, ubuntu, busybox, initramfs]
 description: "Ubuntu 부팅 시 BusyBox initramfs 화면에 진입하는 문제 해결법. 비정상 종료로 손상된 파일시스템을 fsck로 검사·복구하는 절차를 정리한다."
 ---
